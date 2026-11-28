@@ -7110,8 +7110,8 @@ test_that("derive_var_atoxgr_dir Test 134: ERROR when CRITERIA different with sa
   )
 })
 
-## Test 135: records not covered by any FILTER are kept and not graded ----
-test_that("derive_var_atoxgr_dir Test 135: records not covered by any FILTER are kept and not graded", {
+## Test 135: records not covered by any FILTER are kept ----
+test_that("derive_var_atoxgr_dir Test 135: records not covered by any FILTER are kept", {
   # metadata only covers males, records where SEX is NA are not graded by first FILTER
   # but remain eligible for the second FILTER
   meta_phos <- admiral::atoxgr_criteria_daids %>%
