@@ -56,6 +56,10 @@ updated to state that `{admiral}` creates date-times in UTC. (#2763)
 `DOSE_WINDOW` column of `lookup_table` contains unsupported or missing values for the
 dose frequencies in the input dataset. (#3215)
 
+- `derive_var_atoxgr_dir()` now applies the correct grading criteria for each `FILTER`
+when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
+criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
+
 ## Breaking Changes
 
 - `compute_qual_imputation()` now requires qualified results to match
