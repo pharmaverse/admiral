@@ -274,11 +274,11 @@ test_that("admiral_df Test 10: the metadata and the class survive a dplyr pipeli
 test_that("admiral_df Test 10a: admiral functions keep the metadata of their input", {
   input <- admiral_df(
     tibble::tribble(
-      ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISITN, ~ADT,                ~AVAL,
-      "S",      "1",      "DIABP",         0, lubridate::ymd("2020-01-01"),    51,
-      "S",      "1",      "DIABP",         1, lubridate::ymd("2020-01-08"),    55,
-      "S",      "2",      "DIABP",         0, lubridate::ymd("2020-01-02"),    79,
-      "S",      "2",      "DIABP",         1, lubridate::ymd("2020-01-09"),    70
+      ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISITN, ~ADT, ~AVAL,
+      "S", "1", "DIABP", 0, lubridate::ymd("2020-01-01"), 51,
+      "S", "1", "DIABP", 1, lubridate::ymd("2020-01-08"), 55,
+      "S", "2", "DIABP", 0, lubridate::ymd("2020-01-02"), 79,
+      "S", "2", "DIABP", 1, lubridate::ymd("2020-01-09"), 70
     ),
     dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, AVISITN),
     dataset_name = "ADVS",
