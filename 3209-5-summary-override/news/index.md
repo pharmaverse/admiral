@@ -11,7 +11,8 @@
 
   - All [admiral](https://pharmaverse.github.io/admiral/) dataset
     functions now tag their output datasets with this class, preserving
-    their existing classes.
+    their existing classes. Functions which modify a dataset keep its
+    metadata.
     ([\#3160](https://github.com/pharmaverse/admiral/issues/3160))
 
   - Added function

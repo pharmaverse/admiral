@@ -16,7 +16,8 @@ new_admiral_df(
   x,
   dataset_keys = NULL,
   dataset_name = NULL,
-  dataset_class = NULL
+  dataset_class = NULL,
+  metadata_from = NULL
 )
 ```
 
@@ -55,6 +56,15 @@ new_admiral_df(
 
   :   `NULL`
 
+- metadata_from:
+
+  A dataset (or `NULL`) whose metadata is copied to `x`, usually the
+  input dataset of the calling function
+
+  Default value
+
+  :   `NULL`
+
 ## Value
 
 If `x` is `NULL`, `NULL` is returned unchanged. Otherwise `x` with the
@@ -66,6 +76,15 @@ attribute.
 An argument left as `NULL` leaves the corresponding attribute untouched,
 so that tagging a dataset which already carries metadata does not remove
 it.
+
+The metadata of `metadata_from` is copied first, and `dataset_keys`,
+`dataset_name` and `dataset_class` override it. As some `{dplyr}`
+operations, e.g.
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
+followed by
+[`ungroup()`](https://dplyr.tidyverse.org/reference/group_by.html), drop
+the attributes, admiral's dataset-producing functions pass their input
+dataset as `metadata_from`, so that their output keeps its metadata.
 
 ## See also
 

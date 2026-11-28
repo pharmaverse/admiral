@@ -509,6 +509,7 @@ common operations do to an `admiral_df` with metadata set.
 
 | Operation | Class | Metadata |
 |:---|:---|:---|
+| [admiral](https://pharmaverse.github.io/admiral/) functions, e.g. [`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/derive_var_extreme_flag.md) | kept | kept |
 | [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html), [`filter()`](https://dplyr.tidyverse.org/reference/filter.html), [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html), [`slice()`](https://dplyr.tidyverse.org/reference/slice.html), [`relocate()`](https://dplyr.tidyverse.org/reference/relocate.html), [`head()`](https://rdrr.io/r/utils/head.html) | kept | kept |
 | `mutate(.by = )`, `filter(.by = )` | kept | kept |
 | [`left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html) etc. and [`semi_join()`](https://dplyr.tidyverse.org/reference/filter-joins.html)/[`anti_join()`](https://dplyr.tidyverse.org/reference/filter-joins.html), dataset as `x` | kept | kept |
@@ -521,9 +522,41 @@ common operations do to an `admiral_df` with metadata set.
 | [`left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html) etc., dataset as `y` | dropped | dropped |
 | [`bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html), dataset *not* the first argument | dropped | dropped |
 | [`tidyr::pivot_longer()`](https://tidyr.tidyverse.org/reference/pivot_longer.html), [`pivot_wider()`](https://tidyr.tidyverse.org/reference/pivot_wider.html), [`complete()`](https://tidyr.tidyverse.org/reference/complete.html), [`nest()`](https://tidyr.tidyverse.org/reference/nest.html)/[`unnest()`](https://tidyr.tidyverse.org/reference/unnest.html) | dropped | dropped |
-| [admiral](https://pharmaverse.github.io/admiral/) functions, e.g. [`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/derive_var_extreme_flag.md) | kept | not guaranteed |
 
 ### Kept
+
+#### `{admiral}` functions
+
+[admiral](https://pharmaverse.github.io/admiral/) functions which modify
+a dataset, such as the `derive_*()` and `filter_*()` functions, return
+an `admiral_df` with the metadata of the dataset passed in. This holds
+even for functions which use
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) and
+[`ungroup()`](https://dplyr.tidyverse.org/reference/group_by.html)
+internally, such as
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/derive_var_extreme_flag.md):
+
+``` r
+adlb %>%
+  filter(is.na(DTYPE)) %>%
+  derive_var_extreme_flag(
+    by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+    order = exprs(ADT),
+    new_var = LASTFL,
+    mode = "last"
+  ) %>%
+  get_dataset_name()
+#> [1] "ADLB"
+```
+
+Functions which build a new dataset from other inputs, such as
+[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/create_period_dataset.md)
+or
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/create_query_data.md),
+return an `admiral_df` without metadata, as the metadata of their input
+does not describe their output.
+
+#### `{dplyr}` operations
 
 Operations which change the values or the order of the records, but keep
 the data frame they were given, keep everything. This covers most of the
@@ -624,29 +657,6 @@ adlb_tbl %>%
 #> [1] "ADLB"
 ```
 
-#### `{admiral}` functions
-
-All [admiral](https://pharmaverse.github.io/admiral/) functions return
-an `admiral_df`, so the class is always kept. The metadata, however, is
-not guaranteed to be: functions which build their result from a grouped
-or summarized dataset internally lose it, while others keep it. For
-example,
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/derive_var_extreme_flag.md)
-drops it:
-
-``` r
-adlb %>%
-  filter(is.na(DTYPE)) %>%
-  derive_var_extreme_flag(
-    by_vars = exprs(STUDYID, USUBJID, PARAMCD),
-    order = exprs(ADT),
-    new_var = LASTFL,
-    mode = "last"
-  ) %>%
-  get_dataset_name()
-#> NULL
-```
-
 ### Dropped
 
 [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html),
@@ -685,8 +695,9 @@ again with the metadata after the operation.
 
 ## Recommendations
 
-- **Tag the dataset late.** As the metadata may be lost during a
-  derivation, call
+- **Tag the dataset late.** As some [dplyr](https://dplyr.tidyverse.org)
+  and [tidyr](https://tidyr.tidyverse.org) operations drop the metadata,
+  call
   [`admiral_df()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/admiral_df.md)
   once the dataset is (nearly) finished, or just before you want to
   summarize it, rather than at the start of the script.

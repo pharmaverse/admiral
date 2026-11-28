@@ -5,9 +5,10 @@
 Tags a data frame with the `admiral_df` class and stores its metadata:
 the key variables – the variables which uniquely identify its records –
 the dataset name, and the ADaM dataset class. Call it on the finished
-dataset, once it has been derived, e.g. just before summarizing it: the
-metadata is not guaranteed to survive the derivations which build the
-dataset (see Details). The metadata is read back with
+dataset, once it has been derived, e.g. just before summarizing it:
+`{admiral}` functions keep the metadata, but some `{dplyr}` and
+`{tidyr}` operations drop it (see Details). The metadata is read back
+with
 [`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/get_dataset_keys.md),
 [`get_dataset_name()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/get_dataset_name.md),
 and
@@ -128,13 +129,20 @@ the keys defined in a `{metacore}` specification, extract them in the
 calling code, e.g.
 `chr2vars(metacore::get_keys(spec, "ADVS")$variable)`.
 
-All `{admiral}` dataset functions tag their output with the `admiral_df`
-class, but they do not carry the metadata through. The core `{dplyr}`
-verbs (`mutate()`, [`filter()`](https://rdrr.io/r/stats/filter.html),
-`arrange()`, `select()`, `rename()`, `slice()`, `distinct()`, joins
-where `dataset` is `x`, ...) restore data frame attributes, so the
-metadata survives those. It is *not* preserved by operations which build
-a new data frame, in particular:
+`{admiral}` functions which modify a dataset, such as the `derive_*()`
+and `filter_*()` functions, return an `admiral_df` with the metadata of
+the dataset passed in. Functions which build a new dataset from other
+inputs, such as
+[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/create_period_dataset.md),
+return an `admiral_df` without the metadata of their input, as it does
+not describe their output.
+
+The core `{dplyr}` verbs (`mutate()`,
+[`filter()`](https://rdrr.io/r/stats/filter.html), `arrange()`,
+`select()`, `rename()`, `slice()`, `distinct()`, joins where `dataset`
+is `x`, ...) restore data frame attributes, so the metadata survives
+those. It is *not* preserved by operations which build a new data frame,
+in particular:
 
 - `summarise()`,
 
