@@ -56,6 +56,10 @@ updated to state that `{admiral}` creates date-times in UTC. (#2763)
 `DOSE_WINDOW` column of `lookup_table` contains unsupported or missing values for the
 dose frequencies in the input dataset. (#3215)
 
+- `derive_var_atoxgr_dir()` no longer drops records not covered by any `FILTER` in the
+grading metadata; they are kept with a missing grade. The DAIDS `"Phosphate, Low"` criteria
+were also fixed so that subjects aged exactly 14 are graded. (#3219)
+
 ## Breaking Changes
 
 - `compute_qual_imputation()` now requires qualified results to match

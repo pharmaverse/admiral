@@ -5621,6 +5621,19 @@ exp_phosd_daids_le14y_si <- tibble::tribble(
     ADT = lubridate::ymd("2023-07-01")
   )
 
+# Exactly 14 years of age and one day before 15th birthday use 1 to 14 years criteria
+exp_phosd_daids_14y_si <- tibble::tribble(
+  ~AVAL,  ~AVALU,    ~ATOXGRL, ~TESTNUM, ~BRTHDT,
+  0.8,    "mmol/L",  "3",      44,       "2009-07-01",
+  0.96,   "mmol/L",  "2",      45,       "2008-07-02",
+  1.13,   "mmol/L",  "0",      46,       "2008-07-02",
+) %>%
+  mutate(
+    ATOXDSCL = "Phosphate, Low",
+    BRTHDT = lubridate::ymd(BRTHDT),
+    ADT = lubridate::ymd("2023-07-01")
+  )
+
 exp_phosd_daids_le14y_cv <- tibble::tribble(
   ~AVAL,  ~AVALU,    ~ATOXGRL, ~TESTNUM,
   1.49,   "MM3",     NA,       20,
@@ -5638,6 +5651,18 @@ exp_phosd_daids_le14y_cv <- tibble::tribble(
   mutate(
     ATOXDSCL = "Phosphate, Low",
     BRTHDT = lubridate::ymd("2022-07-01"),
+    ADT = lubridate::ymd("2023-07-01")
+  )
+
+exp_phosd_daids_14y_cv <- tibble::tribble(
+  ~AVAL,  ~AVALU,    ~ATOXGRL, ~TESTNUM, ~BRTHDT,
+  2.4,    "mg/dL",   "3",      44,       "2009-07-01",
+  2.9,    "mg/dL",   "2",      45,       "2008-07-02",
+  3.5,    "mg/dL",   "0",      46,       "2008-07-02",
+) %>%
+  mutate(
+    ATOXDSCL = "Phosphate, Low",
+    BRTHDT = lubridate::ymd(BRTHDT),
     ADT = lubridate::ymd("2023-07-01")
   )
 
@@ -5719,6 +5744,7 @@ exp_phosd_daids_noage_cv <- exp_phosd_daids_gt14y_cv %>%
 exp_phosd_daids_si <- exp_phosd_daids_gt14y_si %>%
   bind_rows(
     exp_phosd_daids_le14y_si,
+    exp_phosd_daids_14y_si,
     exp_phosd_daids_lt1y_si,
     exp_phosd_daids_noage_si
   )
@@ -5727,6 +5753,7 @@ exp_phosd_daids_si <- exp_phosd_daids_gt14y_si %>%
 exp_phosd_daids_cv <- exp_phosd_daids_gt14y_cv %>%
   bind_rows(
     exp_phosd_daids_le14y_cv,
+    exp_phosd_daids_14y_cv,
     exp_phosd_daids_lt1y_cv,
     exp_phosd_daids_noage_cv
   )
@@ -7081,4 +7108,32 @@ test_that("derive_var_atoxgr_dir Test 134: ERROR when CRITERIA different with sa
     ),
     NULL
   )
+})
+
+## Test 135: records not covered by any FILTER are kept and not graded ----
+test_that("derive_var_atoxgr_dir Test 135: records not covered by any FILTER are kept and not graded", {
+  # metadata only covers males, records where SEX is NA are not graded by first FILTER
+  # but remain eligible for the second FILTER
+  meta_phos <- admiral::atoxgr_criteria_daids %>%
+    filter(TERM == "Phosphate, Low", SUBGROUP == "> 14 years of age") %>%
+    mutate(FILTER = "SEX == \"M\"") %>%
+    bind_rows(
+      admiral::atoxgr_criteria_daids %>%
+        filter(TERM == "Phosphate, Low", SUBGROUP == "> 14 years of age") %>%
+        mutate(FILTER = "is.na(SEX)")
+    )
+
+  expected <- tibble::tribble(
+    ~SEX,          ~AVAL, ~ANRLO, ~AVALU,   ~ATOXGRL,      ~TESTNUM,
+    "M",           0.31,  0.8,    "mmol/L", "4",           1,
+    "F",           0.31,  0.8,    "mmol/L", NA_character_, 2,
+    NA_character_, 0.31,  0.8,    "mmol/L", "4",           3,
+  ) %>%
+    mutate(
+      ATOXDSCL = "Phosphate, Low",
+      BRTHDT = lubridate::ymd("2000-07-01"),
+      ADT = lubridate::ymd("2023-07-01")
+    )
+
+  test_low(expected = expected, meta = meta_phos)
 })
