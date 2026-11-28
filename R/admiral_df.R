@@ -14,10 +14,18 @@
 #'   attribute
 #' @param dataset_class Character scalar, stored in the `"admiral_dataset_class"`
 #'   attribute
+#' @param metadata_from A dataset (or `NULL`) whose metadata is copied to `x`,
+#'   usually the input dataset of the calling function
 #'
 #' @details
 #'   An argument left as `NULL` leaves the corresponding attribute untouched, so
 #'   that tagging a dataset which already carries metadata does not remove it.
+#'
+#'   The metadata of `metadata_from` is copied first, and `dataset_keys`,
+#'   `dataset_name` and `dataset_class` override it. As some `{dplyr}`
+#'   operations, e.g. `group_by()` followed by `ungroup()`, drop the attributes,
+#'   admiral's dataset-producing functions pass their input dataset as
+#'   `metadata_from`, so that their output keeps its metadata.
 #'
 #' @return
 #'   If `x` is `NULL`, `NULL` is returned unchanged. Otherwise `x` with the
@@ -26,9 +34,19 @@
 #'
 #' @keywords internal
 #' @family internal
-new_admiral_df <- function(x, dataset_keys = NULL, dataset_name = NULL, dataset_class = NULL) {
+new_admiral_df <- function(x,
+                           dataset_keys = NULL,
+                           dataset_name = NULL,
+                           dataset_class = NULL,
+                           metadata_from = NULL) {
   if (is.null(x)) {
     return(x)
+  }
+  for (name in c("admiral_dataset_keys", "admiral_dataset_name", "admiral_dataset_class")) {
+    value <- attr(metadata_from, name, exact = TRUE)
+    if (!is.null(value)) {
+      attr(x, name) <- value
+    }
   }
   if (!is.null(dataset_keys)) {
     attr(x, "admiral_dataset_keys") <- dataset_keys
@@ -61,9 +79,9 @@ device_classes <- c("ADDL", "MDBDS", "MDTTE", "MDOCCDS")
 #' Tags a data frame with the `admiral_df` class and stores its metadata: the
 #' key variables -- the variables which uniquely identify its records -- the
 #' dataset name, and the ADaM dataset class. Call it on the finished dataset,
-#' once it has been derived, e.g. just before summarizing it: the metadata is
-#' not guaranteed to survive the derivations which build the dataset (see
-#' Details). The metadata is read back with [get_dataset_keys()],
+#' once it has been derived, e.g. just before summarizing it: `{admiral}`
+#' functions keep the metadata, but some `{dplyr}` and `{tidyr}` operations drop
+#' it (see Details). The metadata is read back with [get_dataset_keys()],
 #' [get_dataset_name()], and [get_dataset_class()].
 #'
 #' Called on a dataset which is already an `admiral_df`, it updates the
@@ -124,11 +142,15 @@ device_classes <- c("ADDL", "MDBDS", "MDTTE", "MDOCCDS")
 #'   keys defined in a `{metacore}` specification, extract them in the calling
 #'   code, e.g. `chr2vars(metacore::get_keys(spec, "ADVS")$variable)`.
 #'
-#'   All `{admiral}` dataset functions tag their output with the `admiral_df`
-#'   class, but they do not carry the metadata through. The core `{dplyr}` verbs
-#'   (`mutate()`, `filter()`, `arrange()`, `select()`, `rename()`, `slice()`,
-#'   `distinct()`, joins where `dataset` is `x`, ...) restore data frame
-#'   attributes, so the metadata survives those. It is *not* preserved by
+#'   `{admiral}` functions which modify a dataset, such as the `derive_*()` and
+#'   `filter_*()` functions, return an `admiral_df` with the metadata of the
+#'   dataset passed in. Functions which build a new dataset from other inputs,
+#'   such as [create_period_dataset()], return an `admiral_df` without the
+#'   metadata of their input, as it does not describe their output.
+#'
+#'   The core `{dplyr}` verbs (`mutate()`, `filter()`, `arrange()`, `select()`,
+#'   `rename()`, `slice()`, `distinct()`, joins where `dataset` is `x`, ...)
+#'   restore data frame attributes, so the metadata survives those. It is *not* preserved by
 #'   operations which build a new data frame, in particular:
 #'
 #'   * `summarise()`,

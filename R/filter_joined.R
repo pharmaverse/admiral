@@ -507,6 +507,8 @@ filter_joined <- function(dataset,
                           filter_add = NULL,
                           filter_join,
                           check_type = "warning") {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   # Check input parameters
   assert_vars(by_vars)
   assert_vars(join_vars)
@@ -571,7 +573,7 @@ filter_joined <- function(dataset,
     ungroup() %>%
     select(colnames(dataset)) %>%
     remove_tmp_vars() %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset_orig)
 }
 
 #' Count Number of Observations Where a Variable Equals a Value

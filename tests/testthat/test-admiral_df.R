@@ -54,6 +54,48 @@ test_that("new_admiral_df Test 4: keeps the metadata already set", {
   expect_identical(attr(actual, "admiral_dataset_class"), "ADSL")
 })
 
+## Test 4a: the metadata of `metadata_from` is copied ----
+test_that("new_admiral_df Test 4a: the metadata of `metadata_from` is copied", {
+  source <- admiral_df(
+    tibble::tibble(USUBJID = "1", AVAL = 10),
+    dataset_keys = exprs(USUBJID),
+    dataset_name = "ADSL",
+    dataset_class = "ADSL"
+  )
+  # e.g. the output of `group_by()` and `ungroup()`, which drop the attributes
+  x <- tibble::tibble(USUBJID = "1", AVAL = 10, FLAG = "Y")
+
+  actual <- new_admiral_df(x, metadata_from = source)
+
+  expect_s3_class(actual, "admiral_df")
+  expect_identical(attr(actual, "admiral_dataset_keys"), "USUBJID")
+  expect_identical(attr(actual, "admiral_dataset_name"), "ADSL")
+  expect_identical(attr(actual, "admiral_dataset_class"), "ADSL")
+
+  # a dataset without metadata adds none
+  plain <- new_admiral_df(x, metadata_from = tibble::tibble(USUBJID = "1"))
+  expect_null(attr(plain, "admiral_dataset_name"))
+  expect_null(attr(new_admiral_df(x, metadata_from = NULL), "admiral_dataset_name"))
+})
+
+## Test 4b: the metadata supplied overrides `metadata_from` ----
+test_that("new_admiral_df Test 4b: the metadata supplied overrides `metadata_from`", {
+  source <- admiral_df(
+    tibble::tibble(USUBJID = "1"),
+    dataset_keys = exprs(USUBJID),
+    dataset_name = "ADSL"
+  )
+
+  actual <- new_admiral_df(
+    tibble::tibble(USUBJID = "1"),
+    dataset_name = "ADSL2",
+    metadata_from = source
+  )
+
+  expect_identical(attr(actual, "admiral_dataset_name"), "ADSL2")
+  expect_identical(attr(actual, "admiral_dataset_keys"), "USUBJID")
+})
+
 # admiral_df ----
 ## Test 5: stores the keys, name, ADaM class, and the admiral_df class ----
 test_that("admiral_df Test 5: stores the keys, name, ADaM class, and the admiral_df class", {
@@ -226,6 +268,102 @@ test_that("admiral_df Test 10: the metadata and the class survive a dplyr pipeli
   expect_equal(attr(actual, "admiral_dataset_name"), "ADVS")
   expect_equal(attr(actual, "admiral_dataset_class"), "BDS")
   expect_s3_class(actual, "admiral_df")
+})
+
+## Test 10a: admiral functions keep the metadata of their input ----
+test_that("admiral_df Test 10a: admiral functions keep the metadata of their input", {
+  input <- admiral_df(
+    tibble::tribble(
+      ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISITN, ~ADT,                ~AVAL,
+      "S",      "1",      "DIABP",         0, lubridate::ymd("2020-01-01"),    51,
+      "S",      "1",      "DIABP",         1, lubridate::ymd("2020-01-08"),    55,
+      "S",      "2",      "DIABP",         0, lubridate::ymd("2020-01-02"),    79,
+      "S",      "2",      "DIABP",         1, lubridate::ymd("2020-01-09"),    70
+    ),
+    dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, AVISITN),
+    dataset_name = "ADVS",
+    dataset_class = "BDS"
+  )
+  adsl <- tibble::tribble(
+    ~STUDYID, ~USUBJID, ~TRTSDT,
+    "S",      "1",      lubridate::ymd("2020-01-01"),
+    "S",      "2",      lubridate::ymd("2020-01-02")
+  )
+  expect_metadata <- function(actual) {
+    expect_s3_class(actual, "admiral_df")
+    expect_identical(
+      attr(actual, "admiral_dataset_keys"),
+      c("STUDYID", "USUBJID", "PARAMCD", "AVISITN")
+    )
+    expect_identical(attr(actual, "admiral_dataset_name"), "ADVS")
+    expect_identical(attr(actual, "admiral_dataset_class"), "BDS")
+  }
+
+  # these functions use `group_by()` and `ungroup()`, or build their output
+  # from a new dataset, which drops the attributes
+  expect_metadata(
+    derive_var_extreme_flag(
+      input,
+      by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+      order = exprs(ADT),
+      new_var = LASTFL,
+      mode = "last"
+    )
+  )
+  expect_metadata(
+    derive_vars_joined(
+      input,
+      dataset_add = adsl,
+      by_vars = exprs(STUDYID, USUBJID),
+      new_vars = exprs(TRTSDT),
+      join_type = "all"
+    )
+  )
+  expect_metadata(
+    restrict_derivation(
+      input,
+      derivation = derive_var_extreme_flag,
+      args = params(
+        by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+        order = exprs(ADT),
+        new_var = BASEFL,
+        mode = "first"
+      ),
+      filter = AVISITN == 0
+    )
+  )
+  expect_metadata(
+    slice_derivation(
+      input,
+      derivation = derive_var_extreme_flag,
+      args = params(
+        by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+        order = exprs(ADT),
+        new_var = FIRSTFL
+      ),
+      derivation_slice(filter = AVISITN == 0, args = params(mode = "first")),
+      derivation_slice(filter = TRUE, args = params(mode = "last"))
+    )
+  )
+  expect_metadata(
+    derive_vars_merged(input, dataset_add = adsl, by_vars = exprs(STUDYID, USUBJID))
+  )
+  expect_metadata(
+    derive_summary_records(
+      input,
+      dataset_add = input,
+      by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+      set_values_to = exprs(AVAL = mean(AVAL), AVISITN = 99)
+    )
+  )
+  expect_metadata(
+    filter_extreme(
+      input,
+      by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+      order = exprs(ADT),
+      mode = "first"
+    )
+  )
 })
 
 ## Test 11: an error is issued for invalid arguments ----

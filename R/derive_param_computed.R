@@ -556,7 +556,7 @@ derive_param_computed <- function(dataset = NULL,
     select(-all_of(analysis_vars_chr[str_detect(analysis_vars_chr, "\\.")]))
 
   bind_rows(dataset, hori_data) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Asserts `parameters` Argument and Converts to List of Expressions

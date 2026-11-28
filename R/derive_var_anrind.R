@@ -104,5 +104,5 @@ derive_var_anrind <- function(dataset,
       )
     )
 
-  new_admiral_df(result)
+  new_admiral_df(result, metadata_from = dataset)
 }

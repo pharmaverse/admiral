@@ -135,6 +135,8 @@ derive_vars_duration <- function(dataset,
                                  add_one = TRUE,
                                  trunc_out = FALSE,
                                  type = "duration") {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   new_var <- assert_symbol(enexpr(new_var))
   new_var_unit <- assert_symbol(enexpr(new_var_unit), optional = TRUE)
   start_date <- assert_symbol(enexpr(start_date))
@@ -193,5 +195,5 @@ derive_vars_duration <- function(dataset,
       mutate(!!new_var_unit := if_else(is.na(!!new_var), NA_character_, original_out_unit))
   }
 
-  new_admiral_df(dataset)
+  new_admiral_df(dataset, metadata_from = dataset_orig)
 }

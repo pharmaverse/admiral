@@ -785,7 +785,7 @@ derive_vars_joined <- function(dataset,
       )
     ) %>%
     remove_tmp_vars() %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Join Data for "joined" functions

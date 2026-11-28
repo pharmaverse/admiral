@@ -7,7 +7,8 @@ provides a `summary()` method for checking it. See the "Summarizing ADaM
 Datasets" article for details.
 
   - All `{admiral}` dataset functions now tag their output datasets with this
-    class, preserving their existing classes. (#3160)
+    class, preserving their existing classes. Functions which modify a dataset
+    keep its metadata. (#3160)
 
   - Added function `admiral_df()`, which tags a data frame with the class and
     stores its metadata: the key variables -- the variables which uniquely

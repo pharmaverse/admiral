@@ -8,7 +8,8 @@ new_admiral_df(
   x,
   dataset_keys = NULL,
   dataset_name = NULL,
-  dataset_class = NULL
+  dataset_class = NULL,
+  metadata_from = NULL
 )
 }
 \arguments{
@@ -38,6 +39,13 @@ attribute
 \describe{
 \item{Default value}{\code{NULL}}
 }}
+
+\item{metadata_from}{A dataset (or \code{NULL}) whose metadata is copied to \code{x},
+usually the input dataset of the calling function
+
+\describe{
+\item{Default value}{\code{NULL}}
+}}
 }
 \value{
 If \code{x} is \code{NULL}, \code{NULL} is returned unchanged. Otherwise \code{x} with the
@@ -55,6 +63,12 @@ dataset-producing functions apply to their output. Users call
 \details{
 An argument left as \code{NULL} leaves the corresponding attribute untouched, so
 that tagging a dataset which already carries metadata does not remove it.
+
+The metadata of \code{metadata_from} is copied first, and \code{dataset_keys},
+\code{dataset_name} and \code{dataset_class} override it. As some \code{{dplyr}}
+operations, e.g. \code{group_by()} followed by \code{ungroup()}, drop the attributes,
+admiral's dataset-producing functions pass their input dataset as
+\code{metadata_from}, so that their output keeps its metadata.
 }
 \seealso{
 Other internal:

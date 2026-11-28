@@ -140,5 +140,5 @@ derive_var_obs_number <- function(dataset,
   data %>%
     mutate(!!new_var := row_number()) %>%
     ungroup() %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

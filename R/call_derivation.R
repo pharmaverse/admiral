@@ -107,6 +107,8 @@
 #'     max_dates = exprs(TRTEDT)
 #'   )
 call_derivation <- function(dataset = NULL, derivation, variable_params, ...) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   assert_data_frame(dataset, optional = TRUE)
   assert_s3_class(derivation, "function")
   assert_list_of(variable_params, "params")
@@ -144,7 +146,7 @@ call_derivation <- function(dataset = NULL, derivation, variable_params, ...) {
     dataset <- eval_tidy(call, env = eval_env)
   }
 
-  new_admiral_df(dataset)
+  new_admiral_df(dataset, metadata_from = dataset_orig)
 }
 
 #' Create a Set of Parameters

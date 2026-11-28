@@ -355,7 +355,7 @@ derive_var_atoxgr_dir <- function(dataset,
       filter(!!tox_description_var != list_of_terms$TERM[i])
   }
 
-  new_admiral_df(out_data)
+  new_admiral_df(out_data, metadata_from = dataset)
 }
 
 
@@ -450,5 +450,5 @@ derive_var_atoxgr <- function(dataset,
       (ATOXGRH == "0" | is.na(!!hitox_description_var)) & ATOXGRL == "0" ~ "0",
       TRUE ~ NA_character_
     )) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

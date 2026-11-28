@@ -334,6 +334,7 @@ builds a new one. The table below summarizes what common operations do to an
 ```{r echo=FALSE}
 ops <- tribble(
   ~Operation, ~Class, ~Metadata,
+  "`{admiral}` functions, e.g. `derive_var_extreme_flag()`", "kept", "kept",
   "`mutate()`, `filter()`, `arrange()`, `slice()`, `relocate()`, `head()`", "kept", "kept",
   "`mutate(.by = )`, `filter(.by = )`", "kept", "kept",
   "`left_join()` etc. and `semi_join()`/`anti_join()`, dataset as `x`", "kept", "kept",
@@ -345,13 +346,38 @@ ops <- tribble(
   "`summarise()`, `reframe()`", "dropped", "dropped",
   "`left_join()` etc., dataset as `y`", "dropped", "dropped",
   "`bind_rows()`, dataset *not* the first argument", "dropped", "dropped",
-  "`tidyr::pivot_longer()`, `pivot_wider()`, `complete()`, `nest()`/`unnest()`", "dropped", "dropped",
-  "`{admiral}` functions, e.g. `derive_var_extreme_flag()`", "kept", "not guaranteed"
+  "`tidyr::pivot_longer()`, `pivot_wider()`, `complete()`, `nest()`/`unnest()`", "dropped", "dropped"
 )
 knitr::kable(ops)
 ```
 
 ## Kept
+
+### `{admiral}` functions
+
+`{admiral}` functions which modify a dataset, such as the `derive_*()` and
+`filter_*()` functions, return an `admiral_df` with the metadata of the dataset
+passed in. This holds even for functions which use `group_by()` and `ungroup()`
+internally, such as `derive_var_extreme_flag()`:
+
+```{r}
+adlb %>%
+  filter(is.na(DTYPE)) %>%
+  derive_var_extreme_flag(
+    by_vars = exprs(STUDYID, USUBJID, PARAMCD),
+    order = exprs(ADT),
+    new_var = LASTFL,
+    mode = "last"
+  ) %>%
+  get_dataset_name()
+```
+
+Functions which build a new dataset from other inputs, such as
+`create_period_dataset()` or `create_query_data()`, return an `admiral_df`
+without metadata, as the metadata of their input does not describe their
+output.
+
+### `{dplyr}` operations
 
 Operations which change the values or the order of the records, but keep the
 data frame they were given, keep everything. This covers most of the code in a
@@ -416,25 +442,6 @@ adlb_tbl %>%
   get_dataset_name()
 ```
 
-### `{admiral}` functions
-
-All `{admiral}` functions return an `admiral_df`, so the class is always kept.
-The metadata, however, is not guaranteed to be: functions which build their
-result from a grouped or summarized dataset internally lose it, while others
-keep it. For example, `derive_var_extreme_flag()` drops it:
-
-```{r}
-adlb %>%
-  filter(is.na(DTYPE)) %>%
-  derive_var_extreme_flag(
-    by_vars = exprs(STUDYID, USUBJID, PARAMCD),
-    order = exprs(ADT),
-    new_var = LASTFL,
-    mode = "last"
-  ) %>%
-  get_dataset_name()
-```
-
 ## Dropped
 
 `summarise()`, the `{tidyr}` reshaping functions, and the grouped pipelines
@@ -462,7 +469,8 @@ Otherwise, call `admiral_df()` again with the metadata after the operation.
 
 # Recommendations
 
-- **Tag the dataset late.** As the metadata may be lost during a derivation,
+- **Tag the dataset late.** As some `{dplyr}` and `{tidyr}` operations drop the
+  metadata,
   call `admiral_df()` once the dataset is (nearly) finished, or just before you
   want to summarize it, rather than at the start of the script.
 - **Re-tag after operations which drop it.** If you need the summary in the

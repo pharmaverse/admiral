@@ -275,5 +275,5 @@ derive_param_framingham <- function(dataset,
       !!!set_values_to
     )
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

@@ -217,5 +217,5 @@ derive_vars_transposed <- function(dataset,
       )
     }
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
