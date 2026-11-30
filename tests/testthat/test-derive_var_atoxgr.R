@@ -7136,7 +7136,8 @@ test_that("derive_var_atoxgr_dir Test 135: records not covered by any FILTER are
     )
 
   test_low(expected = expected, meta = meta_phos)
-  
+})
+
 ## Test 136: correct criteria with more than one row per FILTER ----
 test_that("derive_var_atoxgr_dir Test 136: correct criteria with more than one row per FILTER", {
   # SI and CV metadata combined and sorted so rows for each FILTER are interleaved
