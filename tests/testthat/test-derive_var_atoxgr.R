@@ -7136,4 +7136,30 @@ test_that("derive_var_atoxgr_dir Test 135: records not covered by any FILTER are
     )
 
   test_low(expected = expected, meta = meta_phos)
+  
+## Test 136: correct criteria with more than one row per FILTER ----
+test_that("derive_var_atoxgr_dir Test 136: correct criteria with more than one row per FILTER", {
+  # SI and CV metadata combined and sorted so rows for each FILTER are interleaved
+  meta_combined <- bind_rows(
+    admiral::atoxgr_criteria_daids,
+    admiral::atoxgr_criteria_daids_uscv
+  ) %>%
+    arrange(TERM, SUBGROUP)
+
+  expected <- tibble::tribble(
+    ~AVAL, ~ANRLO, ~AVALU,   ~BRTHDT,      ~ATOXGRL, ~TESTNUM,
+    # > 14 years of age
+    0.8,   0.8,    "mmol/L", "2000-07-01", "0",      1,
+    2.5,   2.5,    "mg/dL",  "2000-07-01", "0",      2,
+    # 1 to 14 years of age
+    0.8,   0.8,    "mmol/L", "2013-07-01", "3",      3,
+    2.4,   2.5,    "mg/dL",  "2013-07-01", "3",      4,
+  ) %>%
+    mutate(
+      ATOXDSCL = "Phosphate, Low",
+      BRTHDT = lubridate::ymd(BRTHDT),
+      ADT = lubridate::ymd("2023-07-01")
+    )
+
+  test_low(expected = expected, meta = meta_combined)
 })
