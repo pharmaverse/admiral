@@ -99,6 +99,13 @@
   frequencies in the input dataset.
   ([\#3215](https://github.com/pharmaverse/admiral/issues/3215))
 
+- [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md)
+  now applies the correct grading criteria for each `FILTER` when the
+  grading metadata contains more than one row per `FILTER` (e.g., SI and
+  CV criteria combined). Previously records could be graded using
+  another `FILTER`’s criteria.
+  ([\#3221](https://github.com/pharmaverse/admiral/issues/3221))
+
 ### Breaking Changes
 
 - [`compute_qual_imputation()`](https:/pharmaverse.github.io/admiral/main/reference/compute_qual_imputation.md)
