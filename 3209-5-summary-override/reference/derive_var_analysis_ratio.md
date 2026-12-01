@@ -107,6 +107,7 @@ data %>%
   derive_var_analysis_ratio(numer_var = AVAL, denom_var = BASE) %>%
   derive_var_analysis_ratio(numer_var = AVAL, denom_var = ANRLO) %>%
   derive_var_analysis_ratio(numer_var = AVAL, denom_var = ANRHI)
+#> # An admiral dataset
 #> # A tibble: 6 × 10
 #>   USUBJID PARAMCD   SEQ  AVAL  BASE ANRLO ANRHI R2BASE R2ANRLO R2ANRHI
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <dbl>  <dbl>   <dbl>   <dbl>
@@ -122,6 +123,7 @@ data %>%
   derive_var_analysis_ratio(numer_var = AVAL, denom_var = BASE, new_var = R01BASE) %>%
   derive_var_analysis_ratio(numer_var = AVAL, denom_var = ANRLO, new_var = R01ANRLO) %>%
   derive_var_analysis_ratio(numer_var = AVAL, denom_var = ANRHI, new_var = R01ANRHI)
+#> # An admiral dataset
 #> # A tibble: 6 × 10
 #>   USUBJID PARAMCD   SEQ  AVAL  BASE ANRLO ANRHI R01BASE R01ANRLO R01ANRHI
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <dbl>   <dbl>    <dbl>    <dbl>

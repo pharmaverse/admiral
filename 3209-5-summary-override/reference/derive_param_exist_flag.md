@@ -275,6 +275,7 @@ derive_param_exist_flag(
     PARAM = "Measurable Disease at Baseline"
   )
 )
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 3 × 6
 #>   STUDYID USUBJID AVALC  AVAL PARAMCD PARAM                         
 #>   <chr>   <chr>   <chr> <dbl> <chr>   <chr>                         

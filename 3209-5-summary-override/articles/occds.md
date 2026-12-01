@@ -205,6 +205,7 @@ facm <- tibble::tribble(
 )
 
 derive_vars_atc(cm, dataset_facm = facm, id_vars = exprs(FAGRPID))
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 5 × 9
 #>   STUDYID USUBJID      CMGRPID CMREFID CMDECOD       ATC1CD ATC2CD ATC3CD ATC4CD
 #>   <chr>   <chr>        <chr>   <chr>   <chr>         <chr>  <chr>  <chr>  <chr> 
@@ -228,6 +229,7 @@ be:
 adae <- mutate(adae, TRTP = TRT01P, TRTA = TRT01A)
 
 count(adae, TRTP, TRTA, TRT01P, TRT01A)
+#> # An admiral dataset
 #> # A tibble: 2 × 5
 #>   TRTP                TRTA                TRT01P              TRT01A           n
 #>   <chr>               <chr>               <chr>               <chr>        <int>
@@ -390,6 +392,7 @@ derive_var_ontrtfl(
   ref_start_date = TRTSDT,
   ref_end_date = TRTEDT
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -410,6 +413,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDT,
   ref_end_window = 60
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -435,6 +439,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDTM,
   filter_pre_timepoint = TPT == "PRE"
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   ADTM                TRTSDTM             TRTEDTM             TPT   ONTRTFL
 #>   <dttm>              <dttm>              <dttm>              <chr> <chr>  

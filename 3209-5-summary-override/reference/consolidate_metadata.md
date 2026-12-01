@@ -139,6 +139,7 @@ consolidate_metadata(
   ),
   key_vars = exprs(PARAMCD)
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 4
 #>   SOURCE  PARAMCD ANRLO ANRHI
 #>   <chr>   <chr>   <dbl> <dbl>

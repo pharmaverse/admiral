@@ -247,6 +247,7 @@ derive_param_bsa(
   get_unit_expr = extract_unit(PARAM),
   constant_by_vars = exprs(USUBJID)
 )
+#> # An admiral dataset
 #> # A tibble: 14 × 5
 #>    USUBJID     PARAMCD PARAM                     AVAL VISIT   
 #>    <chr>       <chr>   <chr>                    <dbl> <chr>   
@@ -276,6 +277,7 @@ derive_param_bsa(
   get_unit_expr = extract_unit(PARAM),
   constant_by_vars = exprs(USUBJID)
 )
+#> # An admiral dataset
 #> # A tibble: 14 × 5
 #>    USUBJID     PARAMCD PARAM                     AVAL VISIT   
 #>    <chr>       <chr>   <chr>                    <dbl> <chr>   
@@ -307,6 +309,7 @@ derive_param_bsa(
   ),
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 10 × 5
 #>    USUBJID     PARAMCD PARAM                     AVAL VISIT   
 #>    <chr>       <chr>   <chr>                    <dbl> <chr>   
@@ -343,6 +346,7 @@ derive_param_bsa(
   ),
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 12 × 5
 #>    USUBJID     PARAMCD PARAM                     AVAL VISIT   
 #>    <chr>       <chr>   <chr>                    <dbl> <chr>   

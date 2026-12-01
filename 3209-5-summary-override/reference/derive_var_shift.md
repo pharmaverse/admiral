@@ -117,6 +117,7 @@ data %>%
     from_var = BNRIND,
     to_var = ANRIND
   )
+#> # An admiral dataset
 #> # A tibble: 6 × 7
 #>   USUBJID PARAMCD  AVAL ABLFL BNRIND ANRIND SHIFT1          
 #>   <chr>   <chr>   <dbl> <chr> <chr>  <chr>  <chr>           
@@ -139,6 +140,7 @@ data %>%
     ),
     filter = is.na(ABLFL)
   )
+#> # An admiral dataset
 #> # A tibble: 6 × 7
 #>   USUBJID PARAMCD  AVAL ABLFL BNRIND ANRIND SHIFT1        
 #>   <chr>   <chr>   <dbl> <chr> <chr>  <chr>  <chr>         

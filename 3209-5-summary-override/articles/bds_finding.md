@@ -351,6 +351,7 @@ advs <- advs %>%
   )
 
 count(advs, VISITNUM, VISIT, AVISITN, AVISIT)
+#> # An admiral dataset
 #> # A tibble: 15 × 5
 #>    VISITNUM VISIT               AVISITN AVISIT       n
 #>       <dbl> <chr>                 <dbl> <chr>    <int>
@@ -371,6 +372,7 @@ count(advs, VISITNUM, VISIT, AVISITN, AVISIT)
 #> 15    201   RETRIEVAL                NA NA          26
 
 count(advs, VSTPTNUM, VSTPT, ATPTN, ATPT)
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   VSTPTNUM VSTPT                          ATPTN ATPT                           n
 #>      <dbl> <chr>                          <dbl> <chr>                      <int>
@@ -492,6 +494,7 @@ advs <- derive_basetype_records(
 )
 
 count(advs, ATPT, ATPTN, BASETYPE)
+#> # An admiral dataset
 #> # A tibble: 4 × 4
 #>   ATPT                           ATPTN BASETYPE                                n
 #>   <chr>                          <dbl> <chr>                               <int>
@@ -725,6 +728,7 @@ be:
 advs <- mutate(advs, TRTP = TRT01P, TRTA = TRT01A)
 
 count(advs, TRTP, TRTA, TRT01P, TRT01A)
+#> # An admiral dataset
 #> # A tibble: 2 × 5
 #>   TRTP                TRTA                TRT01P              TRT01A           n
 #>   <chr>               <chr>               <chr>               <chr>        <int>

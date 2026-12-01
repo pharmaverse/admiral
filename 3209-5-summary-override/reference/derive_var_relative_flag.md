@@ -225,6 +225,7 @@ derive_var_relative_flag(
   inclusive = FALSE,
   flag_no_ref_groups = FALSE
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 5
 #>   USUBJID ASTDY ACOVFL AESEQ PSTCOVFL
 #>   <chr>   <dbl> <chr>  <dbl> <chr>   
@@ -266,6 +267,7 @@ response %>%
     selection = "before",
     inclusive = TRUE
   )
+#> # An admiral dataset
 #> # A tibble: 14 × 4
 #>    USUBJID AVISITN AVALC ANL02FL
 #>    <chr>     <dbl> <chr> <chr>  
@@ -300,6 +302,7 @@ response %>%
     filter = AVISITN > 0
   ) %>%
   arrange(USUBJID, AVISITN)
+#> # An admiral dataset
 #> # A tibble: 14 × 4
 #>    USUBJID AVISITN AVALC ANL02FL
 #>    <chr>     <dbl> <chr> <chr>  

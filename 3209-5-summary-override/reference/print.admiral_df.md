@@ -5,9 +5,9 @@
 Prints the dataset name, ADaM class, and key variables stored by
 [`admiral_df()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/admiral_df.md)
 in a header line, followed by the dataset as it would print without the
-`admiral_df` class. The header is only printed if any of them have been
-stored, so that the output of a derivation which merely carries the
-class prints as before.
+`admiral_df` class. The header is always printed, so that it is visible
+whether a dataset is an `admiral_df`. Details which have not been stored
+are left out of it.
 
 If no class has been stored, the class inferred from the dataset (see
 [`infer_dataset_class()`](https:/pharmaverse.github.io/admiral/3209-5-summary-override/reference/infer_dataset_class.md))

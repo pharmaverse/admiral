@@ -88,6 +88,7 @@ data <- tribble(
 )
 
 derive_var_trtdurd(data)
+#> # An admiral dataset
 #> # A tibble: 1 × 3
 #>   TRTSDT     TRTEDT     TRTDURD
 #>   <date>     <date>       <dbl>

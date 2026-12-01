@@ -472,6 +472,7 @@ derive_extreme_event(
 #> the events defined by `events` contains duplicate records with respect to
 #> `USUBJID` and `ADT`
 #> ℹ Run `admiral::get_duplicates_dataset()` to access the duplicate records
+#> # An admiral dataset
 #> # A tibble: 8 × 7
 #>   USUBJID ADTC       AVALC   ADT        PARAMCD PARAM                 TRTSDT    
 #>   <chr>   <chr>      <chr>   <date>     <chr>   <chr>                 <date>    

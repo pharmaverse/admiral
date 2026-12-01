@@ -167,6 +167,7 @@ derive_vars_merged(
   filter_add = PARAMCD == "WEIGHT" & ABLFL == "Y",
   new_vars = exprs(WGTBL = AVAL)
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 2
 #>   USUBJID WGTBL
 #>   <chr>   <dbl>
@@ -208,6 +209,7 @@ derive_vars_merged(
   mode = "last",
   new_vars = exprs(TRTEDY = EXSTDY)
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 2
 #>   USUBJID TRTEDY
 #>   <chr>    <dbl>
@@ -256,6 +258,7 @@ derive_vars_joined(
   mode = "last",
   new_vars = exprs(LSTDOSDY = EXSTDY, LASTDOS = EXDOSE)
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ASTDY AESEQ LSTDOSDY LASTDOS
 #>   <chr>   <dbl> <dbl>    <dbl>   <dbl>
@@ -309,6 +312,7 @@ derive_var_joined_exist_flag(
   filter_join = ANRIND == "HIGH" & ANRIND.join == "HIGH" & ADY.join > ADY + 10,
   new_var = HICONFFL
 )
+#> # An admiral dataset
 #> # A tibble: 10 × 5
 #>    USUBJID PARAMCD   ADY ANRIND HICONFFL
 #>    <chr>   <chr>   <dbl> <chr>  <chr>   
@@ -366,6 +370,7 @@ derive_var_joined_exist_flag(
   filter_join = ANRIND == "HIGH" & all(ANRIND.join == "HIGH"),
   new_var = HICONFFL
 )
+#> # An admiral dataset
 #> # A tibble: 10 × 5
 #>    USUBJID PARAMCD   ADY ANRIND HICONFFL
 #>    <chr>   <chr>   <dbl> <chr>  <chr>   
@@ -439,6 +444,7 @@ derive_var_extreme_flag(
   mode = "last",
   new_var = LSTVISFL
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   USUBJID PARAMCD AVISITN  AVAL LSTVISFL
 #>   <chr>   <chr>     <dbl> <dbl> <chr>   
@@ -460,6 +466,7 @@ derive_var_extreme_flag(
   mode = "last",
   new_var = LSTVISFL
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   USUBJID PARAMCD AVISITN  AVAL LSTVISFL
 #>   <chr>   <chr>     <dbl> <dbl> <chr>   
@@ -480,6 +487,7 @@ derive_var_extreme_flag(
   mode = "last",
   new_var = LSTVISFL
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   USUBJID PARAMCD AVISITN  AVAL LSTVISFL
 #>   <chr>   <chr>     <dbl> <dbl> <chr>   
@@ -538,6 +546,7 @@ derive_summary_records(
     PARAMCD = "AVERAGE DOSE"
   )
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 4
 #>   USUBJID ASTDY  AVAL PARAMCD     
 #>   <chr>   <dbl> <dbl> <chr>       
@@ -576,6 +585,7 @@ derive_vars_merged_summary(
   ),
   missing_values = exprs(AVERDOSE = 0)
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 2
 #>   USUBJID AVERDOSE
 #>   <chr>      <dbl>
@@ -624,6 +634,7 @@ derive_vars_joined_summary(
   new_vars = exprs(CUMDOSA = sum(AVAL, na.rm = TRUE)),
   missing_value = exprs(CUMDOSA = 0)
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 4
 #>   USUBJID   ADY AEDECOD    CUMDOSA
 #>   <chr>   <dbl> <chr>        <dbl>
@@ -668,6 +679,7 @@ derive_param_computed(
     AVALU = "kg/m^2"
   )
 )
+#> # An admiral dataset
 #> # A tibble: 12 × 5
 #>    USUBJID AVISIT   PARAMCD  AVAL AVALU 
 #>    <chr>   <chr>    <chr>   <dbl> <chr> 
@@ -703,6 +715,7 @@ derive_param_computed(
     AVALU = "kg/m^2"
   )
 )
+#> # An admiral dataset
 #> # A tibble: 12 × 5
 #>    USUBJID AVISIT   PARAMCD  AVAL AVALU 
 #>    <chr>   <chr>    <chr>   <dbl> <chr> 

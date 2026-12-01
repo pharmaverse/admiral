@@ -182,6 +182,7 @@ derive_param_rr(
   ),
   get_unit_expr = AVALU
 )
+#> # An admiral dataset
 #> # A tibble: 13 × 6
 #>    USUBJID     PARAMCD PARAM                        AVAL AVALU     VISIT   
 #>    <chr>       <chr>   <chr>                       <dbl> <chr>     <chr>   

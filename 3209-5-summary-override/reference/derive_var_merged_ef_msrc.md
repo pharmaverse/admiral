@@ -281,6 +281,7 @@ to different values.
       source_datasets = list(cm = cm, pr = pr),
       new_var = CANCTRFL
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 2
     #>   USUBJID CANCTRFL
     #>   <chr>   <chr>
@@ -362,6 +363,7 @@ three cases in the output:
       false_value = "N",
       missing_value = NA_character_
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 2
     #>   USUBJID DOSADJFL
     #>   <chr>   <chr>
@@ -431,6 +433,7 @@ adjustment is recorded in any of three sources:
       source_datasets = list(ex = adex, ec = ec, fa = fa),
       new_var = DOSADJFL
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   USUBJID EXLNKID EXADJ DOSADJFL
     #>   <chr>   <chr>   <chr> <chr>

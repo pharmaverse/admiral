@@ -117,6 +117,7 @@ create_period_dataset(
   adsl,
   new_vars = exprs(APERSDT = APxxSDT, APEREDT = APxxEDT, TRTA = TRTxxA)
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 6
 #>   STUDYID USUBJID APERIOD APERSDT    APEREDT    TRTA 
 #>   <chr>   <chr>     <int> <date>     <date>     <chr>
@@ -142,6 +143,7 @@ create_period_dataset(
   adsl,
   new_vars = exprs(PHSDT = PHwSDT, PHEDT = PHwEDT, APHASE = APHASEw)
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   STUDYID USUBJID APHASEN PHSDT      PHEDT      APHASE   
 #>   <chr>   <chr>     <int> <date>     <date>     <chr>    
@@ -166,6 +168,7 @@ create_period_dataset(
   adsl,
   new_vars = exprs(ASPRSDT = PxxSwSDT, ASPREDT = PxxSwEDT)
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 6
 #>   STUDYID USUBJID APERIOD ASPER ASPRSDT    ASPREDT   
 #>   <chr>   <chr>     <int> <int> <date>     <date>    

@@ -95,6 +95,7 @@ data <- tribble(
 )
 
 derive_var_age_years(data, AGE, new_var = AAGE)
+#> # An admiral dataset
 #> # A tibble: 5 × 3
 #>     AGE AGEU     AAGE
 #>   <dbl> <chr>   <dbl>
@@ -113,6 +114,7 @@ data <- tribble(
   48
 )
 derive_var_age_years(data, AGE, age_unit = "months", new_var = AAGE)
+#> # An admiral dataset
 #> # A tibble: 4 × 2
 #>     AGE  AAGE
 #>   <dbl> <dbl>

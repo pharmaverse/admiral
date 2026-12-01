@@ -93,12 +93,14 @@ adex <- adex %>%
   mutate(EXPLDOS = if_else(EXTRT == "PLACEBO", 0, 54))
 
 distinct(adex, EXTRT, EXPLDOS)
+#> # An admiral dataset
 #> # A tibble: 2 × 2
 #>   EXTRT      EXPLDOS
 #>   <chr>        <dbl>
 #> 1 PLACEBO          0
 #> 2 XANOMELINE      54
 count(adex, EXADJ)
+#> # An admiral dataset
 #> # A tibble: 1 × 2
 #>   EXADJ     n
 #>   <chr> <int>
@@ -383,6 +385,7 @@ adex <- adex %>%
   )
 
 count(adex, PARAMCD, PARCAT1)
+#> # An admiral dataset
 #> # A tibble: 10 × 3
 #>    PARAMCD PARCAT1        n
 #>    <chr>   <chr>      <int>
@@ -452,6 +455,7 @@ adex <- derive_vars_merged(
 )
 
 count(adex, PARAMCD, PARAM, PARAMN)
+#> # An admiral dataset
 #> # A tibble: 11 × 4
 #>    PARAMCD  PARAM                                                   PARAMN     n
 #>    <chr>    <chr>                                                    <dbl> <int>

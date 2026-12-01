@@ -121,6 +121,7 @@ filter_exist(
   by_vars = exprs(USUBJID),
   filter_add = AEDECOD == "FATIGUE" & AESEV %in% c("MODERATE", "SEVERE")
 )
+#> # An admiral dataset
 #> # A tibble: 2 × 3
 #>   USUBJID       AGE SEX  
 #>   <chr>       <dbl> <chr>

@@ -341,6 +341,7 @@ blood pressure (DIABP).
       )
     ) %>%
     select(-PARAM)
+    #> # An admiral dataset
     #> # A tibble: 11 × 7
     #>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF
     #>    <chr>       <chr>   <dbl> <chr>    <chr> <date>     <chr>
@@ -381,6 +382,7 @@ values of a variable used in the computation are missing.
       keep_nas = TRUE
     )%>%
     select(-PARAM)
+    #> # An admiral dataset
     #> # A tibble: 12 × 7
     #>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF
     #>    <chr>       <chr>   <dbl> <chr>    <chr> <date>     <chr>
@@ -432,6 +434,7 @@ keeping `NA` values of `ADTF`.
       ),
       keep_nas = exprs(ADTF)
     )
+    #> # An admiral dataset
     #> # A tibble: 11 × 8
     #>    USUBJID     PARAMCD PARAM                   AVAL VISIT AVALU ADT        ADTF
     #>    <chr>       <chr>   <chr>                  <dbl> <chr> <chr> <date>     <chr>
@@ -532,6 +535,7 @@ Derive BMI where `HEIGHT` is measured only once.
       constant_parameters = c("HEIGHT"),
       constant_by_vars = exprs(USUBJID)
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 6
     #>    USUBJID     PARAMCD PARAM                     AVAL AVALU  VISIT
     #>    <chr>       <chr>   <chr>                    <dbl> <chr>  <chr>
@@ -602,6 +606,7 @@ Use data from an additional dataset and other variables than `AVAL`.
         PARAMCD = "CHSF13"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 6
     #>   USUBJID AVISIT PARAMCD QSSTRESN  AVAL QSORRES
     #>   <chr>   <chr>  <chr>      <dbl> <dbl> <chr>
@@ -646,6 +651,7 @@ Specify more than one variable-value pair via `set_values_to`.
       ),
       keep_nas = TRUE
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 6
     #>   USUBJID AVALC ADTM       ADTF  PARAMCD PARAM
     #>   <chr>   <chr> <date>     <chr> <chr>   <chr>

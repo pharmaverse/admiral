@@ -74,6 +74,7 @@ derive_vars_merged(
   dataset_add = select(dm, -DOMAIN),
   by_vars = get_admiral_option("subject_keys")
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 9
 #>   STUDYID DOMAIN USUBJID VSTESTCD VISIT    VSTPT    VSSTRESN   AGE AGEU 
 #>   <chr>   <chr>  <chr>   <chr>    <chr>    <chr>       <dbl> <dbl> <chr>

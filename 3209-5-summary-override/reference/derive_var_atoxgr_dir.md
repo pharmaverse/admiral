@@ -243,6 +243,7 @@ derive_var_atoxgr_dir(data,
   criteria_direction = "L",
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 6
 #>   ATOXDSCL                    AVAL ANRLO ANRHI PARAM                     ATOXGRL
 #>   <chr>                      <dbl> <dbl> <dbl> <chr>                     <chr>  
@@ -268,6 +269,7 @@ derive_var_atoxgr_dir(data,
   criteria_direction = "H",
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 6
 #>   ATOXDSCH                    AVAL ANRLO ANRHI PARAM                    ATOXGRH
 #>   <chr>                      <dbl> <dbl> <dbl> <chr>                    <chr>  

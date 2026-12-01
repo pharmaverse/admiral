@@ -139,6 +139,7 @@ slice_derivation(
     args = params(time_imputation = "last")
   )
 )
+#> # An admiral dataset
 #> # A tibble: 2 × 5
 #>   USUBJID VSDTC      VSTPT            ADTM                ATMF 
 #>   <chr>   <chr>      <chr>            <dttm>              <chr>

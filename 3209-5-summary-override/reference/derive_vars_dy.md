@@ -104,6 +104,7 @@ derive_vars_dy(
   reference_date = TRTSDTM,
   source_vars = exprs(TRTSDTM, ASTDTM, AENDT)
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 6
 #>   TRTSDTM             ASTDTM              AENDT      TRTSDY ASTDY AENDY
 #>   <dttm>              <dttm>              <date>      <dbl> <dbl> <dbl>
@@ -124,6 +125,7 @@ derive_vars_dy(
   reference_date = TRTSDT,
   source_vars = exprs(TRTSDT, DEATHDY = DTHDT)
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 4
 #>   TRTSDT     DTHDT      TRTSDY DEATHDY
 #>   <date>     <date>      <dbl>   <dbl>

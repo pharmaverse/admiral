@@ -72,6 +72,7 @@ adcm <- tribble(
 adcm %>%
   derive_vars_dtm_to_dt(exprs(TRTSDTM, ASTDTM, AENDTM)) %>%
   select(USUBJID, starts_with("TRT"), starts_with("AST"), starts_with("AEN"))
+#> # An admiral dataset
 #> # A tibble: 5 × 7
 #>   USUBJID TRTSDTM             TRTSDT     ASTDTM              ASTDT     
 #>   <chr>   <dttm>              <date>     <dttm>              <date>    

@@ -153,6 +153,7 @@ data <- tribble(
 )
 
 derive_vars_aage(data)
+#> # An admiral dataset
 #> # A tibble: 1 × 4
 #>   BRTHDT     RANDDT      AAGE AAGEU
 #>   <date>     <date>     <dbl> <chr>

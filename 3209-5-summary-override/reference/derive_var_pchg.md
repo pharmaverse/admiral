@@ -58,6 +58,7 @@ advs <- tribble(
   "P02",    "WEIGHT", 76,    NA,     75.3
 )
 derive_var_pchg(advs)
+#> # An admiral dataset
 #> # A tibble: 5 × 6
 #>   USUBJID PARAMCD  AVAL ABLFL  BASE  PCHG
 #>   <chr>   <chr>   <dbl> <chr> <dbl> <dbl>

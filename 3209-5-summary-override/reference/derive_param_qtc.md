@@ -217,6 +217,7 @@ derive_param_qtc(
   ),
   get_unit_expr = AVALU
 )
+#> # An admiral dataset
 #> # A tibble: 11 × 6
 #>    USUBJID     PARAMCD PARAM                                    AVAL AVALU VISIT
 #>    <chr>       <chr>   <chr>                                   <dbl> <chr> <chr>
@@ -243,6 +244,7 @@ derive_param_qtc(
   ),
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 11 × 6
 #>    USUBJID     PARAMCD PARAM                                    AVAL AVALU VISIT
 #>    <chr>       <chr>   <chr>                                   <dbl> <chr> <chr>
@@ -269,6 +271,7 @@ derive_param_qtc(
   ),
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 11 × 6
 #>    USUBJID     PARAMCD PARAM                                    AVAL AVALU VISIT
 #>    <chr>       <chr>   <chr>                                   <dbl> <chr> <chr>

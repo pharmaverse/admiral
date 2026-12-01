@@ -55,6 +55,7 @@ advs <- tribble(
   "P02",    "WEIGHT", 76,    NA,     75.3
 )
 derive_var_chg(advs)
+#> # An admiral dataset
 #> # A tibble: 5 × 6
 #>   USUBJID PARAMCD  AVAL ABLFL  BASE   CHG
 #>   <chr>   <chr>   <dbl> <chr> <dbl> <dbl>
