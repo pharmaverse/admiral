@@ -105,7 +105,7 @@ slice_derivation <- function(dataset,
 
   # Check that every mandatory argument to the derivation function is either passed
   # inside args or present in every slice
-  mandatory_args <- formals(derivation) %>%
+  mandatory_args <- as.list(formals(derivation)) %>%
     keep(is_missing) %>%
     names()
 

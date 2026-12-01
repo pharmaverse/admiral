@@ -274,7 +274,7 @@ derive_var_atoxgr_dir <- function(dataset,
       # subset using FILTER if its not empty
       if (!is.na(meta_this_filter_uniq$FILTER[j])) {
         meta_this_filter <- meta_this_term %>%
-          filter(FILTER == meta_this_term$FILTER[j])
+          filter(FILTER == meta_this_filter_uniq$FILTER[j])
 
         # filter lab data using FILTER from metadata
         grade_this_filter <- grade_this_term %>%
