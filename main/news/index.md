@@ -100,6 +100,13 @@
   ([\#3215](https://github.com/pharmaverse/admiral/issues/3215))
 
 - [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md)
+  no longer drops records not covered by any `FILTER` in the grading
+  metadata; they are kept with a missing grade. The DAIDS
+  `"Phosphate, Low"` criteria were also fixed so that subjects aged
+  exactly 14 are graded.
+  ([\#3219](https://github.com/pharmaverse/admiral/issues/3219))
+
+- [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md)
   now applies the correct grading criteria for each `FILTER` when the
   grading metadata contains more than one row per `FILTER` (e.g., SI and
   CV criteria combined). Previously records could be graded using
