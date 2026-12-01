@@ -536,7 +536,7 @@
     "GRADE_2": "2.5 to < 3.0 mg/dL; 0.81 to < 0.97 mmol/L",
     "GRADE_3": "1.5 to < 2.5 mg/dL; 0.48 to < 0.81 mmol/L",
     "GRADE_4": "< 1.5 mg/dL; < 0.48 mmol/L",
-    "FILTER": "(compute_duration(start_date = BRTHDT, end_date = ADT, trunc_out = TRUE, out_unit = \"years\", add_one = FALSE, type = \"interval\") >= 1 & compute_duration(start_date = BRTHDT, end_date = ADT, trunc_out = TRUE, out_unit = \"years\", add_one = FALSE, type = \"interval\") < 14) | is.na(BRTHDT) | is.na(ADT)",
+    "FILTER": "(compute_duration(start_date = BRTHDT, end_date = ADT, trunc_out = TRUE, out_unit = \"years\", add_one = FALSE, type = \"interval\") >= 1 & compute_duration(start_date = BRTHDT, end_date = ADT, trunc_out = TRUE, out_unit = \"years\", add_one = FALSE, type = \"interval\") <= 14) | is.na(BRTHDT) | is.na(ADT)",
     "GRADE_NA_CODE": "is.na(AVAL) | is.na(BRTHDT) | is.na(ADT) ~ NA_character_",
     "GRADE_4_CODE": "signif(AVAL, signif_dig) < 1.5 ~ \"4\"",
     "GRADE_3_CODE": "signif(AVAL, signif_dig) < 2.5 ~ \"3\"",
