@@ -357,6 +357,7 @@ filter_joined(
   join_type = "all",
   filter_join = ADURN > 30 & ACOVFL.join == "Y" & ADY.join <= ADY + 7
 )
+#> # An admiral dataset
 #> # A tibble: 2 × 4
 #>   USUBJID   ADY ACOVFL ADURN
 #>   <chr>   <dbl> <chr>  <dbl>
@@ -391,6 +392,7 @@ filter_joined(
   order = exprs(AVISITN),
   filter_join = AVALC == "Y" & AVALC.join == "Y"
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 3
 #>   USUBJID AVISITN AVALC
 #>   <chr>     <dbl> <chr>
@@ -429,6 +431,7 @@ To select \code{"0"} where all results from the first \code{"++"} before the
   first_cond_lower = val.join == "++",
   filter_join = val == "0" & all(val.join \%in\% c("+", "++"))
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 3
 #>   subj    day val  
 #>   <chr> <dbl> <chr>
@@ -448,6 +451,7 @@ up to the first \code{"++"} after the \code{"0"} are \code{"+"} or \code{"++"} t
   first_cond_upper = val.join == "++",
   filter_join = val == "0" & all(val.join \%in\% c("+", "++"))
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 3
 #>   subj    day val  
 #>   <chr> <dbl> <chr>
@@ -497,6 +501,7 @@ filter_joined(
   filter_join = AVALC == "CR" & all(AVALC.join \%in\% c("CR", "NE")) &
     count_vals(var = AVALC.join, val = "NE") <= 1
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 3
 #>   USUBJID AVISITN AVALC
 #>   <chr>     <dbl> <chr>
@@ -555,6 +560,7 @@ filter_joined(
         count_vals(var = AVALC.join, val = "CR") == 0
     )
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 3
 #>   USUBJID   ADY AVALC
 #>   <chr>   <dbl> <chr>
@@ -592,6 +598,7 @@ filter_joined(
   filter_join = CRIT1FL == "Y" & CRIT1FL.join == "Y" &
     (tmp_obs_nr + 1 == tmp_obs_nr.join | tmp_obs_nr == max(tmp_obs_nr.join))
 )
+#> # An admiral dataset
 #> # A tibble: 2 × 3
 #>   USUBJID AVISITN CRIT1FL
 #>   <chr>     <dbl> <chr>  

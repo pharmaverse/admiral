@@ -870,20 +870,25 @@ test_that("print.admiral_df Test 27: the name, class and keys are printed in a h
   )
 })
 
-## Test 28: a dataset with only the class prints as before ----
-test_that("print.admiral_df Test 28: a dataset with only the class prints as before", {
+## Test 28: a dataset with only the class prints the header ----
+test_that("print.admiral_df Test 28: a dataset with only the class prints the header", {
   input <- tibble::tribble(
-    ~USUBJID, ~AVAL,
-    "1",      10
+    ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
+    "P",      "1",      "DIABP",  "BASELINE",    51,
+    "P",      "1",      "SYSBP",  "BASELINE",   121
   )
 
-  # every derivation tags its output with the class, so a header without
-  # anything to show would change how every admiral dataset prints
-  expect_identical(
-    capture.output(print(new_admiral_df(input))),
-    capture.output(print(input))
+  # the header shows that the dataset is an `admiral_df`, with the inferred class
+  expect_snapshot(print(new_admiral_df(input)))
+
+  # without an inferred ADaM dataset class there is nothing to show but the header
+  lookup <- tibble::tribble(
+    ~PARAMCD, ~PARAM,
+    "DIABP",  "Diastolic Blood Pressure (mmHg)"
   )
-  expect_invisible(print(new_admiral_df(input)))
+  expect_snapshot(print(new_admiral_df(lookup)))
+
+  expect_invisible(print(new_admiral_df(lookup)))
 })
 
 # summary.admiral_df ----

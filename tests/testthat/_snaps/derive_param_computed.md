@@ -56,6 +56,7 @@
       No computed records were added because for all potential computed records at least one of the contributing values was NA.
       If this is not expected, please check the input data and the value of the `keep_nas` argument.
     Output
+      # An admiral dataset
       # A tibble: 8 x 7
         USUBJID     PARAMCD PARAM                         AVAL AVISIT ADT        ADTF 
         <chr>       <chr>   <chr>                        <dbl> <chr>  <date>     <chr>

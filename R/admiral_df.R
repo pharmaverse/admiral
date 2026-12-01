@@ -284,9 +284,9 @@ admiral_df <- function(dataset,
 #'
 #' Prints the dataset name, ADaM class, and key variables stored by [admiral_df()] in
 #' a header line, followed by the dataset as it would print without the
-#' `admiral_df` class. The header is only printed if any of them have been
-#' stored, so that the output of a derivation which merely carries the class
-#' prints as before.
+#' `admiral_df` class. The header is always printed, so that it is visible
+#' whether a dataset is an `admiral_df`. Details which have not been stored are
+#' left out of it.
 #'
 #' If no class has been stored, the class inferred from the dataset (see
 #' [infer_dataset_class()]) is shown instead, marked as inferred, provided it
@@ -322,12 +322,6 @@ print.admiral_df <- function(x, ...) {
   dataset_name <- attr(x, "admiral_dataset_name")
   dataset_class <- attr(x, "admiral_dataset_class")
   dataset_keys <- attr(x, "admiral_dataset_keys")
-  # the header is only printed if something has been stored, so that the output
-  # of a derivation which merely carries the class prints as before -- and the
-  # class is only inferred then, so that printing such output costs nothing extra
-  if (is.null(dataset_name) && is.null(dataset_class) && is.null(dataset_keys)) {
-    return(NextMethod())
-  }
   if (is.null(dataset_class)) {
     inferred <- infer_dataset_class(x)
     # only a recognized class is shown: "other" and `NA` say nothing about the
@@ -348,7 +342,14 @@ print.admiral_df <- function(x, ...) {
       )
     }
   )
-  cat("# An admiral dataset (", paste(details, collapse = ", "), ")\n", sep = "")
+  # the header is always printed, so that it is visible whether a dataset is an
+  # `admiral_df`, even if there are no details to show
+  cat(
+    "# An admiral dataset",
+    if (length(details) > 0) paste0(" (", paste(details, collapse = ", "), ")"),
+    "\n",
+    sep = ""
+  )
   NextMethod()
 }
 

@@ -106,6 +106,29 @@
       1       P       1   DIABP BASELINE   51
       2       P       1   SYSBP BASELINE  121
 
+# print.admiral_df Test 28: a dataset with only the class prints the header
+
+    Code
+      print(new_admiral_df(input))
+    Output
+      # An admiral dataset (class: BDS (inferred))
+      # A tibble: 2 x 5
+        STUDYID USUBJID PARAMCD AVISIT    AVAL
+        <chr>   <chr>   <chr>   <chr>    <dbl>
+      1 P       1       DIABP   BASELINE    51
+      2 P       1       SYSBP   BASELINE   121
+
+---
+
+    Code
+      print(new_admiral_df(lookup))
+    Output
+      # An admiral dataset
+      # A tibble: 1 x 2
+        PARAMCD PARAM                          
+        <chr>   <chr>                          
+      1 DIABP   Diastolic Blood Pressure (mmHg)
+
 # summary.admiral_df Test 30: the structure is not checked if no keys were set
 
     Code
