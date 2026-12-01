@@ -57,6 +57,14 @@ arguments. `special_values` expects a list of `nfrlt_special()` objects (new
 function) and allows assigning fixed values, e.g., `99998` for unscheduled
 visits, instead of the derived nominal relative time. (#3168)
 
+- `create_single_dose_dataset()` now issues an informative error if the
+`DOSE_WINDOW` column of `lookup_table` contains unsupported or missing values for the
+dose frequencies in the input dataset. (#3215)
+
+- `derive_var_atoxgr_dir()` now applies the correct grading criteria for each `FILTER`
+when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
+criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
+
 ## Breaking Changes
 
 - The `set_values_to_na` argument of the experimental function `derive_var_nfrlt()`
