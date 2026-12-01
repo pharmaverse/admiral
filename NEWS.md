@@ -60,6 +60,11 @@ dose frequencies in the input dataset. (#3215)
 when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
 criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
 
+- In `dose_freq_lookup`, `DOSE_COUNT` for `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"`
+is now the number of doses per hour (e.g., `5 / 24`). Previously it was the number of
+hours between doses (e.g., `24 / 5`), so `create_single_dose_dataset()` created 116
+records for one day of `"5 TIMES PER DAY"`.
+
 ## Breaking Changes
 
 - `compute_qual_imputation()` now requires qualified results to match
