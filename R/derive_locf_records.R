@@ -195,6 +195,8 @@ derive_locf_records <- function(dataset,
                                 imputation = "add",
                                 order,
                                 keep_vars = NULL) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   # Input Checking
   analysis_var <- assert_symbol(enexpr(analysis_var))
 
@@ -337,5 +339,5 @@ derive_locf_records <- function(dataset,
   # If imputation == 'update', keep non-missing + newly added LOCF records
 
   bind_rows(aval_locf, aval_missing) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset_orig)
 }

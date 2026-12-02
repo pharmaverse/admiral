@@ -176,6 +176,6 @@ derive_param_wbc_abs <- function(dataset,
     new_admiral_df(dataset)
   } else {
     bind_rows(dataset, dataset_new) %>%
-      new_admiral_df()
+      new_admiral_df(metadata_from = dataset)
   }
 }

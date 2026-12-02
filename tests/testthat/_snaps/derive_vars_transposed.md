@@ -5,6 +5,7 @@
         "subject_keys"), key_var = TESTCD, value_var = VALUE, filter = TESTCD ==
       "T01", relationship = "many-to-one")
     Output
+      # An admiral dataset (class: ADSL (inferred))
       # A tibble: 3 x 4
         STUDYID USUBJID  VAR1   T01
         <chr>   <chr>   <dbl> <dbl>

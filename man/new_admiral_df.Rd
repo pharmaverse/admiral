@@ -8,7 +8,8 @@ new_admiral_df(
   x,
   dataset_keys = NULL,
   dataset_name = NULL,
-  dataset_class = NULL
+  dataset_class = NULL,
+  metadata_from = NULL
 )
 }
 \arguments{
@@ -38,6 +39,13 @@ attribute
 \describe{
 \item{Default value}{\code{NULL}}
 }}
+
+\item{metadata_from}{A dataset (or \code{NULL}) whose metadata is copied to \code{x},
+usually the input dataset of the calling function
+
+\describe{
+\item{Default value}{\code{NULL}}
+}}
 }
 \value{
 If \code{x} is \code{NULL}, \code{NULL} is returned unchanged. Otherwise \code{x} with the
@@ -55,15 +63,43 @@ dataset-producing functions apply to their output. Users call
 \details{
 An argument left as \code{NULL} leaves the corresponding attribute untouched, so
 that tagging a dataset which already carries metadata does not remove it.
+
+The metadata of \code{metadata_from} is copied first, and \code{dataset_keys},
+\code{dataset_name} and \code{dataset_class} override it. As some \code{{dplyr}}
+operations, e.g. \code{group_by()} followed by \code{ungroup()}, drop the attributes,
+admiral's dataset-producing functions pass their input dataset as
+\code{metadata_from}, so that their output keeps its metadata.
 }
 \seealso{
 Other internal:
 \code{\link{admiral-package}},
+\code{\link[=check_occurrence_flags]{check_occurrence_flags()}},
+\code{\link[=count_incidence]{count_incidence()}},
+\code{\link[=count_multiple_baselines]{count_multiple_baselines()}},
+\code{\link[=count_units]{count_units()}},
+\code{\link[=count_values]{count_values()}},
 \code{\link[=extract_duplicate_records]{extract_duplicate_records()}},
+\code{\link[=filter_unit_records]{filter_unit_records()}},
 \code{\link[=format.basket_select]{format.basket_select()}},
+\code{\link[=format_counts]{format_counts()}},
+\code{\link[=format_distribution]{format_distribution()}},
+\code{\link[=format_number]{format_number()}},
+\code{\link[=format_percent]{format_percent()}},
 \code{\link[=infer_class_by_structure]{infer_class_by_structure()}},
 \code{\link[=infer_dataset_class]{infer_dataset_class()}},
-\code{\link[=signal_duplicate_records]{signal_duplicate_records()}}
+\code{\link[=print_adsl_details]{print_adsl_details()}},
+\code{\link[=print_summary_checks]{print_summary_checks()}},
+\code{\link[=print_summary_structure]{print_summary_structure()}},
+\code{\link[=print_summary_table]{print_summary_table()}},
+\code{\link[=print_vs_adsl]{print_vs_adsl()}},
+\code{\link[=signal_duplicate_records]{signal_duplicate_records()}},
+\code{\link[=summarize_adsl]{summarize_adsl()}},
+\code{\link[=summarize_bds_params]{summarize_bds_params()}},
+\code{\link[=summarize_distribution]{summarize_distribution()}},
+\code{\link[=summarize_params_by]{summarize_params_by()}},
+\code{\link[=summarize_structure]{summarize_structure()}},
+\code{\link[=summarize_subject_flow]{summarize_subject_flow()}},
+\code{\link[=summarize_vs_adsl]{summarize_vs_adsl()}}
 }
 \concept{internal}
 \keyword{internal}

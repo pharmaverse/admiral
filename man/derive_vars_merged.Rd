@@ -311,6 +311,7 @@ derive_vars_merged(
   by_vars = exprs(STUDYID, USUBJID)
 ) \%>\%
   select(USUBJID, VSTESTCD, VISIT, VSSTRESN, AGE, AGEU)
+#> # An admiral dataset
 #> # A tibble: 6 × 6
 #>   USUBJID VSTESTCD VISIT     VSSTRESN   AGE AGEU 
 #>   <chr>   <chr>    <chr>        <dbl> <dbl> <chr>
@@ -343,6 +344,7 @@ to weight assessments.
   filter_add = VSTESTCD == "WEIGHT"
 ) \%>\%
   select(USUBJID, AGE, AGEU, LSTWT)
+#> # An admiral dataset
 #> # A tibble: 3 × 4
 #>   USUBJID   AGE AGEU  LSTWT
 #>   <chr>   <dbl> <chr> <dbl>
@@ -374,6 +376,7 @@ derive_vars_merged(
   filter_add = VSTESTCD == "WEIGHT"
 ) \%>\%
   select(USUBJID, AGE, AGEU, LSTWT)
+#> # An admiral dataset
 #> # A tibble: 3 × 4
 #>   USUBJID   AGE AGEU  LSTWT
 #>   <chr>   <dbl> <chr> <dbl>
@@ -390,6 +393,7 @@ can be obtained by calling \code{get_duplicates_dataset()}:
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{get_duplicates_dataset()
 #> Duplicate records with respect to `STUDYID`, `USUBJID`, and
 #> `convert_dtc_to_dtm(VSDTC)`.
+#> # An admiral dataset
 #> # A tibble: 2 × 9
 #>   STUDYID USUBJID convert_dtc_to_dtm(VSDT…¹ DOMAIN VSTESTCD VISIT VSSTRESN VSDTC
 #> * <chr>   <chr>   <dttm>                    <chr>  <chr>    <chr>    <dbl> <chr>
@@ -434,6 +438,7 @@ no matching observations - see subject \code{"03"} in the below example.
   missing_values = exprs(LSTWTCAT = "MISSING")
 ) \%>\%
   select(USUBJID, AGE, AGEU, LSTWTCAT)
+#> # An admiral dataset
 #> # A tibble: 3 × 4
 #>   USUBJID   AGE AGEU  LSTWTCAT     
 #>   <chr>   <dbl> <chr> <chr>        
@@ -465,6 +470,7 @@ variable to show whether a selected record was merged.
   false_value = "MISSING"
 ) \%>\%
   select(USUBJID, AGE, AGEU, LSTWTCAT, WTCHECK)
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID   AGE AGEU  LSTWTCAT      WTCHECK
 #>   <chr>   <dbl> <chr> <chr>         <chr>  
@@ -506,6 +512,7 @@ derive_vars_merged(
   mode = "first"
 ) \%>\%
   select(USUBJID, TRTSDTM, TRTSDTF, TRTSTMF)
+#> # An admiral dataset
 #> # A tibble: 3 × 4
 #>   USUBJID TRTSDTM             TRTSDTF TRTSTMF
 #>   <chr>   <dttm>              <chr>   <chr>  

@@ -338,6 +338,8 @@ derive_vars_dt <- function(dataset,
                            max_dates_strict = NULL,
                            preserve = FALSE,
                            check_date_type = "error") {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   # check and quote arguments
   dtc <- assert_symbol(enexpr(dtc))
   assert_data_frame(dataset, required_vars = exprs(!!dtc))
@@ -399,7 +401,7 @@ derive_vars_dt <- function(dataset,
     }
   }
 
-  new_admiral_df(dataset)
+  new_admiral_df(dataset, metadata_from = dataset_orig)
 }
 
 #' Convert a Date Character Vector into a Date Object

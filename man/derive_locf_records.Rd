@@ -212,6 +212,7 @@ derive_locf_records(
   keep_vars = exprs(PARAMN)
 ) |>
   arrange(USUBJID, PARAMCD, AVISIT)
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 9
 #>    STUDYID USUBJID     VSSEQ PARAMCD PARAMN  AVAL AVISITN AVISIT   DTYPE
 #>    <chr>   <chr>       <dbl> <chr>    <dbl> <dbl>   <dbl> <chr>    <chr>
@@ -244,6 +245,7 @@ are updated using values from the last record after the dataset is sorted by
   order = exprs(AVISITN, AVISIT),
 ) |>
   arrange(USUBJID, PARAMCD, AVISIT)
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 12 × 9
 #>    STUDYID USUBJID     VSSEQ PARAMCD PARAMN  AVAL AVISITN AVISIT   DTYPE
 #>    <chr>   <chr>       <dbl> <chr>    <dbl> <dbl>   <dbl> <chr>    <chr>
@@ -275,6 +277,7 @@ for missing timepoints (from \code{dataset_ref}).
   order = exprs(AVISITN, AVISIT),
 ) |>
   arrange(USUBJID, PARAMCD, AVISIT)
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 9
 #>    STUDYID USUBJID     VSSEQ PARAMCD PARAMN  AVAL AVISITN AVISIT   DTYPE
 #>    <chr>   <chr>       <dbl> <chr>    <dbl> <dbl>   <dbl> <chr>    <chr>

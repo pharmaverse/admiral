@@ -115,5 +115,5 @@ derive_vars_dy <- function(dataset,
         .names = "{dy_vars}"
       )
     ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
