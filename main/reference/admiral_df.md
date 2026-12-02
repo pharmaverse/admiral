@@ -34,7 +34,8 @@ admiral_df(
   dataset,
   dataset_keys = NULL,
   dataset_name = NULL,
-  dataset_class = NULL
+  dataset_class = NULL,
+  metadata_from = NULL
 )
 ```
 
@@ -106,6 +107,21 @@ admiral_df(
 
   :   `"ADSL"`, `"BDS"`, `"OCCDS"`, `"TTE"`, `"ADDL"`, `"MDBDS"`,
       `"MDTTE"`, `"MDOCCDS"`, or `NULL`
+
+  Default value
+
+  :   `NULL`
+
+- metadata_from:
+
+  If not `NULL`, the metadata (`dataset_keys`, `dataset_name`,
+  `dataset_class`) of the specified `admiral_df()` object is copied to
+  new object. Value specified for the `dataset_*` arguments precede the
+  values from `metadata_from`.
+
+  Permitted values
+
+  :   a dataset, i.e., a `data.frame` or tibble or `NULL`
 
   Default value
 
