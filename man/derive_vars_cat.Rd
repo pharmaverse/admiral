@@ -158,6 +158,7 @@ derive_vars_cat(
   dataset = advs,
   definition = definition
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 6
 #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N NEWCOL
 #>   <chr>       <chr>  <dbl> <chr>       <dbl> <chr> 
@@ -189,6 +190,7 @@ derive_vars_cat(
   definition = definition2,
   by_vars = exprs(VSTEST)
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 5
 #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
 #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -219,6 +221,7 @@ derive_vars_cat(
   definition = definition3,
   by_vars = exprs(VSTEST)
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 5
 #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
 #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -258,6 +261,7 @@ adlb \%>\%
     definition = definition_mcrit,
     by_vars = exprs(PARAM)
   )
+#> # An admiral dataset
 #> # A tibble: 5 × 7
 #>   USUBJID     PARAM  AVAL AVALU ANRHI MCRIT1ML   MCRIT1MN
 #>   <chr>       <chr> <dbl> <chr> <dbl> <chr>         <dbl>
@@ -286,6 +290,7 @@ derive_vars_cat(
   definition = definition4,
   by_vars = exprs(VSTEST)
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 5
 #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
 #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -317,6 +322,7 @@ derive_vars_cat(
   definition = definition5,
   by_vars = exprs(VSTEST)
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 8
 #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N AVALCAT2 AVALCA2N AVALCAT3
 #>   <chr>       <chr>  <dbl> <chr>       <dbl> <chr>       <dbl> <chr>   

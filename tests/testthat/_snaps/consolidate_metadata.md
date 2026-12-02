@@ -8,6 +8,7 @@
       The variable names differ across the input datasets.
       i This message can be suppressed by setting `check_vars = "none"`.
     Output
+      # An admiral dataset
       # A tibble: 3 x 4
         SOURCE    id val        var  
         <chr>  <dbl> <chr>      <chr>

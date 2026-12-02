@@ -402,6 +402,7 @@ derive_vars_dtm(
   new_vars_prefix = "AST",
   dtc = MHSTDTC
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 3
 #>   MHSTDTC            ASTDTM              ASTTMF
 #>   <chr>              <dttm>              <chr> 
@@ -430,6 +431,7 @@ to have the \code{"S"} flag for \code{ASTTMF}.
  time_imputation = "last",
  highest_imputation = "M"
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 4
 #>   MHSTDTC            ASTDTM              ASTDTF ASTTMF
 #>   <chr>              <dttm>              <chr>  <chr> 
@@ -453,6 +455,7 @@ of the final ADaM dataset.
   dtc = MHSTDTC,
   flag_imputation = "none"
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 2
 #>   MHSTDTC            ASTDTM             
 #>   <chr>              <dttm>             
@@ -487,6 +490,7 @@ derive_vars_dtm(
   time_imputation = "last",
   max_dates = exprs(DTHDT, DCUTDT)
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 6
 #>   AEENDTC      DTHDT      DCUTDT     AENDTM              AENDTF AENTMF
 #>   <chr>        <date>     <date>     <dttm>              <chr>  <chr> 
@@ -521,6 +525,7 @@ derive_vars_dtm(
   highest_imputation = "M",
   ignore_seconds_flag = FALSE
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 4
 #>   MHSTDTC            ASTDTM              ASTDTF ASTTMF
 #>   <chr>              <dttm>              <chr>  <chr> 
@@ -559,6 +564,7 @@ derive_vars_dtm(
   preserve = TRUE,
   ignore_seconds_flag = FALSE
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 4
 #>   MHSTDTC             ASTDTM              ASTDTF ASTTMF
 #>   <chr>               <dttm>              <chr>  <chr> 
@@ -594,6 +600,7 @@ derive_vars_dtm(
   date_imputation = "30",
   check_datetime_type = "warning"
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 4
 #>   AEENDTC    AENDTM              AENDTF AENTMF
 #>   <chr>      <dttm>              <chr>  <chr> 

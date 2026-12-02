@@ -105,5 +105,5 @@ restrict_derivation <- function(dataset,
 
   # Put datasets together again
   bind_rows(data_derive, data_ignore) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

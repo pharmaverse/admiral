@@ -356,7 +356,7 @@ derive_var_merged_ef_msrc <- function(dataset,
     false_value = false_value,
     missing_value = missing_value
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Create a `flag_event` Object

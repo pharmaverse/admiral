@@ -106,6 +106,7 @@ derive_basetype_records(
     "DOUBLE-BLIND" = EPOCH == "DOUBLE-BLIND"
   )
 )
+#> # An admiral dataset
 #> # A tibble: 11 × 6
 #>    USUBJID EPOCH        PARAMCD  ASEQ  AVAL BASETYPE    
 #>    <chr>   <chr>        <chr>   <dbl> <dbl> <chr>       
@@ -142,6 +143,7 @@ derive_basetype_records(
     "WORST" = TRUE
   )
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 6
 #>   USUBJID EPOCH        PARAMCD  ASEQ  AVAL BASETYPE
 #>   <chr>   <chr>        <chr>   <dbl> <dbl> <chr>   

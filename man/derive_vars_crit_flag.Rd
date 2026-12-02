@@ -154,6 +154,7 @@ to \code{TRUE}.
   condition = AVAL > 50,
   description = "Absolute value > 50"
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 4
 #>   PARAMCD  AVAL CRIT1FL CRIT1              
 #>   <chr>   <dbl> <chr>   <chr>              
@@ -174,6 +175,7 @@ actually being used for multiple parameters.
   condition = AVAL > 50,
   description = paste(PARAMCD, "> 50"),
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 4
 #>   PARAMCD  AVAL CRIT1FL CRIT1   
 #>   <chr>   <dbl> <chr>   <chr>   
@@ -205,6 +207,7 @@ populated for all records rather than just for the \code{"Y"} records.
   description = paste(PARAMCD, "> 50"),
   values_yn = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 4
 #>   PARAMCD  AVAL CRIT1FL CRIT1   
 #>   <chr>   <dbl> <chr>   <chr>   
@@ -225,6 +228,7 @@ when the condition is not evaluable.
   description = paste(PARAMCD, "> 50"),
   values_yn = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 4
 #>   PARAMCD  AVAL CRIT1FL CRIT1   
 #>   <chr>   <dbl> <chr>   <chr>   
@@ -252,6 +256,7 @@ flag \code{CRITyFN} by setting \code{create_numeric_flag} to \code{TRUE}.
   crit_nr = 2,
   create_numeric_flag = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 5
 #>   PARAMCD  AVAL CRIT2FL CRIT2    CRIT2FN
 #>   <chr>   <dbl> <chr>   <chr>      <int>

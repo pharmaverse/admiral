@@ -777,7 +777,7 @@ derive_var_nfrlt <- function(dataset,
     }
   }
 
-  new_admiral_df(result)
+  new_admiral_df(result, metadata_from = dataset)
 }
 
 #' Create a `nfrlt_special` Object

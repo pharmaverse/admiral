@@ -14,6 +14,7 @@
       Warning:
       The unit variable `AGEU` is associated with `AGE` and contains multiple values but the argument `age_unit` has been specified with a single different value. The `age_unit` argument is ignored and the conversion will be based on `AGEU`.
     Output
+      # An admiral dataset
       # A tibble: 5 x 3
           AGE AGEU    AAGE
         <dbl> <chr>  <dbl>
@@ -31,6 +32,7 @@
       Warning:
       The unit variable `AGEU` is associated with `AGE` but the argument `age_unit` has been specified with a different value. The `age_unit` argument is ignored and the conversion will be based on `AGEU`.
     Output
+      # An admiral dataset
       # A tibble: 5 x 3
           AGE AGEU    AAGE
         <dbl> <chr>  <dbl>

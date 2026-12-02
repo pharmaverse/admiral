@@ -59,10 +59,10 @@ derive_vars_dtm_to_dt <- function(dataset, source_vars) {
     dataset %>%
       mutate(across(.cols = vars2chr(source_vars), .fns = list(new = date))) %>%
       rename_with(.cols = ends_with("new"), .fn = ~ str_replace(., "DTM_new", "DT")) %>%
-      new_admiral_df()
+      new_admiral_df(metadata_from = dataset)
   } else {
     dataset %>%
       mutate(!!sym(dt_vars) := date(!!sym(dtm_vars2))) %>%
-      new_admiral_df()
+      new_admiral_df(metadata_from = dataset)
   }
 }

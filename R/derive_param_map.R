@@ -175,7 +175,7 @@ derive_param_map <- function(dataset,
       cnd_muffle(cnd)
     }
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Compute Mean Arterial Pressure (MAP)

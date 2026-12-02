@@ -449,5 +449,5 @@ derive_vars_period <- function(dataset,
     by_vars = subject_keys
   ) %>%
     rename(all_of(rename_arg)) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

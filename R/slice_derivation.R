@@ -91,6 +91,8 @@ slice_derivation <- function(dataset,
                              derivation,
                              ...,
                              args = NULL) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   # check input
   assert_data_frame(dataset)
   assert_function(derivation)
@@ -184,7 +186,7 @@ slice_derivation <- function(dataset,
   # put datasets together again
   bind_rows(ret, dataset[is.na(dataset$temp_slicenr), , drop = FALSE]) %>%
     select(-temp_slicenr) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset_orig)
 }
 
 #' Create a `derivation_slice` Object

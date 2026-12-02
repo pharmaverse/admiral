@@ -344,6 +344,8 @@ derive_var_trtemfl <- function(dataset,
                                intensity = NULL,
                                group_var = NULL,
                                subject_keys = get_admiral_option("subject_keys")) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   # Convert inputs to symbols
   new_var <- assert_symbol(enexpr(new_var))
   start_date <- assert_symbol(enexpr(start_date))
@@ -510,5 +512,5 @@ derive_var_trtemfl <- function(dataset,
     ) %>%
     # Remove temporary variable
     remove_tmp_vars()
-  new_admiral_df(dataset)
+  new_admiral_df(dataset, metadata_from = dataset_orig)
 }

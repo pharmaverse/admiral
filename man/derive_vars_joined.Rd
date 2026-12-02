@@ -451,6 +451,7 @@ derive_vars_joined(
   filter_join = AWLO <= ADY & ADY <= AWHI
 ) \%>\%
   select(USUBJID, ADY, AWLO, AWHI, AVISIT)
+#> # An admiral dataset
 #> # A tibble: 9 × 5
 #>   USUBJID   ADY  AWLO  AWHI AVISIT  
 #>   <chr>   <dbl> <dbl> <dbl> <chr>   
@@ -463,6 +464,33 @@ derive_vars_joined(
 #> 7 1          24    23    30 WEEK 4  
 #> 8 2          -1   -30     1 BASELINE
 #> 9 2          13     8    15 WEEK 2  }\if{html}{\out{</div>}}}
+\subsection{Checking the derived visits with \code{summary()}}{
+
+\code{{admiral}} functions return an \code{admiral_df} dataset, so calling
+\code{\link[=summary.admiral_df]{summary()}} on the result gives a quick check of
+the join.
+\itemize{
+\item Tagging the result with its class and keys means the summary lists the
+analysis visits and checks for one record per subject and visit.
+\item \code{"WEEK 1"} is missing, as no study day falls in its window.
+\item The structure check reports 2 extra records, as subject \code{"1"} has two
+study days in the \code{"BASELINE"} window (-7 and 1) and two in the
+\code{"WEEK 2"} window (8 and 15).
+}
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{derive_vars_joined(
+  adbds,
+  dataset_add = windows,
+  join_type = "all",
+  filter_join = AWLO <= ADY & ADY <= AWHI
+) \%>\%
+  admiral_df(dataset_class = "BDS", dataset_keys = exprs(USUBJID, AVISIT)) \%>\%
+  summary()
+#> ── BDS summary ─────────────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 2
+#> Observations: 9 | Variables: 7
+#> ✖ Structure: expected one record per USUBJID, AVISIT, found 2 extra records
+#> Analysis visits (AVISIT): BASELINE, WEEK 2, WEEK 3, WEEK 4}\if{html}{\out{</div>}}}
 \subsection{Join only the lowest/highest value occurring within a condition (\code{filter_join},
 \code{order} and \code{mode})}{
 
@@ -499,6 +527,7 @@ So, in this example, we silence the uniqueness check by using
   check_type = "none"
 ) \%>\%
   select(USUBJID, ADY, AVAL, NADIR)
+#> # An admiral dataset
 #> # A tibble: 9 × 4
 #>   USUBJID   ADY  AVAL NADIR
 #>   <chr>   <dbl> <dbl> <dbl>
@@ -534,6 +563,7 @@ source data from \code{dataset_add}.
   check_type = "none"
 ) \%>\%
   select(USUBJID, ADY, AVAL, NADIR)
+#> # An admiral dataset
 #> # A tibble: 9 × 4
 #>   USUBJID   ADY  AVAL NADIR
 #>   <chr>   <dbl> <dbl> <dbl>
@@ -590,6 +620,7 @@ derive_vars_joined(
   mode = "last"
 ) \%>\%
   select(USUBJID, ASTDY, HGB_MAX, HGB_DY)
+#> # An admiral dataset
 #> # A tibble: 3 × 4
 #>   USUBJID ASTDY HGB_MAX HGB_DY
 #>   <chr>   <dbl>   <dbl>  <dbl>
@@ -651,6 +682,7 @@ derive_vars_joined(
   mode = "last"
 ) \%>\%
   select(USUBJID, ASTDT, LDRELD)
+#> # An admiral dataset
 #> # A tibble: 3 × 3
 #>   USUBJID ASTDT      LDRELD
 #>   <chr>   <date>      <dbl>
@@ -703,6 +735,7 @@ derive_vars_joined(
   filter_join = AVAL == "0" & AVAL.join == "++"
 ) \%>\%
   select(USUBJID, ADY, AVAL, PREVPLDY)
+#> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  PREVPLDY
 #>    <chr>   <dbl> <chr>    <dbl>
@@ -751,6 +784,7 @@ instead of day 3, by using \code{"first"}.
   filter_join = AVAL == "0" & all(AVAL.join \%in\% c("+", "++"))
 ) \%>\%
   select(USUBJID, ADY, AVAL, PREVPLDY)
+#> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  PREVPLDY
 #>    <chr>   <dbl> <chr>    <dbl>
@@ -791,6 +825,7 @@ where all results in between are either \code{"+"} or \code{"++"}.
   filter_join = AVAL == "0" & all(AVAL.join \%in\% c("+", "++"))
 ) \%>\%
   select(USUBJID, ADY, AVAL, NEXTPLDY)
+#> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  NEXTPLDY
 #>    <chr>   <dbl> <chr>    <dbl>
@@ -826,6 +861,7 @@ the next occurring record, and \code{mode = "first"} selects the first of these.
   join_type = "after"
 ) \%>\%
   select(USUBJID, ADY, AVAL, NEXTVAL)
+#> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  NEXTVAL
 #>    <chr>   <dbl> <chr> <chr>  
@@ -865,6 +901,7 @@ in the \code{filter_join}.
   filter_join = tmp_obs_nr + 3 >= tmp_obs_nr.join
 ) \%>\%
   select(USUBJID, ADY, AVAL, NEXTVAL)
+#> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  NEXTVAL
 #>    <chr>   <dbl> <chr> <chr>  
@@ -900,6 +937,7 @@ period_ref <- create_period_dataset(
 )
 
 period_ref
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   STUDYID USUBJID APERIOD APERSDT    APEREDT   
 #>   <chr>   <chr>     <int> <date>     <date>    
@@ -931,6 +969,7 @@ derive_vars_joined(
   filter_join = APERSDT <= ASTDT & ASTDT <= APEREDT
 ) \%>\%
   select(USUBJID, ASTDT, APERSDT, APEREDT, APERIOD)
+#> # An admiral dataset
 #> # A tibble: 6 × 5
 #>   USUBJID ASTDT      APERSDT    APEREDT    APERIOD
 #>   <chr>   <date>     <date>     <date>       <int>

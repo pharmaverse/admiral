@@ -27,9 +27,9 @@
 
 Prints the dataset name, ADaM class, and key variables stored by \code{\link[=admiral_df]{admiral_df()}} in
 a header line, followed by the dataset as it would print without the
-\code{admiral_df} class. The header is only printed if any of them have been
-stored, so that the output of a derivation which merely carries the class
-prints as before.
+\code{admiral_df} class. The header is always printed, so that it is visible
+whether a dataset is an \code{admiral_df}. Details which have not been stored are
+left out of it.
 
 If no class has been stored, the class inferred from the dataset (see
 \code{\link[=infer_dataset_class]{infer_dataset_class()}}) is shown instead, marked as inferred, provided it
@@ -57,6 +57,7 @@ Utilities for printing:
 \code{\link[=print.adam_templates]{print.adam_templates()}},
 \code{\link[=print.duplicates]{print.duplicates()}},
 \code{\link[=print.source]{print.source()}},
+\code{\link[=print.summary_admiral_df]{print.summary_admiral_df()}},
 \code{\link[=print_named_list]{print_named_list()}}
 }
 \concept{utils_print}

@@ -361,5 +361,5 @@ derive_vars_extreme_event <- function(dataset,
     new_vars = new_vars,
     by_vars = by_vars
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

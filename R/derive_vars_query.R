@@ -267,6 +267,8 @@ get_vars_query <- function(dataset, dataset_queries) {
 #' )
 #' derive_vars_query(adae, queries)
 derive_vars_query <- function(dataset, dataset_queries) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   # join restructured queries to input dataset
   assert_valid_queries(dataset_queries, queries_name = deparse(substitute(dataset_queries)))
   dataset_queries <- convert_blanks_to_na(dataset_queries)
@@ -298,7 +300,7 @@ derive_vars_query <- function(dataset, dataset_queries) {
   # join queries to input dataset, remove temp col(s)
   derive_vars_merged(dataset, dataset_add = joined, by_vars = exprs(!!!syms(static_cols))) %>%
     remove_tmp_vars() %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset_orig)
 }
 
 #' Verify if a Dataset Has the Required Format as Queries Dataset.
