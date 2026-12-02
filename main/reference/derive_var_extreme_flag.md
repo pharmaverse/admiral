@@ -260,6 +260,7 @@ of the new variable is passed through the `new_var = LASTFL` call.
       ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL LASTFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -293,6 +294,7 @@ within the sorting specified by `order`:
       ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL FIRSTFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -330,6 +332,7 @@ which is why they were not specified in the example above.
       ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL LASTFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -371,6 +374,7 @@ ensure we only flag the *first* occurrence, we specify `AESTDY` and
       ) %>%
       arrange(STUDYID, USUBJID, AESTDY, AESEQ) %>%
       select(STUDYID, USUBJID, AEDECOD, AESEV, AESTDY, AESEQ, AOCCIFL)
+    #> # An admiral dataset (class: OCCDS (inferred))
     #> # A tibble: 7 × 7
     #>   STUDYID USUBJID AEDECOD   AESEV  AESTDY AESEQ AOCCIFL
     #>   <chr>   <chr>   <chr>     <chr>   <dbl> <dbl> <chr>
@@ -416,6 +420,7 @@ flagged.
       ) %>%
       arrange(STUDYID, USUBJID, AESTDY, AESEQ) %>%
       select(STUDYID, USUBJID, AEDECOD, AESEV, AESTDY, AESEQ, AOCCIFL)
+    #> # An admiral dataset (class: OCCDS (inferred))
     #> # A tibble: 7 × 7
     #>   STUDYID USUBJID AEDECOD   AESEV  AESTDY AESEQ AOCCIFL
     #>   <chr>   <chr>   <chr>     <chr>   <dbl> <dbl> <chr>
@@ -459,6 +464,7 @@ and making use of the `filter` argument.
     ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -501,6 +507,7 @@ the latest one among multiple is preferred. This is relevant for subject
     ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -549,6 +556,7 @@ multiple.
     ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>

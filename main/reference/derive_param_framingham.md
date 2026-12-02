@@ -355,6 +355,7 @@ adcvrisk %>%
     ),
     get_unit_expr = AVALU
   )
+#> # An admiral dataset
 #> # A tibble: 16 × 11
 #>    USUBJID     PARAMCD PARAM       AVAL AVALU VISIT   AGE SEX   SMOKEFL DIABETFL
 #>    <chr>       <chr>   <chr>      <dbl> <chr> <chr> <dbl> <chr> <chr>   <chr>   
@@ -385,6 +386,7 @@ derive_param_framingham(
   ),
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 16 × 11
 #>    USUBJID     PARAMCD PARAM       AVAL AVALU VISIT   AGE SEX   SMOKEFL DIABETFL
 #>    <chr>       <chr>   <chr>      <dbl> <chr> <chr> <dbl> <chr> <chr>   <chr>   

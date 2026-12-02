@@ -224,6 +224,7 @@ advs %>%
     get_unit_expr = extract_unit(PARAM)
   ) %>%
   filter(PARAMCD != "PULSE")
+#> # An admiral dataset
 #> # A tibble: 12 × 5
 #>    USUBJID     PARAMCD PARAM                            AVAL VISIT   
 #>    <chr>       <chr>   <chr>                           <dbl> <chr>   
@@ -251,6 +252,7 @@ derive_param_map(
   ),
   get_unit_expr = extract_unit(PARAM)
 )
+#> # An admiral dataset
 #> # A tibble: 16 × 5
 #>    USUBJID     PARAMCD PARAM                            AVAL VISIT   
 #>    <chr>       <chr>   <chr>                           <dbl> <chr>   

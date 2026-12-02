@@ -209,6 +209,7 @@ derive_param_doseint(
   tadm_code = "TNDOSE",
   tpadm_code = "TSNDOSE"
 )
+#> # An admiral dataset
 #> # A tibble: 12 × 7
 #>    USUBJID PARAMCD  VISIT ANL01FL ASTDT      AENDT       AVAL
 #>    <chr>   <chr>    <chr> <chr>   <date>     <date>     <dbl>
@@ -233,6 +234,7 @@ derive_param_doseint(
   tpadm_code = "TSNDOSE",
   zero_doses = "100"
 )
+#> # An admiral dataset
 #> # A tibble: 12 × 7
 #>    USUBJID PARAMCD  VISIT ANL01FL ASTDT      AENDT       AVAL
 #>    <chr>   <chr>    <chr> <chr>   <date>     <date>     <dbl>

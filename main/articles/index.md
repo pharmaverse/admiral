@@ -6,6 +6,10 @@
   ADaM](https:/pharmaverse.github.io/admiral/main/articles/adab_web.md):
 - [Creating an ADAB
   ADaM](https:/pharmaverse.github.io/admiral/main/articles/adab.md):
+- [Summarizing ADaM
+  Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md):
+- [Summarizing ADaM
+  Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df.md):
 - [Get
   Started](https:/pharmaverse.github.io/admiral/main/articles/admiral.md):
 - [Creating

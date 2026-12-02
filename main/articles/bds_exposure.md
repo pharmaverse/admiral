@@ -93,12 +93,14 @@ adex <- adex %>%
   mutate(EXPLDOS = if_else(EXTRT == "PLACEBO", 0, 54))
 
 distinct(adex, EXTRT, EXPLDOS)
+#> # An admiral dataset
 #> # A tibble: 2 × 2
 #>   EXTRT      EXPLDOS
 #>   <chr>        <dbl>
 #> 1 PLACEBO          0
 #> 2 XANOMELINE      54
 count(adex, EXADJ)
+#> # An admiral dataset
 #> # A tibble: 1 × 2
 #>   EXADJ     n
 #>   <chr> <int>
@@ -233,8 +235,15 @@ duration, dose administered, dose adjusted, etc. based on one exposure
 record in SDTM.
 
 These records can be derived using simple
-[`dplyr::mutate`](https://dplyr.tidyverse.org/reference/mutate.html)
-assignments and then combined:
+[`dplyr::mutate()`](https://dplyr.tidyverse.org/reference/mutate.html)
+assignments and then combined. Calling
+[`summary()`](https:/pharmaverse.github.io/admiral/main/reference/summary.admiral_df.md)
+on the combined dataset gives a quick overview of the parameters
+created, with their record and subject counts and the range of `AVAL`
+(see [Summarizing ADaM
+Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
+for details). Parameters such as `ADJ`, whose result is in `AVALC`, show
+all `AVAL` values as missing:
 
 ``` r
 adex_durd <- adex %>%
@@ -276,15 +285,17 @@ adex <- bind_rows(
 ) %>%
   mutate(PARCAT1 = "INDIVIDUAL")
 
-count(adex, PARAMCD)
-#> # A tibble: 5 × 2
-#>   PARAMCD     n
-#>   <chr>   <int>
-#> 1 ADJ        13
-#> 2 ADJAE      13
-#> 3 DOSE       13
-#> 4 DURD       13
-#> 5 PLDOSE     13
+summary(adex)
+#> ── adex: BDS summary ───────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 6
+#> Observations: 65 | Variables: 41
+#> ℹ Structure: not checked, no keys set (see `admiral_df()`)
+#> 3 numeric parameters (AVAL):
+#>   PARAMCD  records  subjects  missing  min  median   max
+#>   DOSE          13         6        0    0       0  4266
+#>   DURD          13         6        0    5      16   160
+#>   PLDOSE        13         6        0    0       0  4266
+#> ✖ 2 parameters have neither `AVAL` nor `AVALC` populated: "ADJ" and "ADJAE"
 ```
 
 ### Create Summary Records
@@ -374,6 +385,7 @@ adex <- adex %>%
   )
 
 count(adex, PARAMCD, PARCAT1)
+#> # An admiral dataset
 #> # A tibble: 10 × 3
 #>    PARAMCD PARCAT1        n
 #>    <chr>   <chr>      <int>
@@ -443,6 +455,7 @@ adex <- derive_vars_merged(
 )
 
 count(adex, PARAMCD, PARAM, PARAMN)
+#> # An admiral dataset
 #> # A tibble: 11 × 4
 #>    PARAMCD  PARAM                                                   PARAMN     n
 #>    <chr>    <chr>                                                    <dbl> <int>

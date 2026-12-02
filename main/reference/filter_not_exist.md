@@ -121,6 +121,7 @@ filter_not_exist(
   by_vars = exprs(USUBJID),
   filter_add = str_detect(CMTRT, "VITAMIN")
 )
+#> # An admiral dataset
 #> # A tibble: 2 × 3
 #>   USUBJID       AGE SEX  
 #>   <chr>       <dbl> <chr>

@@ -322,6 +322,7 @@ Derive `TRTEMFL` without considering treatment end and worsening
       end_date = AENDT,
       trt_start_date = TRTSDT
     ) %>% select(USUBJID, TRTSDT, ASTDT, AENDT, TRTEMFL)
+    #> # An admiral dataset
     #> # A tibble: 16 × 5
     #>    USUBJID TRTSDT     ASTDT      AENDT      TRTEMFL
     #>    <chr>   <date>     <date>     <date>     <chr>
@@ -361,6 +362,7 @@ Derive `TRTEMFL` taking a treatment end window into account
       trt_end_date = TRTEDT,
       end_window = 10
     ) %>% select(USUBJID, TRTSDT, TRTEDT, ASTDT, AENDT, TRTEMFL)
+    #> # An admiral dataset
     #> # A tibble: 16 × 6
     #>    USUBJID TRTSDT     TRTEDT     ASTDT      AENDT      TRTEMFL
     #>    <chr>   <date>     <date>     <date>     <date>     <chr>
@@ -406,6 +408,7 @@ start into account
       initial_intensity = AEITOXGR,
       intensity = AETOXGR
     ) %>% select(USUBJID, TRTSDT, ASTDT, AENDT, AEITOXGR, AETOXGR, TRTEM2FL)
+    #> # An admiral dataset
     #> # A tibble: 16 × 7
     #>    USUBJID TRTSDT     ASTDT      AENDT      AEITOXGR AETOXGR TRTEM2FL
     #>    <chr>   <date>     <date>     <date>     <chr>    <chr>   <chr>
@@ -469,6 +472,7 @@ grouping variable
       intensity = AETOXGR,
       group_var = AEGRPID
     ) %>% select(USUBJID, TRTSDT, ASTDT, AENDT, AETOXGR, AEGRPID, TRTEMFL)
+    #> # An admiral dataset
     #> # A tibble: 7 × 7
     #>   USUBJID TRTSDT     ASTDT      AENDT      AETOXGR AEGRPID TRTEMFL
     #>   <chr>   <date>     <date>     <date>     <chr>   <chr>   <chr>
@@ -539,6 +543,7 @@ Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics
       subject_keys = exprs(USUBJID)
     ) %>%
       select(USUBJID, TRTSDTM, TRTEDTM, ASTDTM, AENDTM, AEITOXGR, AETOXGR, TRTEMFL)
+    #> # An admiral dataset
     #> # A tibble: 19 × 8
     #>    USUBJID TRTSDTM    TRTEDTM    ASTDTM     AENDTM     AEITOXGR AETOXGR TRTEMFL
     #>    <chr>   <date>     <date>     <date>     <date>     <chr>    <chr>   <chr>

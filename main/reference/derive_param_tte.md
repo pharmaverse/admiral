@@ -450,6 +450,7 @@ parameter.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 2 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -482,6 +483,7 @@ output dataset, they can be stored in `PARCATy` variables.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 4 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -519,6 +521,7 @@ for `"Cough"`, it was then passed to the function using the
         PARAM = paste("Time to First", AEDECOD, "Adverse Event")
       )
     )
+    #> # An admiral dataset (class: TTE (inferred))
     #> # A tibble: 4 × 11
     #>   USUBJID STUDYID EVNTDESC     SRCDOM SRCVAR SRCSEQ  CNSR ADT        STARTDT
     #>   <chr>   <chr>   <chr>        <chr>  <chr>   <dbl> <int> <date>     <date>
@@ -537,6 +540,7 @@ can be obtained by calling
 
     get_duplicates_dataset()
     #> Duplicate records with respect to `STUDYID`, `USUBJID`, `AEDECOD`, and `ASTDT`.
+    #> # An admiral dataset (class: OCCDS (inferred))
     #> # A tibble: 2 × 6
     #>   STUDYID USUBJID AEDECOD ASTDT      AESEQ AESER
     #> * <chr>   <chr>   <chr>   <date>     <dbl> <chr>
@@ -586,6 +590,7 @@ from within the `derive_param_tte()` function call itself.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 4 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -622,6 +627,7 @@ example here only using serious adverse events.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 4 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -678,6 +684,7 @@ end of study date was ever missing.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 2 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -767,6 +774,7 @@ drug date, respectively, and then passed to the `end_dates` argument.
         by_vars = exprs(USUBJID),
         new_vars = exprs(EOSDT, NEWDRGDT)
       )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
     #>   USUBJID ADT         CNSR STARTDT    EOSDT      NEWDRGDT
     #>   <chr>   <date>     <int> <date>     <date>     <date>
@@ -851,6 +859,7 @@ conservative approach.
         by_vars = exprs(USUBJID),
         new_vars = exprs(EOSDT, NEWDRGDT)
       )
+    #> # An admiral dataset
     #> # A tibble: 3 × 7
     #>   USUBJID ADT         CNSR STARTDT    PARAMCD  EOSDT      NEWDRGDT
     #>   <chr>   <date>     <int> <date>     <chr>    <date>     <date>
@@ -1043,6 +1052,7 @@ is set to `"NO POST-BASELINE ASSESSMENT"`.
       set_values_to = exprs(PARAMCD = "TTWORSE")
     ) %>%
       select(-STUDYID, -PARAMCD)
+    #> # An admiral dataset
     #> # A tibble: 6 × 8
     #>   USUBJID ADT        EVNTDESC            SRCDOM SRCVAR  CNSR CNSDTDSC STARTDT
     #>   <chr>   <date>     <chr>               <chr>  <chr>  <int> <chr>    <date>
@@ -1150,6 +1160,7 @@ set by the end dates.
       set_values_to = exprs(PARAMCD = "TTWORSE")
     ) %>%
       select(-STUDYID, -PARAMCD, -STARTDT, -SRCDOM, -SRCVAR)
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID ADT        EVNTDESC      CNSR CNSDTDSC
     #>   <chr>   <date>     <chr>        <int> <chr>
@@ -1217,6 +1228,7 @@ date they are known to be alive.
       )
     ) %>%
       select(USUBJID, STARTDTM, PARAMCD, PARAM, ADTM, CNSR)
+    #> # An admiral dataset
     #> # A tibble: 2 × 6
     #>   USUBJID STARTDTM            PARAMCD PARAM            ADTM                 CNSR
     #>   <chr>   <dttm>              <chr>   <chr>            <dttm>              <int>
@@ -1299,6 +1311,7 @@ responders.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 2 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                <date>     <int>  <dbl>

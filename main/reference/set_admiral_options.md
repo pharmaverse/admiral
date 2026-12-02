@@ -117,6 +117,7 @@ derive_param_exist_flag(
     PARAM = "Measurable Disease at Baseline"
   )
 )
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 3 × 5
 #>   STUDYID USUBJID2 AVALC PARAMCD PARAM                         
 #>   <chr>   <chr>    <chr> <chr>   <chr>                         
@@ -135,6 +136,7 @@ advs <- tribble(
 )
 
 derive_var_anrind(advs)
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   PARAMCD  AVAL ANRLO ANRHI ANRIND
 #>   <chr>   <dbl> <dbl> <dbl> <chr> 

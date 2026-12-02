@@ -275,6 +275,7 @@ argument.
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 17 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -316,6 +317,7 @@ from the summary record rather than the source records.
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 17 × 8
     #>    USUBJID  PARAM          AVISIT EGDTC  AVAL ADTM                OUTLIEFL DTYPE
     #>    <chr>    <chr>          <chr>  <chr> <dbl> <dttm>              <chr>    <chr>
@@ -355,6 +357,7 @@ computed only for the baseline records by passing
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 14 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -390,6 +393,7 @@ only for by groups which do indeed contain three records by passing
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 14 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -446,6 +450,7 @@ of the analysis variables to be populated should be specified within the
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 18 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -502,6 +507,7 @@ of data. Using the example above, the data can be filtered to include
     ) %>%
       arrange(USUBJID, AVISIT) %>%
       filter(DTYPE == "PHANTOM")
+    #> # An admiral dataset
     #> # A tibble: 1 × 7
     #>   USUBJID  PARAM            AVISIT  EGDTC  AVAL ADTM   DTYPE
     #>   <chr>    <chr>            <chr>   <chr> <dbl> <dttm> <chr>
@@ -557,6 +563,7 @@ when no adverse events are found.
         AVAL = 0
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 6
     #>   USUBJID  AVAL SRCDOM PARAMCD PARAM                    PARCAT1
     #>   <chr>   <dbl> <chr>  <chr>   <chr>                    <chr>

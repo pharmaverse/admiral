@@ -64,6 +64,7 @@ adsl %>%
     new_vars = exprs(COUNTRYN = country_number, COUNTRYL = country_name),
     by_vars = exprs(COUNTRY = country_code)
   )
+#> # An admiral dataset
 #> # A tibble: 7 × 5
 #>   USUBJID SEX   COUNTRY COUNTRYN COUNTRYL                                       
 #>   <chr>   <chr> <chr>      <dbl> <chr>                                          

@@ -39,6 +39,7 @@ Utilities for printing:
 [`print.admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/print.admiral_df.md),
 [`print.duplicates()`](https:/pharmaverse.github.io/admiral/main/reference/print.duplicates.md),
 [`print.source()`](https:/pharmaverse.github.io/admiral/main/reference/print.source.md),
+[`print.summary_admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/print.summary_admiral_df.md),
 [`print_named_list()`](https:/pharmaverse.github.io/admiral/main/reference/print_named_list.md)
 
 ## Examples

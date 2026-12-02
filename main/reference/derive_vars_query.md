@@ -88,6 +88,7 @@ adae <- tribble(
   7, "Alveolar proteinosis", NA_character_, NA_integer_
 )
 derive_vars_query(adae, queries)
+#> # An admiral dataset
 #> # A tibble: 4 × 24
 #>   USUBJID ASTDTM     AETERM AESEQ AEDECOD AELLT AELLTCD SMQ02NAM SMQ02CD SMQ02SC
 #>   <chr>   <chr>      <chr>  <dbl> <chr>   <chr>   <int> <chr>      <int> <chr>  

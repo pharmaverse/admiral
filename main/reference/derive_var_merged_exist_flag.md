@@ -235,6 +235,7 @@ derive_var_merged_exist_flag(
   condition = AEREL == "PROBABLE"
 ) %>%
   select(STUDYID, USUBJID, AGE, AGEU, AERELFL)
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 3 × 5
 #>   STUDYID USUBJID   AGE AGEU  AERELFL
 #>   <chr>   <chr>   <dbl> <chr> <chr>  
@@ -268,6 +269,7 @@ derive_var_merged_exist_flag(
   missing_value = "M"
 ) %>%
   select(STUDYID, USUBJID, AGE, AGEU, WTBLHIFL)
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 3 × 5
 #>   STUDYID USUBJID   AGE AGEU  WTBLHIFL
 #>   <chr>   <chr>   <dbl> <chr> <chr>   

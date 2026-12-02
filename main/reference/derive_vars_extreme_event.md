@@ -311,6 +311,7 @@ date, a dated laboratory assessment, and treatment end.
       check_type = "error",
       new_vars = exprs(LSTALVDT, LALVSRC)
     )
+    #> # An admiral dataset (class: ADSL (inferred))
     #> # A tibble: 6 × 6
     #>   STUDYID USUBJID TRTEDT     DTHDT      LSTALVDT   LALVSRC
     #>   <chr>   <chr>   <date>     <date>     <date>     <chr>
@@ -402,6 +403,7 @@ from `AE` or `DS` and add its date and reported cause to `ADSL`.
       check_type = "error",
       new_vars = exprs(DTHCAUS, DTHDT)
     )
+    #> # An admiral dataset (class: ADSL (inferred))
     #> # A tibble: 4 × 4
     #>   STUDYID USUBJID DTHCAUS                             DTHDT
     #>   <chr>   <chr>   <chr>                               <date>
@@ -478,6 +480,7 @@ in U/L.
       mode = "first",
       new_vars = exprs(ALTCDT = ADT)
     )
+    #> # An admiral dataset (class: ADSL (inferred))
     #> # A tibble: 5 × 3
     #>   STUDYID USUBJID ALTCDT
     #>   <chr>   <chr>   <date>

@@ -219,6 +219,7 @@ data <- tribble(
 )
 
 create_single_dose_dataset(data)
+#> # An admiral dataset
 #> # A tibble: 9 × 5
 #>   STUDYID USUBJID EXDOSFRQ ASTDT      AENDT     
 #>   <chr>   <chr>   <chr>    <date>     <date>    
@@ -254,6 +255,7 @@ create_single_dose_dataset(data,
   start_datetime = ASTDTM,
   end_datetime = AENDTM
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 7
 #>   STUDYID USUBJID EXDOSFRQ ASTDT      ASTDTM              AENDT     
 #>   <chr>   <chr>   <chr>    <date>     <dttm>              <date>    
@@ -289,6 +291,7 @@ create_single_dose_dataset(data,
     USUBJID, EXDOSFRQ, ASTDT, ASTDTM, AENDT, AENDTM, NFRLT
   )
 )
+#> # An admiral dataset
 #> # A tibble: 58 × 7
 #>    USUBJID EXDOSFRQ ASTDT      ASTDTM              AENDT     
 #>    <chr>   <chr>    <date>     <dttm>              <date>    
@@ -399,6 +402,7 @@ create_single_dose_dataset(
     DCUTDT, EXSTDT, EXSTDTM, EXENDT, EXENDTM, EXSTDTC, EXENDTC
   )
 )
+#> # An admiral dataset
 #> # A tibble: 553 × 12
 #>    STUDYID USUBJID EXTRT EXDOSE EXDOSFRQ DCUTDT     EXSTDT    
 #>    <chr>   <chr>   <chr>  <dbl> <chr>    <date>     <date>    

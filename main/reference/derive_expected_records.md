@@ -128,6 +128,7 @@ derive_expected_records(
   by_vars = exprs(USUBJID, PARAMCD),
   set_values_to = exprs(DTYPE = "DERIVED")
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 6
 #>   USUBJID PARAMCD AVISITN AVISIT  AVAL DTYPE  
 #>   <chr>   <chr>     <dbl> <chr>  <dbl> <chr>  
@@ -154,6 +155,7 @@ derive_expected_records(
   by_vars = exprs(USUBJID, PARAMCD),
   set_values_to = exprs(DTYPE = "DERIVED")
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 6
 #>   USUBJID PARAMCD AVISITN AVISIT  AVAL DTYPE  
 #>   <chr>   <chr>     <dbl> <chr>  <dbl> <chr>  

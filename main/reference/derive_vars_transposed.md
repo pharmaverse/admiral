@@ -208,6 +208,7 @@ cm %>%
     value_var = FASTRESC
   ) %>%
   select(USUBJID, CMDECOD, starts_with("CMATC"))
+#> # An admiral dataset
 #> # A tibble: 5 × 6
 #>   USUBJID      CMDECOD        CMATC1CD CMATC2CD CMATC3CD CMATC4CD
 #>   <chr>        <chr>          <chr>    <chr>    <chr>    <chr>   

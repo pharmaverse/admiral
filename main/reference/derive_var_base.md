@@ -129,6 +129,7 @@ derive_var_base(
   source_var = AVAL,
   new_var = BASE
 )
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 12 × 9
 #>    STUDYID USUBJID PARAMCD  AVAL AVALC  AVISIT   ABLFL ANRIND  BASE
 #>    <chr>   <chr>   <chr>   <dbl> <chr>  <chr>    <chr> <chr>  <dbl>
@@ -152,6 +153,7 @@ derive_var_base(
   source_var = AVALC,
   new_var = BASEC
 )
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 12 × 9
 #>    STUDYID USUBJID PARAMCD  AVAL AVALC  AVISIT   ABLFL ANRIND BASEC
 #>    <chr>   <chr>   <chr>   <dbl> <chr>  <chr>    <chr> <chr>  <chr>
@@ -175,6 +177,7 @@ derive_var_base(
   source_var = ANRIND,
   new_var = BNRIND
 )
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 12 × 9
 #>    STUDYID USUBJID PARAMCD  AVAL AVALC  AVISIT   ABLFL ANRIND BNRIND
 #>    <chr>   <chr>   <chr>   <dbl> <chr>  <chr>    <chr> <chr>  <chr> 

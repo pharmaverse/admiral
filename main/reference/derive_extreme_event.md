@@ -410,6 +410,7 @@ observation occurring at the latest day.
       keep_source_vars = exprs(everything())
     ) %>%
     select(-STUDYID)
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID PARAMCD    AVALC                   ADY  AVAL PARAM
     #>   <chr>   <chr>      <chr>                 <dbl> <dbl> <chr>
@@ -494,6 +495,7 @@ sleep on consecutive days.
       keep_source_vars = exprs(everything())
     ) %>%
     select(-STUDYID)
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID PARAMCD    AVALC                          ADY  AVAL PARAM
     #>   <chr>   <chr>      <chr>                        <dbl> <dbl> <chr>
@@ -569,6 +571,7 @@ are handled correctly.
       ),
       set_values_to = exprs(PARAMCD = "CONFRESP")
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 4
     #>    USUBJID AVISITN AVALC PARAMCD
     #>    <chr>     <dbl> <chr> <chr>
@@ -634,6 +637,7 @@ results should be ignored for the confirmation.
         PARAMCD = "CONFRESP"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 16 × 4
     #>    USUBJID AVISITN AVALC PARAMCD
     #>    <chr>     <dbl> <chr> <chr>
@@ -725,6 +729,7 @@ vary our usage of the `mode` argument dependent on the
       )
     ) %>%
       select(-STUDYID)
+    #> # An admiral dataset
     #> # A tibble: 8 × 7
     #>   USUBJID AVISITN CRIT1             CRIT1FL PARAMCD PARAM             AVALC
     #>   <chr>     <dbl> <chr>             <chr>   <chr>   <chr>             <chr>
@@ -917,6 +922,7 @@ object to describe what condition is being checked.
     ) %>%
       filter(PARAMCD == "CBOR") %>%
       select(-STUDYID, -ADTC)
+    #> # An admiral dataset
     #> # A tibble: 8 × 6
     #>   USUBJID AVALC   ADT        PARAMCD PARAM                            TRTSDT
     #>   <chr>   <chr>   <date>     <chr>   <chr>                            <date>

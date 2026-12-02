@@ -91,6 +91,7 @@ adae %>%
     min_dates = exprs(TRTSDT),
     max_dates = exprs(TRTEDT)
   )
+#> # An admiral dataset
 #> # A tibble: 16 × 7
 #>    USUBJID AESTDTC    AEENDTC    TRTSDT     TRTEDT     ASTDT      AENDT     
 #>    <chr>   <chr>      <chr>      <date>     <date>     <date>     <date>    
@@ -128,6 +129,7 @@ call_derivation(
   min_dates = exprs(TRTSDT),
   max_dates = exprs(TRTEDT)
 )
+#> # An admiral dataset
 #> # A tibble: 16 × 7
 #>    USUBJID AESTDTC    AEENDTC    TRTSDT     TRTEDT     ASTDT      AENDT     
 #>    <chr>   <chr>      <chr>      <date>     <date>     <date>     <date>    

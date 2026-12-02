@@ -114,6 +114,7 @@ vs <- tibble::tribble(
 )
 
 vs %>% derive_var_anrind(use_a1hia1lo = TRUE)
+#> # An admiral dataset
 #> # A tibble: 9 × 8
 #>   USUBJID PARAMCD  AVAL ANRLO ANRHI  A1LO  A1HI ANRIND   
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <dbl> <chr>    
@@ -127,6 +128,7 @@ vs %>% derive_var_anrind(use_a1hia1lo = TRUE)
 #> 8 P03     PUL        39    60   100    40   110 LOW LOW  
 #> 9 P03     PUL        40    60   100    40   110 LOW      
 vs %>% derive_var_anrind(use_a1hia1lo = FALSE)
+#> # An admiral dataset
 #> # A tibble: 9 × 8
 #>   USUBJID PARAMCD  AVAL ANRLO ANRHI  A1LO  A1HI ANRIND
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <dbl> <chr> 

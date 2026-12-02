@@ -109,6 +109,7 @@ restrict_derivation(
   ),
   filter = AVISITN > 0
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 5
 #>   USUBJID AVISITN  AVAL ABLFL  BASE
 #>   <chr>     <dbl> <dbl> <chr> <dbl>
@@ -134,6 +135,7 @@ restrict_derivation(
     derivation = derive_var_chg,
     filter = AVISITN > 0
   )
+#> # An admiral dataset
 #> # A tibble: 7 × 6
 #>   USUBJID AVISITN  AVAL ABLFL  BASE   CHG
 #>   <chr>     <dbl> <dbl> <chr> <dbl> <dbl>

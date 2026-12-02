@@ -102,6 +102,7 @@ adlb <- tribble(
 )
 
 derive_var_atoxgr(adlb)
+#> # An admiral dataset
 #> # A tibble: 5 × 5
 #>   ATOXDSCL         ATOXDSCH      ATOXGRL ATOXGRH ATOXGR
 #>   <chr>            <chr>         <chr>   <chr>   <chr> 

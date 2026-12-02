@@ -319,6 +319,7 @@ derive_vars_merged_lookup(
   check_not_mapped_type = "message"
 )
 #> All `VSTESTCD` are mapped.
+#> # An admiral dataset
 #> # A tibble: 21 × 8
 #>    STUDYID DOMAIN USUBJID VISIT       VSTESTCD VSTEST      PARAMCD PARAM        
 #>    <chr>   <chr>  <chr>   <chr>       <chr>    <chr>       <chr>   <chr>        

@@ -260,6 +260,7 @@ derive_vars_computed(
   new_vars = exprs(BMIBL = compute_bmi(height = AVAL.HEIGHT, weight = AVAL.WEIGHT)),
   filter_add = ABLFL == "Y"
 )
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 2 × 5
 #>   STUDYID USUBJID   AGE AGEU  BMIBL
 #>   <chr>   <chr>   <dbl> <chr> <dbl>

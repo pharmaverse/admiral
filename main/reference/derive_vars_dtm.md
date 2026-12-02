@@ -495,6 +495,7 @@ flag (`ASTTMF`).
       new_vars_prefix = "AST",
       dtc = MHSTDTC
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 3
     #>   MHSTDTC            ASTDTM              ASTTMF
     #>   <chr>              <dttm>              <chr>
@@ -524,6 +525,7 @@ Set `ignore_seconds_flag = FALSE` to have the `"S"` flag for `ASTTMF`.
      time_imputation = "last",
      highest_imputation = "M"
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 4
     #>   MHSTDTC            ASTDTM              ASTDTF ASTTMF
     #>   <chr>              <dttm>              <chr>  <chr>
@@ -548,6 +550,7 @@ selected if the imputed variable is not part of the final ADaM dataset.
       dtc = MHSTDTC,
       flag_imputation = "none"
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 2
     #>   MHSTDTC            ASTDTM
     #>   <chr>              <dttm>
@@ -584,6 +587,7 @@ to be imputed from `max_dates = exprs(DTHDT, DCUTDT)`.
       time_imputation = "last",
       max_dates = exprs(DTHDT, DCUTDT)
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
     #>   AEENDTC      DTHDT      DCUTDT     AENDTM              AENDTF AENTMF
     #>   <chr>        <date>     <date>     <dttm>              <chr>  <chr>
@@ -618,6 +622,7 @@ then it is not necessary to set (`*TMF`) to `"S"`.
       highest_imputation = "M",
       ignore_seconds_flag = FALSE
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 4
     #>   MHSTDTC            ASTDTM              ASTDTF ASTTMF
     #>   <chr>              <dttm>              <chr>  <chr>
@@ -657,6 +662,7 @@ partial dates. For example, `"2019---18T15:-:05"`, will be displayed as
       preserve = TRUE,
       ignore_seconds_flag = FALSE
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 4
     #>   MHSTDTC             ASTDTM              ASTDTF ASTTMF
     #>   <chr>               <dttm>              <chr>  <chr>
@@ -694,6 +700,7 @@ during development.
       date_imputation = "30",
       check_datetime_type = "warning"
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 4
     #>   AEENDTC    AENDTM              AENDTF AENTMF
     #>   <chr>      <dttm>              <chr>  <chr>

@@ -121,6 +121,7 @@ facm <- tribble(
 )
 
 derive_vars_atc(cm, facm, id_vars = exprs(FAGRPID))
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 5 × 9
 #>   STUDYID USUBJID      CMGRPID CMREFID CMDECOD       ATC1CD ATC2CD ATC3CD ATC4CD
 #>   <chr>   <chr>        <chr>   <chr>   <chr>         <chr>  <chr>  <chr>  <chr> 

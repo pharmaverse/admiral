@@ -209,6 +209,7 @@ response %>%
     selection = "before",
     inclusive = TRUE
   )
+#> # An admiral dataset
 #> # A tibble: 11 × 3
 #>    USUBJID AVISITN AVALC
 #>    <chr>     <dbl> <chr>
@@ -234,6 +235,7 @@ response %>%
     selection = "after",
     inclusive = FALSE
   )
+#> # An admiral dataset
 #> # A tibble: 3 × 3
 #>   USUBJID AVISITN AVALC
 #>   <chr>     <dbl> <chr>
@@ -260,6 +262,7 @@ response %>%
     selection = "before",
     inclusive = TRUE
   )
+#> # An admiral dataset
 #> # A tibble: 7 × 3
 #>   USUBJID AVISITN AVALC
 #>   <chr>     <dbl> <chr>

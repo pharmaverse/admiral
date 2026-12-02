@@ -175,6 +175,7 @@ match any condition will have `NA` values for the new variables.
       dataset = advs,
       definition = definition
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 6
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N NEWCOL
     #>   <chr>       <chr>  <dbl> <chr>       <dbl> <chr>
@@ -208,6 +209,7 @@ categories for both Height and Weight measurements using
       definition = definition2,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 5
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
     #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -239,6 +241,7 @@ avoid ambiguity, even though the function uses first-match logic.
       definition = definition3,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 5
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
     #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -279,6 +282,7 @@ ranges, which is common in laboratory data analysis.
         definition = definition_mcrit,
         by_vars = exprs(PARAM)
       )
+    #> # An admiral dataset
     #> # A tibble: 5 × 7
     #>   USUBJID     PARAM  AVAL AVALU ANRHI MCRIT1ML   MCRIT1MN
     #>   <chr>       <chr> <dbl> <chr> <dbl> <chr>         <dbl>
@@ -308,6 +312,7 @@ conditions cannot be evaluated.
       definition = definition4,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 5
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
     #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -340,6 +345,7 @@ from the same set of conditions.
       definition = definition5,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 8
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N AVALCAT2 AVALCA2N AVALCAT3
     #>   <chr>       <chr>  <dbl> <chr>       <dbl> <chr>       <dbl> <chr>

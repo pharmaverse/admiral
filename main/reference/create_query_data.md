@@ -200,6 +200,7 @@ cq <- query(
 )
 
 create_query_data(queries = list(cq))
+#> # An admiral dataset
 #> # A tibble: 2 × 5
 #>   TERMCHAR                   TERMNUM SRCVAR  PREFIX GRPNAME                
 #>   <chr>                        <int> <chr>   <chr>  <chr>                  
@@ -233,6 +234,7 @@ create_query_data(
   get_terms_fun = pharmaversesdtm:::get_terms,
   version = "20.1"
 )
+#> # An admiral dataset
 #> # A tibble: 43 × 7
 #>    TERMCHAR                           SRCVAR GRPNAME  GRPID SCOPE PREFIX VERSION
 #>    <chr>                              <chr>  <chr>    <int> <chr> <chr>  <chr>  
@@ -266,6 +268,7 @@ create_query_data(
   get_terms_fun = pharmaversesdtm:::get_terms,
   version = "2019-09"
 )
+#> # An admiral dataset
 #> # A tibble: 16 × 7
 #>    TERMCHAR                            SRCVAR GRPNAME GRPID SCOPE PREFIX VERSION
 #>    <chr>                               <chr>  <chr>   <int> <chr> <chr>  <chr>  
@@ -307,6 +310,7 @@ create_query_data(
   get_terms_fun = pharmaversesdtm:::get_terms,
   version = "20.1"
 )
+#> # An admiral dataset
 #> # A tibble: 23 × 6
 #>    TERMCHAR                                SRCVAR GRPNAME TERMNUM PREFIX VERSION
 #>    <chr>                                   <chr>  <chr>     <int> <chr>  <chr>  

@@ -114,6 +114,7 @@ retained with `BASETYPE = NA`.
         "DOUBLE-BLIND" = EPOCH == "DOUBLE-BLIND"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 11 × 6
     #>    USUBJID EPOCH        PARAMCD  ASEQ  AVAL BASETYPE
     #>    <chr>   <chr>        <chr>   <dbl> <dbl> <chr>
@@ -151,6 +152,7 @@ named baseline type.
         "WORST" = TRUE
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 6
     #>   USUBJID EPOCH        PARAMCD  ASEQ  AVAL BASETYPE
     #>   <chr>   <chr>        <chr>   <dbl> <dbl> <chr>

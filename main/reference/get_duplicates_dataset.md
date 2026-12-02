@@ -45,6 +45,7 @@ signal_duplicate_records(adsl, exprs(USUBJID), cnd_type = "warning")
 
 get_duplicates_dataset()
 #> Duplicate records with respect to `USUBJID`.
+#> # An admiral dataset (name: ADSL, class: ADSL, keys: STUDYID, USUBJID)
 #> # A tibble: 2 × 54
 #>   USUBJID     STUDYID  SUBJID RFSTDTC RFENDTC RFXSTDTC RFXENDTC RFICDTC RFPENDTC
 #> * <chr>       <chr>    <chr>  <chr>   <chr>   <chr>    <chr>    <chr>   <chr>   

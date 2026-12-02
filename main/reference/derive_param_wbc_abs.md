@@ -191,6 +191,7 @@ derive_param_wbc_abs(
   diff_code = "LYMLE",
   diff_type = "fraction"
 )
+#> # An admiral dataset
 #> # A tibble: 11 × 6
 #>    USUBJID PARAMCD  AVAL PARAM                       VISIT         DTYPE      
 #>    <chr>   <chr>   <dbl> <chr>                       <chr>         <chr>      

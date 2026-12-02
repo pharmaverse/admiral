@@ -1319,6 +1319,20 @@ adab <- adab_prefinal %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# ---- Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adab <- admiral_df(
+  adab,
+  dataset_name = "ADAB",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARCAT1, PARAMCD, BASETYPE, NFRLT, AFRLT, ISSEQ
+  )
+)
+
+summary(adab, adsl = adsl)
+
 # ---- Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -1515,6 +1529,18 @@ adae <- adae %>%
   )
 
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adae <- admiral_df(
+  adae,
+  dataset_name = "ADAE",
+  dataset_keys = exprs(STUDYID, USUBJID, AESEQ)
+)
+
+summary(adae, adsl = adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -1664,6 +1690,18 @@ adcm <- adcm %>%
     by_vars = exprs(STUDYID, USUBJID)
   )
 
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adcm <- admiral_df(
+  adcm,
+  dataset_name = "ADCM",
+  dataset_keys = exprs(STUDYID, USUBJID, CMSEQ)
+)
+
+summary(adcm, adsl = adsl)
 
 # Save output ----
 
@@ -1993,6 +2031,20 @@ adeg <- adeg %>%
     by_vars = exprs(STUDYID, USUBJID)
   )
 
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adeg <- admiral_df(
+  adeg,
+  dataset_name = "ADEG",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, ADT, AVISITN, VISITNUM, ATPTN, DTYPE
+  )
+)
+
+summary(adeg, adsl = adsl)
 
 # Save output ----
 
@@ -2333,6 +2385,20 @@ adex <- adex %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adex <- admiral_df(
+  adex,
+  dataset_name = "ADEX",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARCAT1, ASTDT, VISIT, VISITNUM, EXSEQ, PARAMCD
+  )
+)
+
+summary(adex, adsl = adsl)
 
 # Save output ----
 
@@ -2802,6 +2868,18 @@ adlb <- adlb %>%
 # This process will be based on your metadata, no example given for this reason
 # ...
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adlb <- admiral_df(
+  adlb,
+  dataset_name = "ADLB",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, ADT, AVISITN, VISITNUM)
+)
+
+summary(adlb, adsl = adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -2905,6 +2983,18 @@ hylaw_params <- derive_param_exist_flag(
 # Row bind back to relevant adlb-like dataset
 adlbhy <- adlb_annotated %>%
   bind_rows(hylaw_params)
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset
+adlbhy <- admiral_df(
+  adlbhy,
+  dataset_name = "ADLBHY",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, ADT)
+)
+
+summary(adlbhy)
 
 # Change to whichever directory you want to save the dataset in
 dir <- tools::R_user_dir("admiral_templates_data", which = "cache")
@@ -3089,6 +3179,18 @@ admh <- admh %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admh <- admiral_df(
+  admh,
+  dataset_name = "ADMH",
+  dataset_keys = exprs(STUDYID, USUBJID, MHSEQ)
+)
+
+summary(admh, adsl = adsl)
 
 # Save output ----
 
@@ -3631,6 +3733,20 @@ adpc <- adpc_baselines %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# ---- Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adpc <- admiral_df(
+  adpc,
+  dataset_name = "ADPC",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, ADTM, BASETYPE, AVISITN, ATPTN, PARCAT1, DTYPE
+  )
+)
+
+summary(adpc, adsl = adsl)
+
 # ---- Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -3786,6 +3902,18 @@ adpp <- adpp_avisit %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adpp <- admiral_df(
+  adpp,
+  dataset_name = "ADPP",
+  dataset_keys = exprs(STUDYID, USUBJID, SRCSEQ)
+)
+
+summary(adpp, adsl = admiral_adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -4285,6 +4413,18 @@ adppk <- adppk_aseq %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# ---- Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adppk <- admiral_df(
+  adppk,
+  dataset_name = "ADPPK",
+  dataset_keys = exprs(STUDYID, USUBJID, AFRLT, EVID, CMT)
+)
+
+summary(adppk, adsl = adsl)
+
 # ---- Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -4589,6 +4729,18 @@ adsl <- adsl %>%
     DOMAIN = NULL
   )
 
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset
+adsl <- admiral_df(
+  adsl,
+  dataset_name = "ADSL",
+  dataset_keys = exprs(STUDYID, USUBJID)
+)
+
+summary(adsl)
 
 # Save output ----
 
@@ -4899,6 +5051,20 @@ advs <- advs %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+advs <- admiral_df(
+  advs,
+  dataset_name = "ADVS",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, ADT, AVISITN, VISITNUM, ATPTN, DTYPE
+  )
+)
+
+summary(advs, adsl = adsl)
 
 # Save output ----
 

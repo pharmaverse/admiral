@@ -270,6 +270,7 @@ derive_vars_duration(data,
   add_one = FALSE,
   trunc_out = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   USUBJID BRTHDT     RANDDT      AAGE AAGEU
 #>   <chr>   <date>     <date>     <dbl> <chr>
@@ -294,6 +295,7 @@ derive_vars_duration(data,
   end_date = AENDT,
   out_unit = "days"
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   USUBJID ASTDT      AENDT      ADURN ADURU
 #>   <chr>   <date>     <date>     <dbl> <chr>
@@ -320,6 +322,7 @@ derive_vars_duration(data,
   out_unit = "minutes",
   add_one = FALSE
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   USUBJID ADTM                TRTSDTM             ADURN ADURU  
 #>   <chr>   <dttm>              <dttm>              <dbl> <chr>  
@@ -347,6 +350,7 @@ derive_vars_duration(
   out_unit = "hours",
   add_one = FALSE
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 5
 #>   USUBJID ASTDTM              LDOSEDTM            LDRELTM LDRELTMU
 #>   <chr>   <dttm>              <dttm>                <dbl> <chr>   

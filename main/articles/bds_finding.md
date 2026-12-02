@@ -351,6 +351,7 @@ advs <- advs %>%
   )
 
 count(advs, VISITNUM, VISIT, AVISITN, AVISIT)
+#> # An admiral dataset
 #> # A tibble: 15 × 5
 #>    VISITNUM VISIT               AVISITN AVISIT       n
 #>       <dbl> <chr>                 <dbl> <chr>    <int>
@@ -371,6 +372,7 @@ count(advs, VISITNUM, VISIT, AVISITN, AVISIT)
 #> 15    201   RETRIEVAL                NA NA          26
 
 count(advs, VSTPTNUM, VSTPT, ATPTN, ATPT)
+#> # An admiral dataset
 #> # A tibble: 4 × 5
 #>   VSTPTNUM VSTPT                          ATPTN ATPT                           n
 #>      <dbl> <chr>                          <dbl> <chr>                      <int>
@@ -492,6 +494,7 @@ advs <- derive_basetype_records(
 )
 
 count(advs, ATPT, ATPTN, BASETYPE)
+#> # An admiral dataset
 #> # A tibble: 4 × 4
 #>   ATPT                           ATPTN BASETYPE                                n
 #>   <chr>                          <dbl> <chr>                               <int>
@@ -528,6 +531,40 @@ advs <- restrict_derivation(
 Note: Additional examples of the
 [`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_extreme_flag.md)
 function can be found [above.](#analysisrec)
+
+More than one baseline record per subject, parameter, and `BASETYPE`
+would silently corrupt `BASE`, `CHG`, and `PCHG`, so it is worth
+checking before going further. Calling
+[`summary()`](https:/pharmaverse.github.io/admiral/main/reference/summary.admiral_df.md)
+on the dataset does this for you, alongside an overview of the
+parameters and visits:
+
+``` r
+summary(advs)
+#> ── advs: BDS summary ───────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 6
+#> Observations: 883 | Variables: 47
+#> ℹ Structure: not checked, no keys set (see `admiral_df()`)
+#> 9 numeric parameters (AVAL):
+#>   PARAMCD  records  subjects  visits  missing    min  median    max
+#>   BMI           41         6      10        0  22.67   24.45  32.77
+#>   BSA           41         6      10        0  1.474   1.537  2.318
+#>   DIABP        174         6      10        0     50      78     98
+#>   HEIGHT         6         6       0        0  147.3   157.5  195.6
+#>   MAP          174         6      10        0  73.67   94.67    118
+#>   PULSE        174         6      10        0     52      72    108
+#>   SYSBP        174         6      10        0    106     136    174
+#>   TEMP          58         6      10        0  35.89   36.56  37.56
+#>   WEIGHT        41         6      10        0  53.07   55.34  98.88
+#> Analysis visits (AVISIT): Baseline, Week 2, Week 4, Week 6, Week 8, Week 12,
+#> Week 16, Week 20, Week 24, Week 26
+#> ✔ Checks passed: every parameter has AVAL or AVALC populated; at most one
+#>   baseline record per USUBJID, PARAMCD, BASETYPE
+```
+
+See [Summarizing ADaM
+Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
+for more on what the summary reports.
 
 Lastly, the `BASE`, and `BNRIND` columns can be derived using the
 [admiral](https://pharmaverse.github.io/admiral/) function
@@ -691,6 +728,7 @@ be:
 advs <- mutate(advs, TRTP = TRT01P, TRTA = TRT01A)
 
 count(advs, TRTP, TRTA, TRT01P, TRT01A)
+#> # An admiral dataset
 #> # A tibble: 2 × 5
 #>   TRTP                TRTA                TRT01P              TRT01A           n
 #>   <chr>               <chr>               <chr>               <chr>        <int>

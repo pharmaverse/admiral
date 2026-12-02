@@ -186,6 +186,7 @@ admiral:::filter_date_sources(
   mode = "first",
   check_type = "none"
 )
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 2 × 9
 #>   USUBJID AEDECOD STUDYID EVNTDESC SRCDOM SRCVAR  SRCSEQ  CNSR ADT       
 #>   <chr>   <chr>   <chr>   <chr>    <chr>  <chr>    <dbl> <int> <date>    

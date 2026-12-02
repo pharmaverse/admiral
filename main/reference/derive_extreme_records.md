@@ -397,6 +397,7 @@ For each subject the last record should be added as a new visit.
         AVISITN = 99
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 3
     #>   USUBJID AVISITN  AVAL
     #>   <chr>     <dbl> <dbl>
@@ -426,6 +427,7 @@ last visit record:
         AVISITN = 99
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   USUBJID AVISITN  AVAL
     #>   <chr>     <dbl> <dbl>
@@ -461,6 +463,7 @@ valid analysis value:
         AVISITN = 99
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 3
     #>   USUBJID AVISITN  AVAL
     #>   <chr>     <dbl> <dbl>
@@ -500,6 +503,7 @@ analysis value across all records.
         DTYPE = "MOV"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 4
     #>   USUBJID AVISITN  AVAL DTYPE
     #>   <chr>     <dbl> <dbl> <chr>
@@ -539,6 +543,7 @@ be specified by the `keep_source_vars` argument. Variables specified by
         AVISIT = "MINIMUM"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID AVISIT   AVAL
     #>   <chr>   <chr>   <dbl>
@@ -570,6 +575,7 @@ are found.
         AVISIT = "MINIMUM"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID AVISIT   AVAL
     #>   <chr>   <chr>   <dbl>
@@ -584,6 +590,7 @@ can be obtained by calling
 
     get_duplicates_dataset()
     #> Duplicate records with respect to `USUBJID` and `AVAL`.
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID  AVAL AVISIT
     #> * <chr>   <dbl> <chr>
@@ -614,6 +621,7 @@ third option is used:
         AVISIT = "MINIMUM"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID AVISIT   AVAL
     #>   <chr>   <chr>   <dbl>
@@ -650,6 +658,7 @@ records originate from `dataset_add`, i.e., `exist_flag` would be set to
         ADT = DTHDT
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 5
     #>   USUBJID PARAMCD ADT        DTHDT      AVALC
     #>   <chr>   <chr>   <date>     <date>     <chr>
@@ -694,6 +703,7 @@ to the input dataset. For the new records set `AVISIT = "PBL LAST"`,
         DTYPE = "LOV"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT   AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>      <dbl> <chr>   <dbl> <dbl> <chr>
@@ -735,6 +745,7 @@ set `AVISIT = "PBL MIN"`, `AVISITN = 97`, and `DTYPE = "MINIMUM"`.
         DTYPE = "MINIMUM"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT   AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>      <dbl> <chr>   <dbl> <dbl> <chr>
@@ -776,6 +787,7 @@ set `AVISIT = "PBL MAX"`, `AVISITN = 98`, and `DTYPE = "MAXIMUM"`.
         DTYPE = "MAXIMUM"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT   AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>      <dbl> <chr>   <dbl> <dbl> <chr>
@@ -825,6 +837,7 @@ minimum for `PARAMCD = "DEF"`.
         DTYPE = "WOC"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT    AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>       <dbl> <chr>   <dbl> <dbl> <chr>
@@ -897,6 +910,7 @@ occurred (set `AVALC = "Y"`, `AVAL = 1`) or not (set `AVALC = "N"`,
         AVAL = yn_to_numeric(AVALC),
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 9 × 8
     #>   STUDYID USUBJID RSDTC      ADT        PARAMCD PARAM               AVALC  AVAL
     #>   <chr>   <chr>   <chr>      <date>     <chr>   <chr>               <chr> <dbl>
@@ -934,6 +948,7 @@ or not (set `AVALC = "N"`, `AVAL = 0`). For the new parameter set
         ADT = DTHDT
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 3 × 6
     #>   STUDYID USUBJID PARAMCD PARAM ADT        AVALC
     #>   <chr>   <chr>   <chr>   <chr> <date>     <chr>

@@ -507,6 +507,7 @@ before *and* after the current record should be considered,
       join_type = "all",
       filter_join = ADURN > 30 & ACOVFL.join == "Y" & ADY.join <= ADY + 7
     )
+    #> # An admiral dataset
     #> # A tibble: 10 × 5
     #>    USUBJID   ADY ACOVFL ADURN ALCOVFL
     #>    <chr>   <dbl> <chr>  <dbl> <chr>
@@ -557,6 +558,7 @@ Please note that a numeric flag is created here by specifying the
       true_value = 1,
       false_value = 0
     )
+    #> # An admiral dataset
     #> # A tibble: 9 × 4
     #>   USUBJID AVISITN AVALC CONFFLN
     #>   <chr>     <dbl> <chr>   <dbl>
@@ -605,6 +607,7 @@ up to the `"0"` (excluding the `"0"`) are `"+"` or `"++"` the
       first_cond_lower = val.join == "++",
       filter_join = val == "0" & all(val.join %in% c("+", "++"))
     )
+    #> # An admiral dataset
     #> # A tibble: 12 × 4
     #>    subj    day val   flag
     #>    <chr> <dbl> <chr> <chr>
@@ -636,6 +639,7 @@ to the first `"++"` after the `"0"` are `"+"` or `"++"` the
       first_cond_upper = val.join == "++",
       filter_join = val == "0" & all(val.join %in% c("+", "++"))
     )
+    #> # An admiral dataset
     #> # A tibble: 12 × 4
     #>    subj    day val   flag
     #>    <chr> <dbl> <chr> <chr>
@@ -701,6 +705,7 @@ function is used to count the `"NE"`s for the last condition.
       filter_join = AVALC == "CR" & all(AVALC.join %in% c("CR", "NE")) &
         count_vals(var = AVALC.join, val = "NE") <= 1
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 4
     #>    USUBJID AVISITN AVALC CONFFL
     #>    <chr>     <dbl> <chr> <chr>
@@ -782,6 +787,7 @@ call returns `NA` then).
             count_vals(var = AVALC.join, val = "CR") == 0
         )
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 4
     #>    USUBJID   ADY AVALC CONFFL
     #>    <chr>   <dbl> <chr> <chr>
@@ -834,6 +840,7 @@ specified for `join_vars`.
       filter_join = CRIT1FL == "Y" & CRIT1FL.join == "Y" &
         (tmp_obs_nr + 1 == tmp_obs_nr.join | tmp_obs_nr == max(tmp_obs_nr.join))
     )
+    #> # An admiral dataset
     #> # A tibble: 10 × 4
     #>    USUBJID AVISITN CRIT1FL CONFFL
     #>    <chr>     <dbl> <chr>   <chr>
@@ -876,6 +883,7 @@ specified for `join_vars`.
         & EXDOSE < EXDOSE.join # Dose is lower than previous
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 4
     #>   USUBJID EXSTDTM          EXDOSE DOSREDFL
     #>   <chr>   <chr>             <dbl> <chr>
@@ -914,6 +922,7 @@ used here, as otherwise the last record wouldn't be flagged.
       join_type = "all",
       filter_join = all(CHGCAT1.join == "Worsened" | ADY > ADY.join)
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 5
     #>   USUBJID PARAMCD   ADY CHGCAT1  DDETERFL
     #>   <chr>   <chr>   <dbl> <chr>    <chr>
@@ -953,6 +962,7 @@ confirmed at a subsequent visit.
       order = exprs(AVISITN),
       filter_join = AVALC == "Y" & AVALC.join == "Y"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 5
     #>   USUBJID AVISITN   ADY AVALC CONFFL
     #>   <chr>     <dbl> <dbl> <chr> <chr>
@@ -977,6 +987,7 @@ accessed by calling
 
     get_duplicates_dataset()
     #> Duplicate records with respect to `USUBJID` and `AVISITN`.
+    #> # An admiral dataset
     #> # A tibble: 2 × 4
     #>   USUBJID AVISITN   ADY AVALC
     #> * <chr>     <dbl> <dbl> <chr>
@@ -999,6 +1010,7 @@ flagged. Thus the warning can be suppressed by specifying
       filter_join = AVALC == "Y" & AVALC.join == "Y",
       check_type = "none"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 5
     #>   USUBJID AVISITN   ADY AVALC CONFFL
     #>   <chr>     <dbl> <dbl> <chr> <chr>

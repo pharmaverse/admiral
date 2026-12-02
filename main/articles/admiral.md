@@ -161,6 +161,33 @@ advs <- advs %>%
   )
 ```
 
+Derivation functions return an `admiral_df` dataset, so calling
+[`summary()`](https:/pharmaverse.github.io/admiral/main/reference/summary.admiral_df.md)
+on the result gives a quick report of what the dataset now contains.
+Here it shows that `MAP` was added for the same subjects and visits as
+`SYSBP` and `DIABP`, along with the range of the derived values:
+
+``` r
+summary(advs)
+#> ── advs: BDS summary ───────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 6
+#> Observations: 174 | Variables: 30
+#> ℹ Structure: not checked, no keys set (see `admiral_df()`)
+#> 3 numeric parameters (AVAL):
+#>   PARAMCD  records  subjects  visits  missing    min  median  max
+#>   DIABP         58         6      15        0     55    77.5   90
+#>   MAP           58         6      15        0  75.33      94  118
+#>   SYSBP         58         6      15        0    110   133.5  174
+#> Analysis visits (AVISIT): SCREENING 1, SCREENING 2, BASELINE, AMBUL ECG
+#> PLACEMENT, WEEK 2, WEEK 4, AMBUL ECG REMOVAL, WEEK 6, WEEK 8, WEEK 12, WEEK 16,
+#> WEEK 20, WEEK 24, WEEK 26, RETRIEVAL
+#> ✔ Checks passed: every parameter has AVAL or AVALC populated
+```
+
+See [Summarizing ADaM
+Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
+for more on what the summary reports and how to make the most of it.
+
 **Note:** For the users’ convenience,
 [admiral](https://pharmaverse.github.io/admiral/) actually provides
 [`derive_param_map()`](https:/pharmaverse.github.io/admiral/main/reference/derive_param_map.md)
@@ -323,6 +350,16 @@ list_all_templates()
 #> • ADSL
 #> • ADVS
 ```
+
+While you develop a script, you can check the dataset at any point by
+calling [`summary()`](https://rdrr.io/r/base/summary.html) on it. It
+reports the subjects, records, and parameters (or other content,
+depending on the type of dataset) and runs some quick checks, e.g.
+whether there is one record per key variable combination (if the keys
+are supplied). The templates do this before saving the final dataset.
+See [Summarizing ADaM
+Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
+for details.
 
 ## Support
 

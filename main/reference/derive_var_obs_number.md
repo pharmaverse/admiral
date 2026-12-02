@@ -151,6 +151,7 @@ vs %>%
     by_vars = exprs(USUBJID, VSTESTCD),
     order = exprs(VISITNUM, desc(VSTPTNUM))
   )
+#> # An admiral dataset
 #> # A tibble: 24 × 7
 #>    STUDYID DOMAIN USUBJID     VSTESTCD VISITNUM VSTPTNUM  ASEQ
 #>    <chr>   <chr>  <chr>       <chr>       <dbl>    <dbl> <int>

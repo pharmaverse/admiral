@@ -203,6 +203,7 @@ adex %>%
     input_code = "DOSE"
   ) %>%
   select(-ASTDTM, -AENDTM)
+#> # An admiral dataset
 #> # A tibble: 14 × 8
 #>    USUBJID PARAMCD  AVAL AVALC         VISIT    ASTDT      AENDT      PARCAT1
 #>    <chr>   <chr>   <dbl> <chr>         <chr>    <date>     <date>     <chr>  
@@ -235,6 +236,7 @@ adex %>%
     input_code = "DOSE"
   ) %>%
   select(-ASTDTM, -AENDTM)
+#> # An admiral dataset
 #> # A tibble: 14 × 8
 #>    USUBJID PARAMCD  AVAL AVALC         VISIT    ASTDT      AENDT      PARCAT1 
 #>    <chr>   <chr>   <dbl> <chr>         <chr>    <date>     <date>     <chr>   
@@ -266,6 +268,7 @@ adex %>%
     input_code = "ADJ"
   ) %>%
   select(-ASTDTM, -AENDTM)
+#> # An admiral dataset
 #> # A tibble: 14 × 8
 #>    USUBJID PARAMCD  AVAL AVALC         VISIT    ASTDT      AENDT      PARCAT1
 #>    <chr>   <chr>   <dbl> <chr>         <chr>    <date>     <date>     <chr>  

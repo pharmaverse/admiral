@@ -148,6 +148,7 @@ ex %>%
     mode = "first"
   ) %>%
   select(USUBJID, EXSEQ)
+#> # An admiral dataset
 #> # A tibble: 10 × 2
 #>    USUBJID EXSEQ
 #>    <chr>   <dbl>
@@ -172,6 +173,7 @@ ex %>%
     check_type = "none"
   ) %>%
   select(USUBJID, EXTRT, EXDOSE)
+#> # An admiral dataset
 #> # A tibble: 8 × 3
 #>   USUBJID EXTRT EXDOSE
 #>   <chr>   <chr>  <dbl>

@@ -156,6 +156,7 @@ adbds %>%
     description = "Reduction >= 90% from baseline",
     values_yn = TRUE
   )
+#> # An admiral dataset
 #> # A tibble: 3 × 8
 #>   USUBJID PARAMCD  AVAL  BASE   CHG  PCHG CRIT1FL CRIT1                         
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <chr>   <chr>                         
@@ -187,6 +188,7 @@ adbds %>%
     description = "Reduction >= 90% from baseline",
     values_yn = TRUE
   )
+#> # An admiral dataset
 #> # A tibble: 3 × 8
 #>   USUBJID PARAMCD  AVAL  BASE   CHG  PCHG CRIT1FL CRIT1                         
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <chr>   <chr>                         
@@ -205,6 +207,7 @@ adbds %>%
     description = "Reduction >= 90% from baseline",
     values_yn = TRUE
   )
+#> # An admiral dataset
 #> # A tibble: 3 × 8
 #>   USUBJID PARAMCD  AVAL  BASE   CHG  PCHG CRIT1FL CRIT1                         
 #>   <chr>   <chr>   <dbl> <dbl> <dbl> <dbl> <chr>   <chr>                         
@@ -449,6 +452,7 @@ derive_vars_merged(
   by_vars = exprs(USUBJID),
   filter_add = !!my_expression
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 4
 #>   USUBJID   AGE VSTESTCD VISIT    
 #>   <chr>   <dbl> <chr>    <chr>    
@@ -475,6 +479,7 @@ filter_vs_and_merge <- function(my_expression) {
 
 # This works
 filter_vs_and_merge(expr(VSTESTCD == "WEIGHT" & VISIT == "SCREENING"))
+#> # An admiral dataset
 #> # A tibble: 1 × 4
 #>   USUBJID   AGE VSTESTCD VISIT    
 #>   <chr>   <dbl> <chr>    <chr>    

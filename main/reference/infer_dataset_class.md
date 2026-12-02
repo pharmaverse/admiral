@@ -41,9 +41,8 @@ the dataset has no records and its variables do not decide the class.
 A dataset is first classed as device data or subject data:
 
 - **Device data** contains `SPDEVID`, the device identifier, populated
-  (neither `NA` nor `""`) for every record. Its class is one of the
-  medical device classes `"ADDL"`, `"MDBDS"`, `"MDTTE"`, and
-  `"MDOCCDS"`.
+  (not `NA`) for every record. Its class is one of the medical device
+  classes `"ADDL"`, `"MDBDS"`, `"MDTTE"`, and `"MDOCCDS"`.
 
 - **Subject data** is otherwise data which contains all the subject keys
   (`get_admiral_option("subject_keys")`, by default `STUDYID` and
@@ -97,8 +96,30 @@ occurrence dataset which has had a parameter added is structurally both.
 
 Other internal:
 [`admiral-package`](https:/pharmaverse.github.io/admiral/main/reference/admiral-package.md),
+[`check_occurrence_flags()`](https:/pharmaverse.github.io/admiral/main/reference/check_occurrence_flags.md),
+[`count_incidence()`](https:/pharmaverse.github.io/admiral/main/reference/count_incidence.md),
+[`count_multiple_baselines()`](https:/pharmaverse.github.io/admiral/main/reference/count_multiple_baselines.md),
+[`count_units()`](https:/pharmaverse.github.io/admiral/main/reference/count_units.md),
+[`count_values()`](https:/pharmaverse.github.io/admiral/main/reference/count_values.md),
 [`extract_duplicate_records()`](https:/pharmaverse.github.io/admiral/main/reference/extract_duplicate_records.md),
+[`filter_unit_records()`](https:/pharmaverse.github.io/admiral/main/reference/filter_unit_records.md),
 [`format.basket_select()`](https:/pharmaverse.github.io/admiral/main/reference/format.basket_select.md),
+[`format_counts()`](https:/pharmaverse.github.io/admiral/main/reference/format_counts.md),
+[`format_distribution()`](https:/pharmaverse.github.io/admiral/main/reference/format_distribution.md),
+[`format_number()`](https:/pharmaverse.github.io/admiral/main/reference/format_number.md),
+[`format_percent()`](https:/pharmaverse.github.io/admiral/main/reference/format_percent.md),
 [`infer_class_by_structure()`](https:/pharmaverse.github.io/admiral/main/reference/infer_class_by_structure.md),
 [`new_admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/new_admiral_df.md),
-[`signal_duplicate_records()`](https:/pharmaverse.github.io/admiral/main/reference/signal_duplicate_records.md)
+[`print_adsl_details()`](https:/pharmaverse.github.io/admiral/main/reference/print_admiral_df_details.md),
+[`print_summary_checks()`](https:/pharmaverse.github.io/admiral/main/reference/print_summary_checks.md),
+[`print_summary_structure()`](https:/pharmaverse.github.io/admiral/main/reference/print_summary_structure.md),
+[`print_summary_table()`](https:/pharmaverse.github.io/admiral/main/reference/print_summary_table.md),
+[`print_vs_adsl()`](https:/pharmaverse.github.io/admiral/main/reference/print_vs_adsl.md),
+[`signal_duplicate_records()`](https:/pharmaverse.github.io/admiral/main/reference/signal_duplicate_records.md),
+[`summarize_adsl()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_admiral_df_type.md),
+[`summarize_bds_params()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_bds_params.md),
+[`summarize_distribution()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_distribution.md),
+[`summarize_params_by()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_params_by.md),
+[`summarize_structure()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_structure.md),
+[`summarize_subject_flow()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_subject_flow.md),
+[`summarize_vs_adsl()`](https:/pharmaverse.github.io/admiral/main/reference/summarize_vs_adsl.md)

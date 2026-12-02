@@ -604,6 +604,7 @@ scheduled set of time windows.
       filter_join = AWLO <= ADY & ADY <= AWHI
     ) %>%
       select(USUBJID, ADY, AWLO, AWHI, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 9 × 5
     #>   USUBJID   ADY  AWLO  AWHI AVISIT
     #>   <chr>   <dbl> <dbl> <dbl> <chr>
@@ -616,6 +617,35 @@ scheduled set of time windows.
     #> 7 1          24    23    30 WEEK 4
     #> 8 2          -1   -30     1 BASELINE
     #> 9 2          13     8    15 WEEK 2  
+
+### Checking the derived visits with [`summary()`](https://rdrr.io/r/base/summary.html)
+
+`{admiral}` functions return an `admiral_df` dataset, so calling
+[`summary()`](https:/pharmaverse.github.io/admiral/main/reference/summary.admiral_df.md)
+on the result gives a quick check of the join.
+
+- Tagging the result with its class and keys means the summary lists the
+  analysis visits and checks for one record per subject and visit.
+
+- `"WEEK 1"` is missing, as no study day falls in its window.
+
+- The structure check reports 2 extra records, as subject `"1"` has two
+  study days in the `"BASELINE"` window (-7 and 1) and two in the
+  `"WEEK 2"` window (8 and 15).
+
+    derive_vars_joined(
+      adbds,
+      dataset_add = windows,
+      join_type = "all",
+      filter_join = AWLO <= ADY & ADY <= AWHI
+    ) %>%
+      admiral_df(dataset_class = "BDS", dataset_keys = exprs(USUBJID, AVISIT)) %>%
+      summary()
+    #> ── BDS summary ─────────────────────────────────────────────────────────────────
+    #> Subjects (USUBJID): 2
+    #> Observations: 9 | Variables: 7
+    #> ✖ Structure: expected one record per USUBJID, AVISIT, found 2 extra records
+    #> Analysis visits (AVISIT): BASELINE, WEEK 2, WEEK 3, WEEK 4
 
 ### Join only the lowest/highest value occurring within a condition (`filter_join`, `order` and `mode`)
 
@@ -656,6 +686,7 @@ occurring before) by subject.
       check_type = "none"
     ) %>%
       select(USUBJID, ADY, AVAL, NADIR)
+    #> # An admiral dataset
     #> # A tibble: 9 × 4
     #>   USUBJID   ADY  AVAL NADIR
     #>   <chr>   <dbl> <dbl> <dbl>
@@ -692,6 +723,7 @@ nadir.
       check_type = "none"
     ) %>%
       select(USUBJID, ADY, AVAL, NADIR)
+    #> # An admiral dataset
     #> # A tibble: 9 × 4
     #>   USUBJID   ADY  AVAL NADIR
     #>   <chr>   <dbl> <dbl> <dbl>
@@ -750,6 +782,7 @@ value.
       mode = "last"
     ) %>%
       select(USUBJID, ASTDY, HGB_MAX, HGB_DY)
+    #> # An admiral dataset
     #> # A tibble: 3 × 4
     #>   USUBJID ASTDY HGB_MAX HGB_DY
     #>   <chr>   <dbl>   <dbl>  <dbl>
@@ -815,6 +848,7 @@ the last dose.
       mode = "last"
     ) %>%
       select(USUBJID, ASTDT, LDRELD)
+    #> # An admiral dataset
     #> # A tibble: 3 × 3
     #>   USUBJID ASTDT      LDRELD
     #>   <chr>   <date>      <dbl>
@@ -868,6 +902,7 @@ day that occurs before the `"0"`.
       filter_join = AVAL == "0" & AVAL.join == "++"
     ) %>%
       select(USUBJID, ADY, AVAL, PREVPLDY)
+    #> # An admiral dataset
     #> # A tibble: 13 × 4
     #>    USUBJID   ADY AVAL  PREVPLDY
     #>    <chr>   <dbl> <chr>    <dbl>
@@ -919,6 +954,7 @@ In the same example as above, now additionally check that in between the
       filter_join = AVAL == "0" & all(AVAL.join %in% c("+", "++"))
     ) %>%
       select(USUBJID, ADY, AVAL, PREVPLDY)
+    #> # An admiral dataset
     #> # A tibble: 13 × 4
     #>    USUBJID   ADY AVAL  PREVPLDY
     #>    <chr>   <dbl> <chr>    <dbl>
@@ -958,6 +994,7 @@ where all results in between are either `"+"` or `"++"`.
       filter_join = AVAL == "0" & all(AVAL.join %in% c("+", "++"))
     ) %>%
       select(USUBJID, ADY, AVAL, NEXTPLDY)
+    #> # An admiral dataset
     #> # A tibble: 13 × 4
     #>    USUBJID   ADY AVAL  NEXTPLDY
     #>    <chr>   <dbl> <chr>    <dbl>
@@ -994,6 +1031,7 @@ Add the value from the next occurring record as a new variable.
       join_type = "after"
     ) %>%
       select(USUBJID, ADY, AVAL, NEXTVAL)
+    #> # An admiral dataset
     #> # A tibble: 13 × 4
     #>    USUBJID   ADY AVAL  NEXTVAL
     #>    <chr>   <dbl> <chr> <chr>
@@ -1032,6 +1070,7 @@ Find the last occurring value on any of the next 3 unique visit days.
       filter_join = tmp_obs_nr + 3 >= tmp_obs_nr.join
     ) %>%
       select(USUBJID, ADY, AVAL, NEXTVAL)
+    #> # An admiral dataset
     #> # A tibble: 13 × 4
     #>    USUBJID   ADY AVAL  NEXTVAL
     #>    <chr>   <dbl> <chr> <chr>
@@ -1068,6 +1107,7 @@ to identify within which period each AE occurred.
     )
 
     period_ref
+    #> # An admiral dataset
     #> # A tibble: 4 × 5
     #>   STUDYID USUBJID APERIOD APERSDT    APEREDT
     #>   <chr>   <chr>     <int> <date>     <date>
@@ -1099,6 +1139,7 @@ to identify within which period each AE occurred.
       filter_join = APERSDT <= ASTDT & ASTDT <= APEREDT
     ) %>%
       select(USUBJID, ASTDT, APERSDT, APEREDT, APERIOD)
+    #> # An admiral dataset
     #> # A tibble: 6 × 5
     #>   USUBJID ASTDT      APERSDT    APEREDT    APERIOD
     #>   <chr>   <date>     <date>     <date>       <int>

@@ -409,6 +409,7 @@ Day 1 only with oral medication
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   USUBJID VISITDY PCTPT         NFRLT
     #>   <chr>     <dbl> <chr>         <dbl>
@@ -429,6 +430,7 @@ Creating NFRLT with FRLTU unit variable
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>
@@ -457,6 +459,7 @@ Deriving NFRLT in different time units with unit variables
         tpt_var = PCTPT,
         visit_day = VISITDY
       )
+    #> # An admiral dataset
     #> # A tibble: 5 × 7
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU NFRLTDY FRLTDYU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>   <dbl> <chr>
@@ -486,6 +489,7 @@ Handling negative visit days (no Day 0 in clinical trials)
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>        <dbl> <chr>
@@ -516,6 +520,7 @@ Dosing on Days 1, 8, and 15
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 5
     #>   USUBJID VISITDY PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>        <dbl> <chr>
@@ -544,6 +549,7 @@ Deriving both NFRLT (hours) and NFRLTDY (days) with unit variables
         tpt_var = PCTPT,
         visit_day = VISITDY
       )
+    #> # An admiral dataset
     #> # A tibble: 6 × 7
     #>   USUBJID VISITDY PCTPT        NFRLT FRLTU NFRLTDY FRLTDYU
     #>   <chr>     <dbl> <chr>        <dbl> <chr>   <dbl> <chr>
@@ -575,6 +581,7 @@ Long-term study with weekly dosing, using weeks output
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT    NFRLTWK FRLTU
     #>   <chr>     <dbl> <chr>      <dbl> <chr>
@@ -605,6 +612,7 @@ Very short timepoints requiring minute precision
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT       NFRLTMIN FRLTU
     #>   <chr>     <dbl> <chr>          <dbl> <chr>
@@ -635,6 +643,7 @@ First dose on Day 7 instead of Day 1
       visit_day = VISITDY,
       first_dose_day = 7
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT    NFRLT FRLTU
     #>   <chr>     <dbl> <chr>    <dbl> <chr>
@@ -664,6 +673,7 @@ First dose on Day 7 instead of Day 1
       visit_day = VISITDY,
       treatment_duration = 2
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 5
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>
@@ -694,6 +704,7 @@ Different treatment durations per subject using a variable
       visit_day = VISITDY,
       treatment_duration = EXDUR
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 6
     #>   USUBJID VISITDY PCTPT       EXDUR NFRLT FRLTU
     #>   <chr>     <dbl> <chr>       <dbl> <dbl> <chr>
@@ -721,6 +732,7 @@ Deriving NFRLT based only on visit day
       new_var_unit = FRLTU,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 4
     #>   USUBJID VISITDY NFRLT FRLTU
     #>   <chr>     <dbl> <dbl> <chr>
@@ -750,6 +762,7 @@ Deriving NFRLT in hours, days, and weeks for exposure records
         out_unit = "weeks",
         visit_day = VISITDY
       )
+    #> # An admiral dataset
     #> # A tibble: 3 × 8
     #>   USUBJID VISITDY NFRLT FRLTU NFRLTDY FRLTDYU NFRLTWK FRLTWKU
     #>   <chr>     <dbl> <dbl> <chr>   <dbl> <chr>     <dbl> <chr>
@@ -777,6 +790,7 @@ Setting NFRLT to NA for unscheduled visits
       visit_day = VISITDY,
       set_values_to_na = VISIT == "UNSCHEDULED"
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
     #>   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>       <chr>        <dbl> <chr>
@@ -804,6 +818,7 @@ Handling study drug early discontinuation
       visit_day = VISITDY,
       set_values_to_na = VISIT == "STUDY DRUG EARLY DISCONTINUATION"
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 6
     #>   USUBJID VISITDY VISIT                            PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>                            <chr>        <dbl> <chr>
@@ -833,6 +848,7 @@ Excluding multiple visit types
         "STUDY DRUG EARLY DISCONTINUATION"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 6
     #>   USUBJID VISITDY VISIT                            PCTPT    NFRLT FRLTU
     #>   <chr>     <dbl> <chr>                            <chr>    <dbl> <chr>
@@ -864,6 +880,7 @@ Using mutate to set NFRLT to 99999 for unscheduled visits
         NFRLT = if_else(is.na(NFRLT) & VISIT == "UNSCHEDULED", 99999, NFRLT),
         FRLTU = if_else(is.na(FRLTU) & VISIT == "UNSCHEDULED", NA_character_, FRLTU)
       )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
     #>   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>       <chr>        <dbl> <chr>
@@ -890,6 +907,7 @@ Using end of range instead of midpoint
       visit_day = VISITDY,
       range_method = "end"
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 5
     #>   USUBJID VISITDY PCTPT          NFRLT FRLTU
     #>   <chr>     <dbl> <chr>          <dbl> <chr>
@@ -914,6 +932,7 @@ Using "Before" and "After" terminology
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 5
     #>   USUBJID VISITDY PCTPT    NFRLT FRLTU
     #>   <chr>     <dbl> <chr>    <dbl> <chr>
@@ -933,6 +952,7 @@ Using RRLTU for reference relative time instead of first dose
       visit_day = VISITDY,
       first_dose_day = 8
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT         NRRLT RRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>
@@ -954,6 +974,7 @@ Unit variable preserves the case provided in out_unit
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>

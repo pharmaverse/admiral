@@ -421,6 +421,7 @@ done for partial dates.
       new_vars_prefix = "AST",
       dtc = MHSTDTC
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 2
     #>   MHSTDTC               ASTDT
     #>   <chr>                 <date>
@@ -449,6 +450,7 @@ done on the date.
       highest_imputation = "M",
       date_imputation = "first"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   MHSTDTC               ASTDT      ASTDTF
     #>   <chr>                 <date>     <chr>
@@ -474,6 +476,7 @@ when trying to impute the day for `"2020-02"`.
       highest_imputation = "D",
       date_imputation = "10"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   MHSTDTC               ASTDT      ASTDTF
     #>   <chr>                 <date>     <chr>
@@ -508,6 +511,7 @@ i.e. `date_imputation = "last"`.
       highest_imputation = "M",
       date_imputation = "last"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   QSDTC                 ADT        ADTF
     #>   <chr>                 <date>     <chr>
@@ -547,6 +551,7 @@ final ADaM dataset.
       date_imputation = "mid",
       flag_imputation = "none"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 2
     #>   EXSTDTC               TRTSDT
     #>   <chr>                 <date>
@@ -571,6 +576,7 @@ the imputation of the record with `"2019-02"`.
       highest_imputation = "M",
       date_imputation = "04-06"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   MHSTDTC               ASTDT      ASTDTF
     #>   <chr>                 <date>     <chr>
@@ -615,6 +621,7 @@ lower boundary for imputation via the `min_dates` argument. This means:
       date_imputation = "first",
       min_dates = exprs(TRTSDTM)
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>    case AESTDTC TRTSDTM             ASTDT      ASTDTF
     #>   <dbl> <chr>   <dttm>              <date>     <chr>
@@ -656,6 +663,7 @@ include `TRTSDTM`.
       min_dates = exprs(TRTSDTM),
       max_dates_strict = exprs(AENDT)
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 6
     #>    case AESTDTC AENDT      TRTSDTM             ASTDT      ASTDTF
     #>   <dbl> <chr>   <date>     <dttm>              <date>     <chr>
@@ -698,6 +706,7 @@ upper boundary for imputation via the `max_dates` argument. This means:
       date_imputation = "last",
       max_dates = exprs(TRTEDTM)
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>    case AESTDTC TRTEDTM             ASTDT      ASTDTF
     #>   <dbl> <chr>   <dttm>              <date>     <chr>
@@ -722,6 +731,7 @@ partial dates. For example, `"2019---07"`, will be displayed as
       date_imputation = "mid",
       preserve = TRUE
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   MHSTDTC               ASTDT      ASTDTF
     #>   <chr>                 <date>     <chr>
@@ -757,6 +767,7 @@ issue needs to be ignored during development.
       date_imputation = "30",
       check_date_type = "warning"
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 3
     #>   MHSTDTC    ASTDT      ASTDTF
     #>   <chr>      <date>     <chr>

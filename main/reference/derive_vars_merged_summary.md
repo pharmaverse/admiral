@@ -224,6 +224,7 @@ visit are derived and merged back onto the input dataset:
         SUMVIS = sum(AVAL, na.rm = TRUE)
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID AVISIT  ASEQ  AVAL MEANVIS SUMVIS
     #>   <chr>   <chr>  <dbl> <dbl>   <dbl>  <dbl>
@@ -255,6 +256,7 @@ a follow-up
       )
     ) %>%
       mutate(MEANVIS = ifelse(is.nan(MEANVIS), NA_real_, MEANVIS))
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID AVISIT  ASEQ  AVAL MEANVIS SUMVIS
     #>   <chr>   <chr>  <dbl> <dbl>   <dbl>  <dbl>
@@ -305,6 +307,7 @@ onto the `ADSL`-like dataset. Subject `"2"` has no records with
       new_vars = exprs(MEANPBL = mean(AVAL, na.rm = TRUE)),
       filter_add = ADY > 0
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 2
     #>   USUBJID MEANPBL
     #>   <chr>     <dbl>
@@ -334,6 +337,7 @@ meaningful for all subjects:
       new_vars = exprs(NVIS = n_distinct(AVISIT)),
       missing_values = exprs(NVIS = 0)
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 2
     #>   USUBJID  NVIS
     #>   <chr>   <dbl>
@@ -361,6 +365,7 @@ argument maps them together so the merge can proceed correctly:
       by_vars = exprs(USUBJID, AVISIT = VISIT),
       new_vars = exprs(MEANVIS = mean(AVAL, na.rm = TRUE))
     )
+    #> # An admiral dataset
     #> # A tibble: 9 × 5
     #>   USUBJID AVISIT  ASEQ  AVAL MEANVIS
     #>   <chr>   <chr>  <dbl> <dbl>   <dbl>
@@ -408,6 +413,7 @@ merged onto the `ADSL` dataset:
       filter_add = AVISIT == "BASELINE",
       new_vars = exprs(LESIONSBL = paste(LESIONID, collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 2
     #>   USUBJID LESIONSBL
     #>   <chr>   <chr>

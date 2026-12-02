@@ -5,9 +5,9 @@
 Prints the dataset name, ADaM class, and key variables stored by
 [`admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/admiral_df.md)
 in a header line, followed by the dataset as it would print without the
-`admiral_df` class. The header is only printed if any of them have been
-stored, so that the output of a derivation which merely carries the
-class prints as before.
+`admiral_df` class. The header is always printed, so that it is visible
+whether a dataset is an `admiral_df`. Details which have not been stored
+are left out of it.
 
 If no class has been stored, the class inferred from the dataset (see
 [`infer_dataset_class()`](https:/pharmaverse.github.io/admiral/main/reference/infer_dataset_class.md))
@@ -49,6 +49,7 @@ Utilities for printing:
 [`print.adam_templates()`](https:/pharmaverse.github.io/admiral/main/reference/print.adam_templates.md),
 [`print.duplicates()`](https:/pharmaverse.github.io/admiral/main/reference/print.duplicates.md),
 [`print.source()`](https:/pharmaverse.github.io/admiral/main/reference/print.source.md),
+[`print.summary_admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/print.summary_admiral_df.md),
 [`print_named_list()`](https:/pharmaverse.github.io/admiral/main/reference/print_named_list.md)
 
 ## Examples

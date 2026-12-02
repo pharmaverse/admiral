@@ -228,6 +228,7 @@ derive_var_ontrtfl(
   ref_start_date = TRTSDT,
   ref_end_date = TRTEDT
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -248,6 +249,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDT,
   ref_end_window = 60
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -269,6 +271,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDTM,
   filter_pre_timepoint = TPT == "PRE"
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   USUBJID ADTM                TRTSDTM             TRTEDTM             TPT  
 #>   <chr>   <dttm>              <dttm>              <dttm>              <chr>
@@ -292,6 +295,7 @@ derive_var_ontrtfl(
   ref_end_window = 60,
   span_period = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   USUBJID ASTDT      TRTSDT     TRTEDT     AENDT      ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <date>     <chr>  
@@ -314,6 +318,7 @@ derive_var_ontrtfl(
   ref_end_date = AP01EDT,
   span_period = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   USUBJID ASTDT      AP01SDT    AP01EDT    AENDT      ONTR01FL
 #>   <chr>   <date>     <date>     <date>     <date>     <chr>   

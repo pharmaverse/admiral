@@ -205,6 +205,7 @@ facm <- tibble::tribble(
 )
 
 derive_vars_atc(cm, dataset_facm = facm, id_vars = exprs(FAGRPID))
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 5 × 9
 #>   STUDYID USUBJID      CMGRPID CMREFID CMDECOD       ATC1CD ATC2CD ATC3CD ATC4CD
 #>   <chr>   <chr>        <chr>   <chr>   <chr>         <chr>  <chr>  <chr>  <chr> 
@@ -228,6 +229,7 @@ be:
 adae <- mutate(adae, TRTP = TRT01P, TRTA = TRT01A)
 
 count(adae, TRTP, TRTA, TRT01P, TRT01A)
+#> # An admiral dataset
 #> # A tibble: 2 × 5
 #>   TRTP                TRTA                TRT01P              TRT01A           n
 #>   <chr>               <chr>               <chr>               <chr>        <int>
@@ -390,6 +392,7 @@ derive_var_ontrtfl(
   ref_start_date = TRTSDT,
   ref_end_date = TRTEDT
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -410,6 +413,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDT,
   ref_end_window = 60
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -435,6 +439,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDTM,
   filter_pre_timepoint = TPT == "PRE"
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   ADTM                TRTSDTM             TRTEDTM             TPT   ONTRTFL
 #>   <dttm>              <dttm>              <dttm>              <chr> <chr>  
@@ -494,6 +499,31 @@ adae <- adae %>%
     filter = TRTEMFL == "Y"
   )
 ```
+
+An occurrence flag should be `"Y"` for at most one record per subject
+(or per subject and body system or term, for `AOCCSIFL` and `AOCCPIFL`).
+Otherwise a subject would be counted twice in every summary table built
+from it. This is hard to see by looking at the data, but calling
+[`summary()`](https:/pharmaverse.github.io/admiral/main/reference/summary.admiral_df.md)
+on the dataset checks it, together with an overview of the terms,
+treatment-emergent records, and severity:
+
+``` r
+summary(adae)
+#> ── adae: OCCDS summary ─────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 5
+#> Observations: 25 | Variables: 63
+#> ℹ Structure: not checked, no keys set (see `admiral_df()`)
+#> Distinct terms: AEBODSYS 10 | AEDECOD 16 | AETERM 16
+#> Treatment emergent (TRTEMFL): 25 of 25 records
+#> Records per severity (ASEV): MILD: 16 | MODERATE: 7 | SEVERE: 2
+#> Serious (AESER): 0 of 25 records
+#> ✔ Checks passed: at most one "Y" per group in AOCCIFL
+```
+
+See [Summarizing ADaM
+Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
+for more on what the summary reports.
 
 ### Derive Query Variables
 
@@ -801,6 +831,40 @@ adae <- adae %>%
     dataset_add = select(adsl, !!!negate_vars(adsl_vars)),
     by_vars = exprs(STUDYID, USUBJID)
   )
+```
+
+As the dataset is now nearly complete, this is a good point to check it
+against ADSL. Tagging it with its name and key variables using
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/admiral_df.md)
+lets [`summary()`](https://rdrr.io/r/base/summary.html) also check that
+there is one record per key, and passing `adsl` shows how many subjects
+of the safety population have adverse events, the treatment-emergent
+incidence, and whether any subject is missing from ADSL:
+
+``` r
+adae <- admiral_df(
+  adae,
+  dataset_name = "ADAE",
+  dataset_keys = exprs(STUDYID, USUBJID, AESEQ)
+)
+
+summary(adae, adsl = adsl)
+#> ── ADAE: OCCDS summary ─────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 5
+#> Observations: 25 | Variables: 108
+#> ✔ Structure: one record per STUDYID, USUBJID, AESEQ
+#> Distinct terms: AEBODSYS 10 | AEDECOD 16 | AETERM 16
+#> Treatment emergent (TRTEMFL): 25 of 25 records
+#> Records per severity (ASEV): MILD: 16 | MODERATE: 7 | SEVERE: 2
+#> Serious (AESER): 0 of 25 records
+#> ✔ Checks passed: at most one "Y" per group in AOCCIFL
+#> Subjects with records out of ADSL: 5 of 306 (1.6%) | safety population 5 of 254
+#> (2.0%)
+#> Subjects with records per arm (TRT01A): Placebo: 3 of 86 | Screen Failure: 0 of
+#> 52 | Xanomeline High Dose: 0 of 72 | Xanomeline Low Dose: 2 of 96
+#> Subjects with a treatment-emergent record (TRTEMFL): 5 of 254 subjects in the
+#> safety population (2.0%)
+#> ✔ Checks passed: all subjects with records are in ADSL
 ```
 
 ### Derive Analysis Sequence Number
