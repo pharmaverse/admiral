@@ -714,33 +714,6 @@ derive_var_nfrlt(
 )
 #> # An admiral dataset
 #> # A tibble: 4 × 6
-#>   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU
-#>   <chr>     <dbl> <chr>       <chr>        <dbl> <chr>
-#> 1 001           1 VISIT 1     Pre-dose         0 HOURS
-#> 2 001           1 VISIT 1     2H Post-dose     2 HOURS
-#> 3 001          NA UNSCHEDULED Pre-dose        NA <NA> 
-#> 4 001          NA UNSCHEDULED 2H Post-dose    NA <NA> }\if{html}{\out{</div>}}}
-\subsection{Early discontinuation visits}{
-
-Handling study drug early discontinuation
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{adpc_disc <- tribble(
-  ~USUBJID, ~VISITDY, ~VISIT,                              ~PCTPT,
-  "001",    1,        "VISIT 1",                           "Pre-dose",
-  "001",    1,        "VISIT 1",                           "2H Post-dose",
-  "001",    NA_real_, "STUDY DRUG EARLY DISCONTINUATION",  "Pre-dose"
-)
-
-derive_var_nfrlt(
-  adpc_disc,
-  new_var = NFRLT,
-  new_var_unit = FRLTU,
-  tpt_var = PCTPT,
-  visit_day = VISITDY,
-  set_values_to_na = VISIT == "STUDY DRUG EARLY DISCONTINUATION"
-)
-#> # An admiral dataset
-#> # A tibble: 3 × 6
 #>   USUBJID VISITDY VISIT                            PCTPT        NFRLT FRLTU
 #>   <chr>     <dbl> <chr>                            <chr>        <dbl> <chr>
 #> 1 001           1 VISIT 1                          Pre-dose         0 HOURS
@@ -772,6 +745,7 @@ derive_var_nfrlt(
     nfrlt_special(condition = VISIT == "END OF STUDY", value = 99999)
   )
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 6
 #>   USUBJID VISITDY VISIT         PCTPT        NFRLT FRLTU
 #>   <chr>     <dbl> <chr>         <chr>        <dbl> <chr>
@@ -795,37 +769,6 @@ Setting the unit variable to \code{NA} for special values
   ),
   keep_unit_for_special = FALSE
 )
-#> # An admiral dataset
-#> # A tibble: 3 × 6
-#>   USUBJID VISITDY VISIT                            PCTPT    NFRLT FRLTU
-#>   <chr>     <dbl> <chr>                            <chr>    <dbl> <chr>
-#> 1 001           1 VISIT 1                          Pre-dose     0 HOURS
-#> 2 001          NA UNSCHEDULED                      Pre-dose    NA <NA> 
-#> 3 001          NA STUDY DRUG EARLY DISCONTINUATION Pre-dose    NA <NA> }\if{html}{\out{</div>}}}
-\subsection{Setting special values instead of NA}{
-
-Using mutate to set NFRLT to 99999 for unscheduled visits
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{adpc_unsched_value <- tribble(
-  ~USUBJID, ~VISITDY, ~VISIT,        ~PCTPT,
-  "001",    1,        "VISIT 1",     "Pre-dose",
-  "001",    1,        "VISIT 1",     "2H Post-dose",
-  "001",    NA_real_, "UNSCHEDULED", "Pre-dose",
-  "001",    NA_real_, "UNSCHEDULED", "2H Post-dose"
-)
-
-adpc_unsched_value \%>\%
-  derive_var_nfrlt(
-    new_var = NFRLT,
-    new_var_unit = FRLTU,
-    tpt_var = PCTPT,
-    visit_day = VISITDY,
-    set_values_to_na = VISIT == "UNSCHEDULED"
-  ) \%>\%
-  mutate(
-    NFRLT = if_else(is.na(NFRLT) & VISIT == "UNSCHEDULED", 99999, NFRLT),
-    FRLTU = if_else(is.na(FRLTU) & VISIT == "UNSCHEDULED", NA_character_, FRLTU)
-  )
 #> # An admiral dataset
 #> # A tibble: 4 × 6
 #>   USUBJID VISITDY VISIT         PCTPT        NFRLT FRLTU
