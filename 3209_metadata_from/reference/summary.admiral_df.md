@@ -183,7 +183,6 @@ The admiral_df Class:
     #>   SYSBP          2         2       1        0    121   125.5  130
     #> Analysis visits (AVISIT): BASELINE
     #> ✔ Checks passed: every parameter has AVAL or AVALC populated
-    #> 
 
 ### Checking against declared keys
 
@@ -208,7 +207,6 @@ The record structure is only checked once the keys have been stored with
     #>   SYSBP          2         2       1        0    121   125.5  130
     #> Analysis visits (AVISIT): BASELINE
     #> ✔ Checks passed: every parameter has AVAL or AVALC populated
-    #> 
 
 ### Comparing with ADSL
 
@@ -239,4 +237,3 @@ every subject of the dataset is in the ADSL.
     #> Subjects with records per arm (TRT01A): Placebo: 1 of 1 | Xanomeline High Dose:
     #> 1 of 1 | NA: 0 of 1
     #> ✔ Checks passed: all subjects with records are in ADSL
-    #> 

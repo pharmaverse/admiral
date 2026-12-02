@@ -491,7 +491,6 @@ are.
     #>   MAP            3         2        0  73.67   74.33   96
     #>   SYSBP          4         2        1    121     121  130
     #> ✔ Checks passed: every parameter has AVAL or AVALC populated
-    #> 
 
 ### Example 2 - Derivations using parameters measured only once (`constant_parameters` and `constant_by_vars`)
 
