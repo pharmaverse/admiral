@@ -275,18 +275,18 @@ as \code{AVAL} is \code{NA} for their \code{"WEEK 2"} systolic blood pressure.
 select(-PARAM)
 #> # An admiral dataset
 #> # A tibble: 11 × 7
-#>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF
+#>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF 
 #>    <chr>       <chr>   <dbl> <chr>    <chr> <date>     <chr>
-#>  1 01-701-1015 DIABP    51   BASELINE mmHg  2024-01-10 <NA>
-#>  2 01-701-1015 DIABP    50   WEEK 2   mmHg  2024-01-24 <NA>
-#>  3 01-701-1015 SYSBP   121   BASELINE mmHg  2024-01-10 <NA>
-#>  4 01-701-1015 SYSBP   121   WEEK 2   mmHg  2024-01-24 <NA>
-#>  5 01-701-1028 DIABP    79   BASELINE mmHg  2024-01-10 <NA>
-#>  6 01-701-1028 DIABP    80   WEEK 2   mmHg  2024-01-24 <NA>
-#>  7 01-701-1028 SYSBP   130   BASELINE mmHg  2024-01-10 <NA>
-#>  8 01-701-1028 SYSBP    NA   WEEK 2   mmHg  2024-01-24 <NA>
-#>  9 01-701-1015 MAP      74.3 BASELINE mmHg  2024-01-10 <NA>
-#> 10 01-701-1015 MAP      73.7 WEEK 2   mmHg  2024-01-24 <NA>
+#>  1 01-701-1015 DIABP    51   BASELINE mmHg  2024-01-10 <NA> 
+#>  2 01-701-1015 DIABP    50   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  3 01-701-1015 SYSBP   121   BASELINE mmHg  2024-01-10 <NA> 
+#>  4 01-701-1015 SYSBP   121   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  5 01-701-1028 DIABP    79   BASELINE mmHg  2024-01-10 <NA> 
+#>  6 01-701-1028 DIABP    80   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  7 01-701-1028 SYSBP   130   BASELINE mmHg  2024-01-10 <NA> 
+#>  8 01-701-1028 SYSBP    NA   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  9 01-701-1015 MAP      74.3 BASELINE mmHg  2024-01-10 <NA> 
+#> 10 01-701-1015 MAP      73.7 WEEK 2   mmHg  2024-01-24 <NA> 
 #> 11 01-701-1028 MAP      96   BASELINE mmHg  2024-01-10 <NA> }\if{html}{\out{</div>}}}
 \subsection{Example 1b - Keeping missing values for any source
 variables (\code{keep_nas = TRUE})}{
@@ -317,19 +317,19 @@ with \code{AVAL = NA}.
 select(-PARAM)
 #> # An admiral dataset
 #> # A tibble: 12 × 7
-#>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF
+#>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF 
 #>    <chr>       <chr>   <dbl> <chr>    <chr> <date>     <chr>
-#>  1 01-701-1015 DIABP    51   BASELINE mmHg  2024-01-10 <NA>
-#>  2 01-701-1015 DIABP    50   WEEK 2   mmHg  2024-01-24 <NA>
-#>  3 01-701-1015 SYSBP   121   BASELINE mmHg  2024-01-10 <NA>
-#>  4 01-701-1015 SYSBP   121   WEEK 2   mmHg  2024-01-24 <NA>
-#>  5 01-701-1028 DIABP    79   BASELINE mmHg  2024-01-10 <NA>
-#>  6 01-701-1028 DIABP    80   WEEK 2   mmHg  2024-01-24 <NA>
-#>  7 01-701-1028 SYSBP   130   BASELINE mmHg  2024-01-10 <NA>
-#>  8 01-701-1028 SYSBP    NA   WEEK 2   mmHg  2024-01-24 <NA>
-#>  9 01-701-1015 MAP      74.3 BASELINE mmHg  2024-01-10 <NA>
-#> 10 01-701-1015 MAP      73.7 WEEK 2   mmHg  2024-01-24 <NA>
-#> 11 01-701-1028 MAP      96   BASELINE mmHg  2024-01-10 <NA>
+#>  1 01-701-1015 DIABP    51   BASELINE mmHg  2024-01-10 <NA> 
+#>  2 01-701-1015 DIABP    50   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  3 01-701-1015 SYSBP   121   BASELINE mmHg  2024-01-10 <NA> 
+#>  4 01-701-1015 SYSBP   121   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  5 01-701-1028 DIABP    79   BASELINE mmHg  2024-01-10 <NA> 
+#>  6 01-701-1028 DIABP    80   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  7 01-701-1028 SYSBP   130   BASELINE mmHg  2024-01-10 <NA> 
+#>  8 01-701-1028 SYSBP    NA   WEEK 2   mmHg  2024-01-24 <NA> 
+#>  9 01-701-1015 MAP      74.3 BASELINE mmHg  2024-01-10 <NA> 
+#> 10 01-701-1015 MAP      73.7 WEEK 2   mmHg  2024-01-24 <NA> 
+#> 11 01-701-1028 MAP      96   BASELINE mmHg  2024-01-10 <NA> 
 #> 12 01-701-1028 MAP      NA   WEEK 2   mmHg  2024-01-24 <NA> }\if{html}{\out{</div>}}}
 \subsection{Example 1c - Keeping missing values for some source
 variables (\code{keep_nas = exprs()})}{
@@ -368,18 +368,18 @@ when \code{AVAL} is \code{NA} in any of the source records,
 )
 #> # An admiral dataset
 #> # A tibble: 11 × 8
-#>    USUBJID     PARAMCD PARAM                   AVAL VISIT AVALU ADT        ADTF
+#>    USUBJID     PARAMCD PARAM                   AVAL VISIT AVALU ADT        ADTF 
 #>    <chr>       <chr>   <chr>                  <dbl> <chr> <chr> <date>     <chr>
-#>  1 01-701-1015 DIABP   Diastolic Blood Press…  51   BASE… mmHg  2024-01-10 <NA>
-#>  2 01-701-1015 DIABP   Diastolic Blood Press…  50   WEEK… mmHg  2024-01-24 <NA>
-#>  3 01-701-1015 SYSBP   Systolic Blood Pressu… 121   BASE… mmHg  2024-01-10 <NA>
-#>  4 01-701-1015 SYSBP   Systolic Blood Pressu… 121   WEEK… mmHg  2024-01-24 <NA>
-#>  5 01-701-1028 DIABP   Diastolic Blood Press…  79   BASE… mmHg  2024-01-10 <NA>
-#>  6 01-701-1028 DIABP   Diastolic Blood Press…  80   WEEK… mmHg  2024-01-24 <NA>
-#>  7 01-701-1028 SYSBP   Systolic Blood Pressu… 130   BASE… mmHg  2024-01-10 <NA>
-#>  8 01-701-1028 SYSBP   Systolic Blood Pressu…  NA   WEEK… mmHg  2024-01-24 <NA>
-#>  9 01-701-1015 MAP     Mean Arterial Pressur…  74.3 BASE… mmHg  2024-01-10 <NA>
-#> 10 01-701-1015 MAP     Mean Arterial Pressur…  73.7 WEEK… mmHg  2024-01-24 <NA>
+#>  1 01-701-1015 DIABP   Diastolic Blood Press…  51   BASE… mmHg  2024-01-10 <NA> 
+#>  2 01-701-1015 DIABP   Diastolic Blood Press…  50   WEEK… mmHg  2024-01-24 <NA> 
+#>  3 01-701-1015 SYSBP   Systolic Blood Pressu… 121   BASE… mmHg  2024-01-10 <NA> 
+#>  4 01-701-1015 SYSBP   Systolic Blood Pressu… 121   WEEK… mmHg  2024-01-24 <NA> 
+#>  5 01-701-1028 DIABP   Diastolic Blood Press…  79   BASE… mmHg  2024-01-10 <NA> 
+#>  6 01-701-1028 DIABP   Diastolic Blood Press…  80   WEEK… mmHg  2024-01-24 <NA> 
+#>  7 01-701-1028 SYSBP   Systolic Blood Pressu… 130   BASE… mmHg  2024-01-10 <NA> 
+#>  8 01-701-1028 SYSBP   Systolic Blood Pressu…  NA   WEEK… mmHg  2024-01-24 <NA> 
+#>  9 01-701-1015 MAP     Mean Arterial Pressur…  74.3 BASE… mmHg  2024-01-10 <NA> 
+#> 10 01-701-1015 MAP     Mean Arterial Pressur…  73.7 WEEK… mmHg  2024-01-24 <NA> 
 #> 11 01-701-1028 MAP     Mean Arterial Pressur…  96   BASE… mmHg  2024-01-10 <NA> }\if{html}{\out{</div>}}}
 \subsection{Example 1d - Checking the result with \code{summary()}}{
 
@@ -420,7 +420,8 @@ summary(advs_map)
 #>   DIABP          4         2        0     50      65   80
 #>   MAP            3         2        0  73.67   74.33   96
 #>   SYSBP          4         2        1    121     121  130
-#> ✔ Checks passed: every parameter has AVAL or AVALC populated}\if{html}{\out{</div>}}}
+#> ✔ Checks passed: every parameter has AVAL or AVALC populated
+#> }\if{html}{\out{</div>}}}
 \subsection{Example 2 - Derivations using parameters measured only once
 (\code{constant_parameters} and \code{constant_by_vars})}{
 
@@ -465,21 +466,21 @@ derive_param_computed(
 )
 #> # An admiral dataset
 #> # A tibble: 14 × 6
-#>    USUBJID     PARAMCD PARAM                     AVAL AVALU  VISIT
-#>    <chr>       <chr>   <chr>                    <dbl> <chr>  <chr>
+#>    USUBJID     PARAMCD PARAM                     AVAL AVALU  VISIT    
+#>    <chr>       <chr>   <chr>                    <dbl> <chr>  <chr>    
 #>  1 01-701-1015 HEIGHT  Height (cm)              147   cm     SCREENING
 #>  2 01-701-1015 WEIGHT  Weight (kg)               54   kg     SCREENING
-#>  3 01-701-1015 WEIGHT  Weight (kg)               54.4 kg     BASELINE
-#>  4 01-701-1015 WEIGHT  Weight (kg)               53.1 kg     WEEK 2
+#>  3 01-701-1015 WEIGHT  Weight (kg)               54.4 kg     BASELINE 
+#>  4 01-701-1015 WEIGHT  Weight (kg)               53.1 kg     WEEK 2   
 #>  5 01-701-1028 HEIGHT  Height (cm)              163   cm     SCREENING
 #>  6 01-701-1028 WEIGHT  Weight (kg)               78.5 kg     SCREENING
-#>  7 01-701-1028 WEIGHT  Weight (kg)               80.3 kg     BASELINE
-#>  8 01-701-1028 WEIGHT  Weight (kg)               80.7 kg     WEEK 2
+#>  7 01-701-1028 WEIGHT  Weight (kg)               80.3 kg     BASELINE 
+#>  8 01-701-1028 WEIGHT  Weight (kg)               80.7 kg     WEEK 2   
 #>  9 01-701-1015 BMI     Body Mass Index (kg/m^2)  25.0 kg/m^2 SCREENING
-#> 10 01-701-1015 BMI     Body Mass Index (kg/m^2)  25.2 kg/m^2 BASELINE
-#> 11 01-701-1015 BMI     Body Mass Index (kg/m^2)  24.6 kg/m^2 WEEK 2
+#> 10 01-701-1015 BMI     Body Mass Index (kg/m^2)  25.2 kg/m^2 BASELINE 
+#> 11 01-701-1015 BMI     Body Mass Index (kg/m^2)  24.6 kg/m^2 WEEK 2   
 #> 12 01-701-1028 BMI     Body Mass Index (kg/m^2)  29.5 kg/m^2 SCREENING
-#> 13 01-701-1028 BMI     Body Mass Index (kg/m^2)  30.2 kg/m^2 BASELINE
+#> 13 01-701-1028 BMI     Body Mass Index (kg/m^2)  30.2 kg/m^2 BASELINE 
 #> 14 01-701-1028 BMI     Body Mass Index (kg/m^2)  30.4 kg/m^2 WEEK 2   }\if{html}{\out{</div>}}}
 \subsection{Example 3 - Derivations including data from an additional
 dataset (\code{dataset_add}) and non-\code{AVAL} variables}{
@@ -535,12 +536,12 @@ derive_param_computed(
 #> # An admiral dataset
 #> # A tibble: 6 × 6
 #>   USUBJID AVISIT PARAMCD QSSTRESN  AVAL QSORRES
-#>   <chr>   <chr>  <chr>      <dbl> <dbl> <chr>
-#> 1 1       WEEK 2 CHSF12         1     6 <NA>
-#> 2 1       WEEK 2 CHSF14         1     6 <NA>
-#> 3 1       WEEK 4 CHSF12         2    12 <NA>
-#> 4 1       WEEK 4 CHSF14         1     6 <NA>
-#> 5 1       WEEK 2 CHSF13        NA    38 <NA>
+#>   <chr>   <chr>  <chr>      <dbl> <dbl> <chr>  
+#> 1 1       WEEK 2 CHSF12         1     6 <NA>   
+#> 2 1       WEEK 2 CHSF14         1     6 <NA>   
+#> 3 1       WEEK 4 CHSF12         2    12 <NA>   
+#> 4 1       WEEK 4 CHSF14         1     6 <NA>   
+#> 5 1       WEEK 2 CHSF13        NA    38 <NA>   
 #> 6 1       WEEK 4 CHSF13        NA    25 <NA>   }\if{html}{\out{</div>}}}
 \subsection{Example 4 - Computing more than one variable}{
 
@@ -579,8 +580,8 @@ derive_param_computed(
 )
 #> # An admiral dataset
 #> # A tibble: 3 × 6
-#>   USUBJID AVALC ADTM       ADTF  PARAMCD PARAM
-#>   <chr>   <chr> <date>     <chr> <chr>   <chr>
+#>   USUBJID AVALC ADTM       ADTF  PARAMCD PARAM                                  
+#>   <chr>   <chr> <date>     <chr> <chr>   <chr>                                  
 #> 1 1       Y     2021-06-30 D     TB2AK2  TBILI > 2 times ULN and ALKPH <= 2 tim…
 #> 2 2       N     2021-12-31 M     TB2AK2  TBILI > 2 times ULN and ALKPH <= 2 tim…
 #> 3 3       N     2021-04-04 <NA>  TB2AK2  TBILI > 2 times ULN and ALKPH <= 2 tim…}\if{html}{\out{</div>}}}}

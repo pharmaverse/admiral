@@ -155,7 +155,8 @@ summary(advs)
 #>   MAP            2         2       1        0  74.33   85.17   96
 #>   SYSBP          2         2       1        0    121   125.5  130
 #> Analysis visits (AVISIT): BASELINE
-#> ✔ Checks passed: every parameter has AVAL or AVALC populated}\if{html}{\out{</div>}}}
+#> ✔ Checks passed: every parameter has AVAL or AVALC populated
+#> }\if{html}{\out{</div>}}}
 \subsection{Checking against declared keys}{
 
 The record structure is only checked once the keys have been stored
@@ -178,7 +179,8 @@ summary(advs)
 #>   MAP            2         2       1        0  74.33   85.17   96
 #>   SYSBP          2         2       1        0    121   125.5  130
 #> Analysis visits (AVISIT): BASELINE
-#> ✔ Checks passed: every parameter has AVAL or AVALC populated}\if{html}{\out{</div>}}}
+#> ✔ Checks passed: every parameter has AVAL or AVALC populated
+#> }\if{html}{\out{</div>}}}
 \subsection{Comparing with ADSL}{
 
 Supplying the ADSL shows the subjects without records, and checks that
@@ -207,5 +209,6 @@ summary(advs, adsl = adsl)
 #> (100.0\%)
 #> Subjects with records per arm (TRT01A): Placebo: 1 of 1 | Xanomeline High Dose:
 #> 1 of 1 | NA: 0 of 1
-#> ✔ Checks passed: all subjects with records are in ADSL}\if{html}{\out{</div>}}}}
+#> ✔ Checks passed: all subjects with records are in ADSL
+#> }\if{html}{\out{</div>}}}}
 
