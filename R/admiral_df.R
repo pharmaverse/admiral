@@ -129,6 +129,13 @@ device_classes <- c("ADDL", "MDBDS", "MDTTE", "MDOCCDS")
 #' @permitted `"ADSL"`, `"BDS"`, `"OCCDS"`, `"TTE"`, `"ADDL"`, `"MDBDS"`,
 #'   `"MDTTE"`, `"MDOCCDS"`, or `NULL`
 #'
+#' @param metadata_from If not `NULL`, the metadata (`dataset_keys`,
+#'   `dataset_name`, `dataset_class`) of the specified `admiral_df()` object is
+#'   copied to new object. Value specified for the `dataset_*` arguments precede
+#'   the values from `metadata_from`.
+#'
+#' @permitted a dataset, i.e., a `data.frame` or tibble or `NULL`
+#'
 #' @return `dataset` with the `admiral_df` class, and the `"admiral_dataset_keys"`,
 #'   `"admiral_dataset_name"`, and `"admiral_dataset_class"` attributes for those of
 #'   `dataset_keys`, `dataset_name`, and `dataset_class` which were supplied (or had been
@@ -236,11 +243,13 @@ device_classes <- c("ADDL", "MDBDS", "MDTTE", "MDOCCDS")
 admiral_df <- function(dataset,
                        dataset_keys = NULL,
                        dataset_name = NULL,
-                       dataset_class = NULL) {
+                       dataset_class = NULL,
+                       metadata_from = NULL) {
   assert_vars(dataset_keys, optional = TRUE)
   assert_data_frame(dataset)
   assert_character_scalar(dataset_name, optional = TRUE)
   assert_character_scalar(dataset_class, values = admiral_dataset_classes, optional = TRUE)
+  assert_data_frame(metadata_from, optional = TRUE)
 
   if (!is.null(dataset_keys)) {
     # keys are stored as character: they are metadata about the dataset, not
@@ -273,7 +282,8 @@ admiral_df <- function(dataset,
     dataset,
     dataset_keys = dataset_keys,
     dataset_name = dataset_name,
-    dataset_class = dataset_class
+    dataset_class = dataset_class,
+    metadata_from = metadata_from
   )
 }
 
