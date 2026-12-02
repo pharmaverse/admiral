@@ -8,7 +8,8 @@ admiral_df(
   dataset,
   dataset_keys = NULL,
   dataset_name = NULL,
-  dataset_class = NULL
+  dataset_class = NULL,
+  metadata_from = NULL
 )
 }
 \arguments{
@@ -55,6 +56,16 @@ classes (device-level, and the device versions of \code{"BDS"}, \code{"TTE"}, an
 \describe{
 \item{Permitted values}{\code{"ADSL"}, \code{"BDS"}, \code{"OCCDS"}, \code{"TTE"}, \code{"ADDL"}, \code{"MDBDS"},
 \code{"MDTTE"}, \code{"MDOCCDS"}, or \code{NULL}}
+\item{Default value}{\code{NULL}}
+}}
+
+\item{metadata_from}{If not \code{NULL}, the metadata (\code{dataset_keys},
+\code{dataset_name}, \code{dataset_class}) of the specified \code{admiral_df()} object is
+copied to new object. Value specified for the \verb{dataset_*} arguments precede
+the values from \code{metadata_from}.
+
+\describe{
+\item{Permitted values}{a dataset, i.e., a \code{data.frame} or tibble or \code{NULL}}
 \item{Default value}{\code{NULL}}
 }}
 }

@@ -1,4 +1,4 @@
-# admiral_df Test 9: empty keys are stored, keys not in the dataset are not
+# admiral_df Test 11: empty keys are stored, keys not in the dataset are not
 
     Code
       typo <- admiral_df(input, dataset_keys = exprs(USUBJID, PARMACD), dataset_name = "ADVS")
@@ -15,7 +15,7 @@
       Key variables `PARMACD` and `AVISIT` are not in `dataset`, so no keys were set.
       i The keys set previously are kept: `USUBJID` and `PARAMCD`.
 
-# admiral_df Test 11: an error is issued for invalid arguments
+# admiral_df Test 14: an error is issued for invalid arguments
 
     Code
       admiral_df(input, dataset_class = "ADAE")
@@ -23,7 +23,7 @@
       Error in `admiral_df()`:
       ! Argument `dataset_class` must be equal to one of "ADSL", "BDS", "OCCDS", "TTE", "ADDL", "MDBDS", "MDTTE", or "MDOCCDS".
 
-# print.admiral_df Test 27: the name, class and keys are printed in a header
+# print.admiral_df Test 31: the name, class and keys are printed in a header
 
     Code
       print(admiral_df(input, dataset_keys = exprs(USUBJID, PARAMCD, AVISIT),
@@ -106,7 +106,7 @@
       1       P       1   DIABP BASELINE   51
       2       P       1   SYSBP BASELINE  121
 
-# print.admiral_df Test 28: a dataset with only the class prints the header
+# print.admiral_df Test 32: a dataset with only the class prints the header
 
     Code
       print(new_admiral_df(input))
@@ -129,7 +129,7 @@
         <chr>   <chr>                          
       1 DIABP   Diastolic Blood Pressure (mmHg)
 
-# summary.admiral_df Test 30: the structure is not checked if no keys were set
+# summary.admiral_df Test 34: the structure is not checked if no keys were set
 
     Code
       print(actual)
@@ -144,7 +144,7 @@
       Analysis visits (AVISIT): BASELINE, WEEK 2
       v Checks passed: every parameter has AVAL or AVALC populated
 
-# summary.admiral_df Test 31: duplicate, missing and empty declared keys
+# summary.admiral_df Test 35: duplicate, missing and empty declared keys
 
     Code
       print(duplicated)
@@ -198,7 +198,7 @@
       Analysis visits (AVISIT): BASELINE, WEEK 2
       v Checks passed: every parameter has AVAL or AVALC populated
 
-# summary.admiral_df Test 32: the ADSL summary
+# summary.admiral_df Test 36: the ADSL summary
 
     Code
       print(actual)
@@ -210,7 +210,7 @@
       Subjects per treatment arm (TRT01P): Drug A: 2 | Placebo: 1
       Populations: SAFFL 2 | ITTFL 3
 
-# summary.admiral_df Test 33: the BDS summary
+# summary.admiral_df Test 37: the BDS summary
 
     Code
       print(actual)
@@ -250,7 +250,7 @@
       ... and 2 more parameters
       v Checks passed: every parameter has AVAL or AVALC populated
 
-# summary.admiral_df Test 34: the OCCDS summary
+# summary.admiral_df Test 38: the OCCDS summary
 
     Code
       print(actual)
@@ -262,7 +262,7 @@
       Distinct terms: AEBODSYS 2 | AEDECOD 2
       Treatment emergent (TRTEMFL): 2 of 3 records
 
-# summary.admiral_df Test 35: the TTE summary
+# summary.admiral_df Test 39: the TTE summary
 
     Code
       print(actual)
@@ -276,7 +276,7 @@
         OS            1         1
         PFS           0         1
 
-# summary.admiral_df Test 36: datasets with little to report do not error
+# summary.admiral_df Test 40: datasets with little to report do not error
 
     Code
       print(summary(lookup))
@@ -295,7 +295,7 @@
       Observations: 0 | Variables: 2
       i Structure: not checked, no keys set (see `admiral_df()`)
 
-# print_summary_table Test 38: tables are aligned, counts are not rounded, NA is shown as `.`
+# print_summary_table Test 42: tables are aligned, counts are not rounded, NA is shown as `.`
 
     Code
       print_summary_table(tbl)
@@ -314,7 +314,7 @@
         DIABP      11509  80.12       254
       ... and 2 more parameters
 
-# summary.admiral_df Test 39: the ADSL subject flow, outcome and demographics
+# print_summary_table Test 43: the ADSL subject flow, outcome and demographics
 
     Code
       print(summary(input))
@@ -329,7 +329,7 @@
       Deaths (DTHFL): 1 (ADVERSE EVENT: 1)
       Demographics: AGE median 59 (range 40-71) | SEX F: 2 | M: 2
 
-# summary.admiral_df Test 40: the BDS per-parameter statistics and derived records
+# print_summary_table Test 44: the BDS per-parameter statistics and derived records
 
     Code
       print(summary(input))
@@ -345,7 +345,7 @@
       Derived records (DTYPE): LOCF: 1
       x 1 parameter has neither `AVAL` nor `AVALC` populated: "DIABP"
 
-# summary.admiral_df Test 40a: numeric and character parameters are summarized apart
+# print_summary_table Test 45: numeric and character parameters are summarized apart
 
     Code
       print(summary(input))
@@ -362,7 +362,7 @@
         URINE          3         2        1       2
       x 1 parameter has neither `AVAL` nor `AVALC` populated: "MAP"
 
-# summary.admiral_df Test 40b: `max_params` limits the parameters printed
+# print_summary_table Test 46: `max_params` limits the parameters printed
 
     Code
       print(limited)
@@ -378,7 +378,7 @@
       ... and 1 more parameter
       v Checks passed: every parameter has AVAL or AVALC populated
 
-# summary.admiral_df Test 42: more than one baseline per subject and parameter is reported
+# print_summary_table Test 48: more than one baseline per subject and parameter is reported
 
     Code
       print(summary(input))
@@ -412,7 +412,7 @@
       v Checks passed: every parameter has AVAL or AVALC populated; at most one
         baseline record per USUBJID, PARAMCD
 
-# print_summary_checks Test 43: failed checks are listed, passed ones combined, absent ones left out
+# print_summary_checks Test 49: failed checks are listed, passed ones combined, absent ones left out
 
     Code
       print_summary_checks(d, checks)
@@ -420,7 +420,7 @@
       x 2 a failures
       v Checks passed: no b; no c
 
-# summary.admiral_df Test 44: the OCCDS severity, toxicity grade and seriousness
+# print_summary_checks Test 50: the OCCDS severity, toxicity grade and seriousness
 
     Code
       print(summary(input))
@@ -434,7 +434,7 @@
       Records per toxicity grade (AETOXGR): 1: 1 | 3: 1 | NA: 1
       Serious (AESER): 1 of 3 records
 
-# check_occurrence_flags Test 45: each flag is checked within the group its name defines
+# check_occurrence_flags Test 51: each flag is checked within the group its name defines
 
     Code
       print(summary(admiral_df(dplyr::mutate(dup, STUDYID = "P"))))
@@ -451,7 +451,7 @@
         AOCCPIFL per USUBJID, AEDECOD: 2 groups
       i Not checked, as their level is not known: `AOCC01FL`
 
-# summary.admiral_df Test 46: the dataset is compared with the supplied ADSL
+# check_occurrence_flags Test 52: the dataset is compared with the supplied ADSL
 
     Code
       print(summary(adae, adsl = adsl))
@@ -506,7 +506,7 @@
       x 10 subjects with records are not in ADSL: "11", "12", "13", ..., "19", and
         "20"
 
-# summary.admiral_df Test 47: an ADSL which cannot be compared with is an error
+# check_occurrence_flags Test 53: an ADSL which cannot be compared with is an error
 
     Code
       summary(adae, adsl = adsl[c(1, 1, 2), ])
@@ -523,7 +523,7 @@
       Warning:
       `adsl` is ignored for a dataset of class "ADSL", as it is meant for comparing another dataset with its ADSL.
 
-# summary.admiral_df Test 50: a device dataset is summarized per device
+# check_occurrence_flags Test 56: a device dataset is summarized per device
 
     Code
       print(actual)
