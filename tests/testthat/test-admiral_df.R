@@ -54,8 +54,8 @@ test_that("new_admiral_df Test 4: keeps the metadata already set", {
   expect_identical(attr(actual, "admiral_dataset_class"), "ADSL")
 })
 
-## Test 4a: the metadata of `metadata_from` is copied ----
-test_that("new_admiral_df Test 4a: the metadata of `metadata_from` is copied", {
+## Test 5: the metadata of `metadata_from` is copied ----
+test_that("new_admiral_df Test 5: the metadata of `metadata_from` is copied", {
   source <- admiral_df(
     tibble::tibble(USUBJID = "1", AVAL = 10),
     dataset_keys = exprs(USUBJID),
@@ -78,8 +78,8 @@ test_that("new_admiral_df Test 4a: the metadata of `metadata_from` is copied", {
   expect_null(attr(new_admiral_df(x, metadata_from = NULL), "admiral_dataset_name"))
 })
 
-## Test 4b: the metadata supplied overrides `metadata_from` ----
-test_that("new_admiral_df Test 4b: the metadata supplied overrides `metadata_from`", {
+## Test 6: the metadata supplied overrides `metadata_from` ----
+test_that("new_admiral_df Test 6: the metadata supplied overrides `metadata_from`", {
   source <- admiral_df(
     tibble::tibble(USUBJID = "1"),
     dataset_keys = exprs(USUBJID),
@@ -97,8 +97,8 @@ test_that("new_admiral_df Test 4b: the metadata supplied overrides `metadata_fro
 })
 
 # admiral_df ----
-## Test 5: stores the keys, name, ADaM class, and the admiral_df class ----
-test_that("admiral_df Test 5: stores the keys, name, ADaM class, and the admiral_df class", {
+## Test 7: stores the keys, name, ADaM class, and the admiral_df class ----
+test_that("admiral_df Test 7: stores the keys, name, ADaM class, and the admiral_df class", {
   input <- tibble::tribble(
     ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
     "1",      "DIABP",  "BASELINE",    51,
@@ -128,8 +128,8 @@ test_that("admiral_df Test 5: stores the keys, name, ADaM class, and the admiral
   expect_equal(stripped, input)
 })
 
-## Test 6: keys from a specification are passed via chr2vars() ----
-test_that("admiral_df Test 6: keys from a specification are passed via chr2vars()", {
+## Test 8: keys from a specification are passed via chr2vars() ----
+test_that("admiral_df Test 8: keys from a specification are passed via chr2vars()", {
   input <- tibble::tribble(
     ~USUBJID, ~PARAMCD, ~AVAL,
     "1",      "DIABP",     51
@@ -147,8 +147,8 @@ test_that("admiral_df Test 6: keys from a specification are passed via chr2vars(
   )
 })
 
-## Test 7: the metadata is stored, preserved, and replaced ----
-test_that("admiral_df Test 7: the metadata is stored, preserved, and replaced", {
+## Test 9: the metadata is stored, preserved, and replaced ----
+test_that("admiral_df Test 9: the metadata is stored, preserved, and replaced", {
   input <- tibble::tribble(
     ~USUBJID, ~PARAMCD, ~AVAL,
     "1",      "DIABP",     51
@@ -190,8 +190,8 @@ test_that("admiral_df Test 7: the metadata is stored, preserved, and replaced", 
   expect_equal(attr(renamed, "admiral_dataset_class"), "ADSL")
 })
 
-## Test 8: the keys are stored as a plain character vector ----
-test_that("admiral_df Test 8: the keys are stored as a plain character vector", {
+## Test 10: the keys are stored as a plain character vector ----
+test_that("admiral_df Test 10: the keys are stored as a plain character vector", {
   input <- tibble::tribble(
     ~USUBJID, ~AVAL,
     "1",      10
@@ -204,8 +204,8 @@ test_that("admiral_df Test 8: the keys are stored as a plain character vector", 
   expect_identical(attr(actual, "admiral_dataset_keys"), c("USUBJID", "AVAL"))
 })
 
-## Test 9: empty keys are stored, keys not in the dataset are not ----
-test_that("admiral_df Test 9: empty keys are stored, keys not in the dataset are not", {
+## Test 11: empty keys are stored, keys not in the dataset are not ----
+test_that("admiral_df Test 11: empty keys are stored, keys not in the dataset are not", {
   input <- tibble::tribble(
     ~USUBJID, ~PARAMCD, ~AVAL,
     "1",      "DIABP",     51
@@ -236,8 +236,8 @@ test_that("admiral_df Test 9: empty keys are stored, keys not in the dataset are
   expect_identical(attr(rekeyed, "admiral_dataset_keys"), c("USUBJID", "PARAMCD"))
 })
 
-## Test 10: the metadata and the class survive a dplyr pipeline ----
-test_that("admiral_df Test 10: the metadata and the class survive a dplyr pipeline", {
+## Test 12: the metadata and the class survive a dplyr pipeline ----
+test_that("admiral_df Test 12: the metadata and the class survive a dplyr pipeline", {
   input <- admiral_df(
     tibble::tribble(
       ~USUBJID, ~PARAMCD, ~AVAL,
@@ -270,8 +270,8 @@ test_that("admiral_df Test 10: the metadata and the class survive a dplyr pipeli
   expect_s3_class(actual, "admiral_df")
 })
 
-## Test 10a: admiral functions keep the metadata of their input ----
-test_that("admiral_df Test 10a: admiral functions keep the metadata of their input", {
+## Test 13: admiral functions keep the metadata of their input ----
+test_that("admiral_df Test 13: admiral functions keep the metadata of their input", {
   input <- admiral_df(
     tibble::tribble(
       ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISITN, ~ADT, ~AVAL,
@@ -366,8 +366,8 @@ test_that("admiral_df Test 10a: admiral functions keep the metadata of their inp
   )
 })
 
-## Test 11: an error is issued for invalid arguments ----
-test_that("admiral_df Test 11: an error is issued for invalid arguments", {
+## Test 14: an error is issued for invalid arguments ----
+test_that("admiral_df Test 14: an error is issued for invalid arguments", {
   input <- tibble::tribble(
     ~USUBJID, ~AVAL,
     "1",      10
@@ -390,8 +390,8 @@ test_that("admiral_df Test 11: an error is issued for invalid arguments", {
   expect_snapshot(admiral_df(input, dataset_class = "ADAE"), error = TRUE)
 })
 
-## Test 12: device classes are accepted ----
-test_that("admiral_df Test 12: device classes are accepted", {
+## Test 15: device classes are accepted ----
+test_that("admiral_df Test 15: device classes are accepted", {
   input <- tibble::tribble(
     ~STUDYID, ~SPDEVID, ~PARAMCD, ~AVAL,
     "P",      "D-1",    "BATTV",    3.1,
@@ -404,9 +404,28 @@ test_that("admiral_df Test 12: device classes are accepted", {
   }
 })
 
+## Test 16: `metadata_from` works ----
+test_that("admiral_df Test 16: `metadata_from` works", {
+  source <- admiral_df(
+    tibble::tibble(USUBJID = "1", AVAL = 10),
+    dataset_keys = exprs(USUBJID),
+    dataset_name = "ADSL",
+    dataset_class = "ADSL"
+  )
+
+  x <- tibble::tibble(USUBJID = "1", AVAL = 10, FLAG = "Y")
+
+  actual <- admiral_df(x, dataset_name = "ADSLX", metadata_from = source)
+
+  expect_s3_class(actual, "admiral_df")
+  expect_identical(attr(actual, "admiral_dataset_keys"), "USUBJID")
+  expect_identical(attr(actual, "admiral_dataset_name"), "ADSLX")
+  expect_identical(attr(actual, "admiral_dataset_class"), "ADSL")
+})
+
 # infer_dataset_class ----
-## Test 13: classifies the common ADaM structures ----
-test_that("infer_dataset_class Test 13: classifies the common ADaM structures", {
+## Test 17: classifies the common ADaM structures ----
+test_that("infer_dataset_class Test 17: classifies the common ADaM structures", {
   bds <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVAL, ~AVISIT,
     "P",      "1",      "MAP",       90, "BASELINE"
@@ -466,8 +485,8 @@ test_that("infer_dataset_class Test 13: classifies the common ADaM structures", 
   expect_identical(infer_dataset_class(bds_summary), "other")
 })
 
-## Test 14: each occurrence signal is recognized on its own ----
-test_that("infer_dataset_class Test 14: each occurrence signal is recognized on its own", {
+## Test 18: each occurrence signal is recognized on its own ----
+test_that("infer_dataset_class Test 18: each occurrence signal is recognized on its own", {
   # two records for one subject, so that a dataset which fails every occurrence
   # test is not subject-level either and the fallback is visible as "other"
   occds <- function(...) {
@@ -488,8 +507,8 @@ test_that("infer_dataset_class Test 14: each occurrence signal is recognized on 
   expect_identical(infer_dataset_class(occds(CMTERM = c("A", "B"))), "OCCDS")
 })
 
-## Test 15: an occurrence signal which is not corroborated does not classify ----
-test_that("infer_dataset_class Test 15: an occurrence signal which is not corroborated does not classify", { # nolint
+## Test 19: an occurrence signal which is not corroborated does not classify ----
+test_that("infer_dataset_class Test 19: an occurrence signal which is not corroborated does not classify", { # nolint
   # `LONGTERM` ends in TERM but is not a `--TERM` variable, and the two-letter
   # SDTM domain prefix is what distinguishes the two
   not_occds <- tibble::tribble(
@@ -522,8 +541,8 @@ test_that("infer_dataset_class Test 15: an occurrence signal which is not corrob
   expect_identical(infer_dataset_class(severity_only), "other")
 })
 
-## Test 16: the class precedence resolves datasets matching more than one class ----
-test_that("infer_dataset_class Test 16: the class precedence resolves datasets matching more than one class", { # nolint
+## Test 20: the class precedence resolves datasets matching more than one class ----
+test_that("infer_dataset_class Test 20: the class precedence resolves datasets matching more than one class", { # nolint
   # BDS over OCCDS: an occurrence dataset which has acquired a parameter is
   # reported per parameter, so `PARAMCD` excludes the OCCDS branch outright
   bds_and_occds <- tibble::tribble(
@@ -543,8 +562,8 @@ test_that("infer_dataset_class Test 16: the class precedence resolves datasets m
   expect_identical(infer_dataset_class(occds_and_adsl), "OCCDS")
 })
 
-## Test 17: an empty dataset is classified from the variables it declares ----
-test_that("infer_dataset_class Test 17: an empty dataset is classified from the variables it declares", { # nolint
+## Test 21: an empty dataset is classified from the variables it declares ----
+test_that("infer_dataset_class Test 21: an empty dataset is classified from the variables it declares", { # nolint
   empty_bds <- tibble::tibble(
     STUDYID = character(0), USUBJID = character(0), PARAMCD = character(0),
     AVAL = numeric(0)
@@ -577,14 +596,14 @@ test_that("infer_dataset_class Test 17: an empty dataset is classified from the 
   expect_identical(infer_dataset_class(empty_lookup), "other")
 })
 
-## Test 18: an error is issued for a non-data-frame dataset ----
-test_that("infer_dataset_class Test 18: an error is issued for a non-data-frame dataset", {
+## Test 22: an error is issued for a non-data-frame dataset ----
+test_that("infer_dataset_class Test 22: an error is issued for a non-data-frame dataset", {
   expect_error(infer_dataset_class(matrix(1:4, nrow = 2)), class = "assert_data_frame")
   expect_error(infer_dataset_class("ADSL"), class = "assert_data_frame")
 })
 
-## Test 19: ADSL is decided by the records ----
-test_that("infer_dataset_class Test 19: ADSL is decided by the records", {
+## Test 23: ADSL is decided by the records ----
+test_that("infer_dataset_class Test 23: ADSL is decided by the records", {
   one_per_subject <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~AGE,
     "P",      "1",        63,
@@ -608,8 +627,8 @@ test_that("infer_dataset_class Test 19: ADSL is decided by the records", {
   expect_identical(infer_dataset_class(study_only), "other")
 })
 
-## Test 20: treatment variables are no evidence of ADSL ----
-test_that("infer_dataset_class Test 20: treatment variables are no evidence of ADSL", {
+## Test 24: treatment variables are no evidence of ADSL ----
+test_that("infer_dataset_class Test 24: treatment variables are no evidence of ADSL", {
   # the shape every BDS/OCCDS derivation passes through: the ADSL variables have
   # been merged on, but `PARAMCD` has not been assigned yet. It carries every
   # treatment variable ADSL does while having many records per subject, so
@@ -633,8 +652,8 @@ test_that("infer_dataset_class Test 20: treatment variables are no evidence of A
   )
 })
 
-## Test 21: a grouped dataset is judged on its records overall ----
-test_that("infer_dataset_class Test 21: a grouped dataset is judged on its records overall", {
+## Test 25: a grouped dataset is judged on its records overall ----
+test_that("infer_dataset_class Test 25: a grouped dataset is judged on its records overall", {
   many_per_subject <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~AVISIT,    ~AVAL,
     "P",      "1",      "BASELINE",    10,
@@ -647,8 +666,8 @@ test_that("infer_dataset_class Test 21: a grouped dataset is judged on its recor
   expect_identical(infer_dataset_class(group_by(many_per_subject, AVISIT)), "other")
 })
 
-## Test 22: the subject keys option is respected ----
-test_that("infer_dataset_class Test 22: the subject keys option is respected", {
+## Test 26: the subject keys option is respected ----
+test_that("infer_dataset_class Test 26: the subject keys option is respected", {
   # one record per STUDYID + USUBJID (the default subject keys), but `SUBJID`
   # repeats across the two studies
   input <- tibble::tribble(
@@ -668,8 +687,8 @@ test_that("infer_dataset_class Test 22: the subject keys option is respected", {
   expect_identical(infer_dataset_class(input), "other")
 })
 
-## Test 23: device datasets are inferred as the device classes ----
-test_that("infer_dataset_class Test 23: device datasets are inferred as the device classes", {
+## Test 27: device datasets are inferred as the device classes ----
+test_that("infer_dataset_class Test 27: device datasets are inferred as the device classes", {
   # device data: `SPDEVID`, and no subject keys
   addl <- tibble::tribble(
     ~STUDYID, ~SPDEVID, ~DEVTYPE,
@@ -765,8 +784,8 @@ test_that("infer_dataset_class Test 23: device datasets are inferred as the devi
 })
 
 # get_dataset_class ----
-## Test 24: the declared class takes precedence over the inferred one ----
-test_that("get_dataset_class Test 24: the declared class takes precedence over the inferred one", {
+## Test 28: the declared class takes precedence over the inferred one ----
+test_that("get_dataset_class Test 28: the declared class takes precedence over the inferred one", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~SPDEVID, ~AEDECOD,
     "P",      "1",      "D-1",    "DEVICE SITE PAIN"
@@ -785,8 +804,8 @@ test_that("get_dataset_class Test 24: the declared class takes precedence over t
 })
 
 # get_dataset_keys ----
-## Test 25: the stored keys are returned as symbols ----
-test_that("get_dataset_keys Test 25: the stored keys are returned as symbols", {
+## Test 29: the stored keys are returned as symbols ----
+test_that("get_dataset_keys Test 29: the stored keys are returned as symbols", {
   input <- tibble::tribble(
     ~USUBJID, ~PARAMCD, ~AVAL,
     "1",      "DIABP",     51
@@ -812,8 +831,8 @@ test_that("get_dataset_keys Test 25: the stored keys are returned as symbols", {
 })
 
 # get_dataset_name ----
-## Test 26: the stored name is returned ----
-test_that("get_dataset_name Test 26: the stored name is returned", {
+## Test 30: the stored name is returned ----
+test_that("get_dataset_name Test 30: the stored name is returned", {
   input <- tibble::tribble(
     ~USUBJID, ~AVAL,
     "1",      10
@@ -826,8 +845,8 @@ test_that("get_dataset_name Test 26: the stored name is returned", {
 })
 
 # print.admiral_df ----
-## Test 27: the name, class and keys are printed in a header ----
-test_that("print.admiral_df Test 27: the name, class and keys are printed in a header", {
+## Test 31: the name, class and keys are printed in a header ----
+test_that("print.admiral_df Test 31: the name, class and keys are printed in a header", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
     "P",      "1",      "DIABP",  "BASELINE",    51,
@@ -870,8 +889,8 @@ test_that("print.admiral_df Test 27: the name, class and keys are printed in a h
   )
 })
 
-## Test 28: a dataset with only the class prints the header ----
-test_that("print.admiral_df Test 28: a dataset with only the class prints the header", {
+## Test 32: a dataset with only the class prints the header ----
+test_that("print.admiral_df Test 32: a dataset with only the class prints the header", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
     "P",      "1",      "DIABP",  "BASELINE",    51,
@@ -892,8 +911,8 @@ test_that("print.admiral_df Test 28: a dataset with only the class prints the he
 })
 
 # summary.admiral_df ----
-## Test 29: the common facts and the declared record structure are reported ----
-test_that("summary.admiral_df Test 29: the common facts and the declared record structure are reported", { # nolint
+## Test 33: the common facts and the declared record structure are reported ----
+test_that("summary.admiral_df Test 33: the common facts and the declared record structure are reported", { # nolint
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
     "P",      "1",      "DIABP",  "BASELINE",    51,
@@ -920,8 +939,8 @@ test_that("summary.admiral_df Test 29: the common facts and the declared record 
   )
 })
 
-## Test 30: the structure is not checked if no keys were set ----
-test_that("summary.admiral_df Test 30: the structure is not checked if no keys were set", {
+## Test 34: the structure is not checked if no keys were set ----
+test_that("summary.admiral_df Test 34: the structure is not checked if no keys were set", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
     "P",      "1",      "SYSBP",  "BASELINE",   121,
@@ -939,8 +958,8 @@ test_that("summary.admiral_df Test 30: the structure is not checked if no keys w
   expect_snapshot(print(actual))
 })
 
-## Test 31: duplicate, missing and empty declared keys ----
-test_that("summary.admiral_df Test 31: duplicate, missing and empty declared keys", {
+## Test 35: duplicate, missing and empty declared keys ----
+test_that("summary.admiral_df Test 35: duplicate, missing and empty declared keys", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVAL,
     "P",      "1",      "SYSBP",  "BASELINE",   121,
@@ -971,8 +990,8 @@ test_that("summary.admiral_df Test 31: duplicate, missing and empty declared key
   expect_snapshot(print(no_keys))
 })
 
-## Test 32: the ADSL summary ----
-test_that("summary.admiral_df Test 32: the ADSL summary", {
+## Test 36: the ADSL summary ----
+test_that("summary.admiral_df Test 36: the ADSL summary", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~TRT01P,   ~SAFFL, ~ITTFL,
     "P",      "1",      "Placebo", "Y",    "Y",
@@ -999,8 +1018,8 @@ test_that("summary.admiral_df Test 32: the ADSL summary", {
   expect_identical(duplicated$details$pops, c(SAFFL = 2L, ITTFL = 3L))
 })
 
-## Test 33: the BDS summary ----
-test_that("summary.admiral_df Test 33: the BDS summary", {
+## Test 37: the BDS summary ----
+test_that("summary.admiral_df Test 37: the BDS summary", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,    ~AVISITN, ~AVAL,
     "P",      "1",      "SYSBP",  "WEEK 2",          2,   118,
@@ -1029,8 +1048,8 @@ test_that("summary.admiral_df Test 33: the BDS summary", {
   expect_snapshot(print(many_summary))
 })
 
-## Test 34: the OCCDS summary ----
-test_that("summary.admiral_df Test 34: the OCCDS summary", {
+## Test 38: the OCCDS summary ----
+test_that("summary.admiral_df Test 38: the OCCDS summary", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~AESEQ, ~AEBODSYS,                ~AEDECOD,   ~TRTEMFL,
     "P",      "1",           1, "NERVOUS SYSTEM",         "HEADACHE", "Y",
@@ -1046,8 +1065,8 @@ test_that("summary.admiral_df Test 34: the OCCDS summary", {
   expect_snapshot(print(actual))
 })
 
-## Test 35: the TTE summary ----
-test_that("summary.admiral_df Test 35: the TTE summary", {
+## Test 39: the TTE summary ----
+test_that("summary.admiral_df Test 39: the TTE summary", {
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~STARTDT, ~CNSR, ~AVAL,
     "P", "1", "OS", lubridate::ymd("2020-01-01"), 0, 10,
@@ -1064,8 +1083,8 @@ test_that("summary.admiral_df Test 35: the TTE summary", {
   expect_snapshot(print(actual))
 })
 
-## Test 36: datasets with little to report do not error ----
-test_that("summary.admiral_df Test 36: datasets with little to report do not error", {
+## Test 40: datasets with little to report do not error ----
+test_that("summary.admiral_df Test 40: datasets with little to report do not error", {
   # not subject data: no subject count and no record structure
   lookup <- admiral_df(tibble::tibble(PARAMCD = c("DIABP", "SYSBP")))
   expect_snapshot(print(summary(lookup)))
@@ -1081,8 +1100,8 @@ test_that("summary.admiral_df Test 36: datasets with little to report do not err
   expect_identical(summary(adsl)$details, list())
 })
 
-## Test 37: print.summary_admiral_df returns its input invisibly ----
-test_that("print.summary_admiral_df Test 37: returns its input invisibly", {
+## Test 41: returns its input invisibly ----
+test_that("summary.admiral_df Test 41: returns its input invisibly", {
   input <- admiral_df(tibble::tibble(STUDYID = "P", USUBJID = "1"))
   actual <- summary(input)
 
@@ -1094,8 +1113,8 @@ test_that("print.summary_admiral_df Test 37: returns its input invisibly", {
 })
 
 # print_summary_table ----
-## Test 38: tables are aligned, counts are not rounded, NA is shown as `.` ----
-test_that("print_summary_table Test 38: tables are aligned, counts are not rounded, NA is shown as `.`", { # nolint
+## Test 42: tables are aligned, counts are not rounded, NA is shown as `.` ----
+test_that("print_summary_table Test 42: tables are aligned, counts are not rounded, NA is shown as `.`", { # nolint
   tbl <- tibble::tibble(
     PARAMCD = c("DIABP", "SYSBP", NA),
     records = c(11509L, 7L, 1L),
@@ -1111,8 +1130,8 @@ test_that("print_summary_table Test 38: tables are aligned, counts are not round
   expect_identical(format_number(-Inf), "-Inf")
 })
 
-## Test 39: the ADSL subject flow, outcome and demographics ----
-test_that("summary.admiral_df Test 39: the ADSL subject flow, outcome and demographics", { # nolint
+## Test 43: the ADSL subject flow, outcome and demographics ----
+test_that("print_summary_table Test 43: the ADSL subject flow, outcome and demographics", { # nolint
   input <- tibble::tibble(
     STUDYID = "P",
     USUBJID = c("1", "2", "3", "4"),
@@ -1160,8 +1179,8 @@ test_that("summary.admiral_df Test 39: the ADSL subject flow, outcome and demogr
   expect_null(fallback_details$sex)
 })
 
-## Test 40: the BDS per-parameter statistics and derived records ----
-test_that("summary.admiral_df Test 40: the BDS per-parameter statistics and derived records", { # nolint
+## Test 44: the BDS per-parameter statistics and derived records ----
+test_that("print_summary_table Test 44: the BDS per-parameter statistics and derived records", { # nolint
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~PARAM, ~AVISIT, ~AVAL, ~DTYPE,
     "P", "1", "SYSBP", "Systolic BP (mmHg)", "BASELINE", 120, NA,
@@ -1213,8 +1232,8 @@ test_that("summary.admiral_df Test 40: the BDS per-parameter statistics and deri
   expect_null(no_values$params_empty)
 })
 
-## Test 40a: numeric and character parameters are summarized apart ----
-test_that("summary.admiral_df Test 40a: numeric and character parameters are summarized apart", { # nolint
+## Test 45: numeric and character parameters are summarized apart ----
+test_that("print_summary_table Test 45: numeric and character parameters are summarized apart", { # nolint
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVAL, ~AVALC,
     "P",      "1",      "SYSBP",    120, "120",
@@ -1239,8 +1258,8 @@ test_that("summary.admiral_df Test 40a: numeric and character parameters are sum
   expect_snapshot(print(summary(input)))
 })
 
-## Test 40b: `max_params` limits the parameters printed ----
-test_that("summary.admiral_df Test 40b: `max_params` limits the parameters printed", {
+## Test 46: `max_params` limits the parameters printed ----
+test_that("print_summary_table Test 46: `max_params` limits the parameters printed", {
   input <- tibble::tibble(
     STUDYID = "P", USUBJID = "1", PARAMCD = c("A", "B", "C"), AVAL = 1:3
   ) %>%
@@ -1254,8 +1273,8 @@ test_that("summary.admiral_df Test 40b: `max_params` limits the parameters print
   expect_error(summary(input, max_params = 0), class = "assert_integer_scalar")
 })
 
-## Test 41: a declared class does not require the variables of that class ----
-test_that("summary.admiral_df Test 41: a declared class does not require the variables of that class", { # nolint
+## Test 47: a declared class does not require the variables of that class ----
+test_that("print_summary_table Test 47: a declared class does not require the variables of that class", { # nolint
   # a declared class is not checked against the variables, so the details of
   # the class must not assume them
   input <- tibble::tibble(FOO = 1:2)
@@ -1279,8 +1298,8 @@ test_that("summary.admiral_df Test 41: a declared class does not require the var
   expect_identical(summary(adsl)$details, list())
 })
 
-## Test 42: more than one baseline per subject and parameter is reported ----
-test_that("summary.admiral_df Test 42: more than one baseline per subject and parameter is reported", { # nolint
+## Test 48: more than one baseline per subject and parameter is reported ----
+test_that("print_summary_table Test 48: more than one baseline per subject and parameter is reported", { # nolint
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~PARAMCD, ~AVISIT,     ~ABLFL, ~AVAL,
     "P",      "1",      "SYSBP",  "SCREENING", "Y",      120,
@@ -1324,8 +1343,8 @@ test_that("summary.admiral_df Test 42: more than one baseline per subject and pa
 })
 
 # print_summary_checks ----
-## Test 43: failed checks are listed, passed ones combined, absent ones left out ----
-test_that("print_summary_checks Test 43: failed checks are listed, passed ones combined, absent ones left out", { # nolint
+## Test 49: failed checks are listed, passed ones combined, absent ones left out ----
+test_that("print_summary_checks Test 49: failed checks are listed, passed ones combined, absent ones left out", { # nolint
   checks <- list(
     a = list(failed = "{d$a} a failure{?s}", passed = "no a"),
     b = list(failed = "{d$b} b failure{?s}", passed = "no b"),
@@ -1339,8 +1358,8 @@ test_that("print_summary_checks Test 43: failed checks are listed, passed ones c
   expect_silent(print_summary_checks(list(), checks))
 })
 
-## Test 44: the OCCDS severity, toxicity grade and seriousness ----
-test_that("summary.admiral_df Test 44: the OCCDS severity, toxicity grade and seriousness", { # nolint
+## Test 50: the OCCDS severity, toxicity grade and seriousness ----
+test_that("print_summary_checks Test 50: the OCCDS severity, toxicity grade and seriousness", { # nolint
   input <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~AEDECOD,   ~ASEV,      ~AESEV,     ~AETOXGR, ~AESER,
     "P",      "1",      "HEADACHE", "MILD",     "MILD",     "1",      "N",
@@ -1378,8 +1397,8 @@ test_that("summary.admiral_df Test 44: the OCCDS severity, toxicity grade and se
 })
 
 # check_occurrence_flags ----
-## Test 45: each flag is checked within the group its name defines ----
-test_that("check_occurrence_flags Test 45: each flag is checked within the group its name defines", { # nolint
+## Test 51: each flag is checked within the group its name defines ----
+test_that("check_occurrence_flags Test 51: each flag is checked within the group its name defines", { # nolint
   input <- tibble::tribble(
     ~USUBJID, ~AEBODSYS, ~AEDECOD,   ~AOCCFL, ~AOCCSFL, ~AOCCPFL, ~AOCCPIFL, ~AOCC01FL,
     "1",      "NERV",    "HEADACHE", "Y",     "Y",      "Y",      "Y",       "Y",
@@ -1435,8 +1454,8 @@ test_that("check_occurrence_flags Test 45: each flag is checked within the group
   expect_snapshot(print(summary(admiral_df(dplyr::mutate(dup, STUDYID = "P")))))
 })
 
-## Test 46: the dataset is compared with the supplied ADSL ----
-test_that("summary.admiral_df Test 46: the dataset is compared with the supplied ADSL", {
+## Test 52: the dataset is compared with the supplied ADSL ----
+test_that("check_occurrence_flags Test 52: the dataset is compared with the supplied ADSL", {
   adsl <- tibble::tribble(
     ~STUDYID, ~USUBJID, ~SAFFL, ~TRT01P,   ~TRT01A,
     "P",      "1",      "Y",    "Placebo", "Placebo",
@@ -1498,8 +1517,8 @@ test_that("summary.admiral_df Test 46: the dataset is compared with the supplied
   expect_snapshot(print(summary(many_orphans, adsl = adsl)))
 })
 
-## Test 47: an ADSL which cannot be compared with is an error ----
-test_that("summary.admiral_df Test 47: an ADSL which cannot be compared with is an error", {
+## Test 53: an ADSL which cannot be compared with is an error ----
+test_that("check_occurrence_flags Test 53: an ADSL which cannot be compared with is an error", {
   adsl <- tibble::tibble(STUDYID = "P", USUBJID = c("1", "2"))
   adae <- admiral_df(tibble::tibble(STUDYID = "P", USUBJID = "1", AEDECOD = "NAUSEA"))
 
@@ -1528,8 +1547,8 @@ test_that("summary.admiral_df Test 47: an ADSL which cannot be compared with is 
   )
 })
 
-## Test 48: a record without a subject is not counted as a subject ----
-test_that("summary.admiral_df Test 48: a record without a subject is not counted as a subject", { # nolint
+## Test 54: a record without a subject is not counted as a subject ----
+test_that("check_occurrence_flags Test 54: a record without a subject is not counted as a subject", { # nolint
   # e.g. records added by a derivation which does not populate `USUBJID`
   advs <- tibble::tibble(
     STUDYID = "P",
@@ -1565,8 +1584,8 @@ test_that("summary.admiral_df Test 48: a record without a subject is not counted
   expect_identical(summary(by_subjid)$n_subjects, 2L)
 })
 
-## Test 49: the checks leave out records without a subject ----
-test_that("summary.admiral_df Test 49: the checks leave out records without a subject", {
+## Test 55: the checks leave out records without a subject ----
+test_that("check_occurrence_flags Test 55: the checks leave out records without a subject", {
   # two baselines without a subject belong to no subject, so they are not a
   # second baseline of anyone
   advs <- tibble::tibble(
@@ -1597,8 +1616,8 @@ test_that("summary.admiral_df Test 49: the checks leave out records without a su
   )
 })
 
-## Test 50: a device dataset is summarized per device ----
-test_that("summary.admiral_df Test 50: a device dataset is summarized per device", {
+## Test 56: a device dataset is summarized per device ----
+test_that("check_occurrence_flags Test 56: a device dataset is summarized per device", {
   # no `USUBJID`, which is optional in a device dataset: `STUDYID` alone must
   # not be taken for the subject, which would make the devices one
   mdbds <- tibble::tribble(
@@ -1658,8 +1677,8 @@ test_that("summary.admiral_df Test 50: a device dataset is summarized per device
   expect_null(no_subjects$vs_adsl)
 })
 
-## Test 51: the subject keys only count subjects if all are present ----
-test_that("summary.admiral_df Test 51: the subject keys only count subjects if all are present", { # nolint
+## Test 57: the subject keys only count subjects if all are present ----
+test_that("check_occurrence_flags Test 57: the subject keys only count subjects if all are present", { # nolint
   # `STUDYID` alone identifies no subject
   study_only <- admiral_df(tibble::tibble(STUDYID = "P", PARAMCD = c("A", "B")))
   actual <- summary(study_only)
@@ -1667,8 +1686,8 @@ test_that("summary.admiral_df Test 51: the subject keys only count subjects if a
   expect_identical(actual$subject_vars, character(0))
 })
 
-## Test 52: records without a subject are no treatment-emergent subject ----
-test_that("summary.admiral_df Test 52: records without a subject are no treatment-emergent subject", { # nolint
+## Test 58: records without a subject are no treatment-emergent subject ----
+test_that("check_occurrence_flags Test 58: records without a subject are no treatment-emergent subject", { # nolint
   adsl <- tibble::tibble(STUDYID = "P", USUBJID = c("1", "2"), SAFFL = "Y")
   adae <- tibble::tibble(
     STUDYID = "P",
@@ -1684,8 +1703,8 @@ test_that("summary.admiral_df Test 52: records without a subject are no treatmen
   )
 })
 
-## Test 53: unused factor levels are not counted ----
-test_that("summary.admiral_df Test 53: unused factor levels are not counted", {
+## Test 59: unused factor levels are not counted ----
+test_that("check_occurrence_flags Test 59: unused factor levels are not counted", {
   adsl <- tibble::tibble(
     STUDYID = "P",
     USUBJID = c("1", "2", "3"),
