@@ -490,8 +490,7 @@ study days in the \code{"BASELINE"} window (-7 and 1) and two in the
 #> Subjects (USUBJID): 2
 #> Observations: 9 | Variables: 7
 #> ✖ Structure: expected one record per USUBJID, AVISIT, found 2 extra records
-#> Analysis visits (AVISIT): BASELINE, WEEK 2, WEEK 3, WEEK 4
-#> }\if{html}{\out{</div>}}}
+#> Analysis visits (AVISIT): BASELINE, WEEK 2, WEEK 3, WEEK 4}\if{html}{\out{</div>}}}
 \subsection{Join only the lowest/highest value occurring within a condition (\code{filter_join},
 \code{order} and \code{mode})}{
 
