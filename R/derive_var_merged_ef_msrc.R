@@ -355,7 +355,8 @@ derive_var_merged_ef_msrc <- function(dataset,
     true_value = true_value,
     false_value = false_value,
     missing_value = missing_value
-  )
+  ) %>%
+    new_admiral_df()
 }
 
 #' Create a `flag_event` Object
@@ -374,6 +375,8 @@ derive_var_merged_ef_msrc <- function(dataset,
 #'   The condition is evaluated at the dataset referenced by `dataset_name`. For
 #'   all by groups where it evaluates as `TRUE` at least once the new variable
 #'   is set to the true value (`true_value`).
+#'
+#'   `r roxygen_float_comparison()`
 #'
 #' @permitted [condition]
 #'

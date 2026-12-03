@@ -2,13 +2,137 @@
 
 ## New Features
 
+- Added the `admiral_df` S3 class. All `{admiral}` dataset functions now tag their
+output datasets with this class, preserving their existing classes. (#3160)
+
+- Added function `admiral_df()`. Tags a data frame with the `admiral_df` class and
+stores its metadata: the key variables -- the variables which uniquely identify its
+records -- the dataset name, and the ADaM dataset class. See the function
+documentation for details. (#3198)
+
+- Added functions `get_dataset_keys()`, `get_dataset_name()`, and
+`get_dataset_class()` to read the metadata stored by `admiral_df()`. If no class has
+been stored, `get_dataset_class()` infers it from the dataset. (#3198)
+
 ## Updates of Existing Functions
+
+- Various enhancements were made to the `derive_vars_dt()`, `derive_vars_dtm()`, 
+`convert_dtc_to_dt()`, `convert_dtc_to_dtm()`, `impute_dtc_dt()` and `impute_dtc_dtm()` 
+functions: 
+
+  - The `min_dates_strict` and `max_dates_strict` arguments were added. The new arguments
+    can be used to avoid invalid imputed dates. E.g., if `AESTDTC` is imputed with
+    `min_dates = exprs(TRTSDTM)`, `max_dates_strict = exprs(AENDTM)` can be
+    specified to ensure the imputed event start date is not after the event end
+    date (the `ADAE` template and the "Creating an OCCDS ADaM" vignette were updated
+    accordingly).
+
+      See the `derive_vars_dt()` documentation and the "Avoid Imputed Dates Before
+      a Particular Date" section of the "Date and Time Imputation" vignette
+      (`vignette("imputation")`) for details and examples. (#2708)
+  
+  - The `check_date_type` and `check_datetime_type` arguments were added to the
+    date/datetime functions respectively. These allow users to control whether a message,
+    warning or error is issued (or nothing at all) when a date/datetime is invalid, either 
+    as a result of a raw data issue or following imputation. When not throwing an error,
+    the functions continue executing and return `NA` for any invalid dates/datetimes. 
+    The informative note was also improved and aligned across the functions. (#3204)
+    
+- `derive_vars_merged_lookup()` was enhanced with a new `check_not_mapped_type` argument
+which allows users to control whether a message, warning, error, or no message at all
+is issued when some records are not mapped using the lookup dataset. The `print_not_mapped`
+argument will thus be deprecated. (#3188)
+
+- The NCICTCAEv5 + NCICTCAEv6 grading criteria (`atoxgr_criteria_ctcv5`, 
+`atoxgr_criteria_ctcv5_uscv`, `atoxgr_criteria_ctcv6`, `atoxgr_criteria_ctcv6_uscv`)
+were updated to add the term `"Eosinophilia"` (#3191).
+
+- `compute_duration()` now issues an error if either of `start_date` or `end_date` is a
+datetime without time zone, or if their time zones differ. The documentation
+of `compute_duration()`, `derive_vars_dtm()`, and `convert_dtc_to_dtm()` was
+updated to state that `{admiral}` creates date-times in UTC. (#2763)
 
 ## Breaking Changes
 
+- `compute_qual_imputation()` now requires qualified results to match
+  `^[<>]=?[0-9]+[.]?[0-9]*$`. Malformed strings previously converted to numbers,
+  such as `"0>1"` and `"-<0.9>"`, now return `NA_real_`. Whitespace and signed
+  qualified results are not accepted. Unqualified signed decimal numbers remain
+  supported. Invalid method and offset arguments now raise errors. (#2922)
+
+- `impute_dtc_dt()` and `impute_dtc_dtm()` now return `NA_character_` rather than an 
+  invalid date/datetime string, in line with the updates made to date/datetime functions
+  to introduce the `check_date_type` and `check_datetime_type` arguments (see entries under
+  "Updates of Existing Functions"). (#3204)
+
+- The following functions are entering the next phase of the [deprecation process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.html#deprecation):
+
+  **Phase 1 (message)**
+
+  - `compute_qual_imputation(imputation_type = 1)` is deprecated in favor of
+    `compute_qual_imputation(imputation_type = "strip")`.
+
+  - `compute_qual_imputation(imputation_type = 2)` is deprecated in favor of
+    `compute_qual_imputation(imputation_type = "shift")`.
+
+  - `compute_qual_imputation(factor = )` is deprecated in favor of
+    the `offset` argument.
+
+  - `derive_vars_merged_lookup(print_not_mapped = )` is deprecated in favor of the 
+  `check_not_mapped_type` argument.
+
+  **Phase 2 (warning)**
+
+  - `derive_var_merged_summary()` is deprecated in favor of `derive_vars_merged_summary()`.
+  - `derive_var_atoxgr_dir(abnormal_indicator = )` is deprecated in favor of the `low_indicator` and
+  `high_indicator` arguments.
+
+  **Phase 3 (error)**
+
+  - `derive_param_extreme_record()` is deprecated in favor of `derive_extreme_event()`.
+  - `derive_var_dthcaus()` is deprecated in favor of `derive_vars_extreme_event()`.
+  - `dthcaus_source()` is deprecated in favor of `event()`.
+  - `date_source()` is deprecated in favor of `event()`.
+  - `derive_var_extreme_dt()` is deprecated in favor of `derive_vars_extreme_event()`.
+  - `derive_var_extreme_dtm()` is deprecated in favor of `derive_vars_extreme_event()`.
+  - `get_summary_records()` is deprecated in favor of `derive_summary_records()`.
+
+  **Phase 4 (removed)**
+
+  - `call_user_fun()` has been removed.
+
 ## Documentation
 
+- Expanded the `derive_vars_extreme_event()` examples using the custom roclet,
+including source selection, date ties, subjects without matching records,
+duplicate checks, and confirmation across records with `event_joined()`. (#3165)
+
+- The OCCDS vignette was updated to add a section describing how to derive SMQ variables for
+  algorithmic queries. (#3184)
+
+- Corrected the `ADLB` template label for `PARAMCD = "CK"` from `"Creatinine Kinase"` to `"Creatine Kinase"` (#3170).
+
+- Updated the "Lab Grading" vignette to replace the deprecated `abnormal_indicator` argument reference
+  with the new `high_indicator` argument in `derive_var_atoxgr_dir()`.
+  
+- `{admiral}`'s README was updated to remove redundant information and consolidate a number of sections
+together. Additionally, the package manifesto was moved to the `{admiraldev}` website. (#3154)
+
+- Referenced the [{admiral} agent skills](https://github.com/RConsortium/pharma-skills/tree/main/admiral)
+  in the README and the "Get Started" navigation bar. (#3159)
+  
+- Fixed broken links to PHUSE resources in the "Estimands" User Guide. (#3196)
+
+- Added a "Floating Point Comparisons" section to the "Programming Concepts and Conventions"
+  vignette explaining how comparisons of derived numeric variables to fixed values in conditions
+  can give unexpected results and how to avoid this. The section is referenced in the
+  documentation of all function arguments which accept conditions, e.g., `condition` of
+  `derive_vars_crit_flag()` or `filter_add` of `derive_vars_merged()`. (#3178)
+
 ## Various
+
+- The minimum `dplyr` version was bumped to `1.2.0` to make use of the new
+`recode_values()`, `filter_out()`, and `replace_when()` functions. (#3163)
 
 - Updated the default `ae_event`, `ae_ser_event`, `ae_gr1_event`, `ae_gr2_event`, `ae_gr3_event`, 
 `ae_gr4_event`, `ae_gr5_event`, `ae_gr_35_event`, `ae_wd_event` and `ae_sev_event` objects to 
@@ -17,6 +141,11 @@ duplicate warning in the "Higher Order Functions" vignette. (#3153)
 
 <details>
 <summary>Developer Notes</summary>
+
+- Updated to roxygen2 8.1.0. (#3171)
+
+- Replaced internal uses of `expr_c()` with `c()` due to `{admiraldev}`'s deprecation of `expr_c()`. (#3179)
+
 </details>
 
 # admiral 1.5.0

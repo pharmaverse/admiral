@@ -620,12 +620,13 @@ Note: These are the same terms identified for NCI-CTCAEv4, except "Hypophosphate
 and "Hyperglycemia" which are not gradable by quantitative lab values in NCICTCAEv5
 grading criteria.
 
-From the SOC =  "Blood and lymphatic system disorders" there are 2 CTCAE v5.0 Terms:
+From the SOC =  "Blood and lymphatic system disorders" there are 3 CTCAE v5.0 Terms:
 
   + Anemia
+  + Eosinophilia
   + Leukocytosis
 
-Note: These are the same terms identified for NCI-CTCAEv4.
+Note: These are the same terms identified for NCI-CTCAEv4, except Eosinophilia that is new.
 
 ## Updates made to TERM
 
@@ -815,9 +816,10 @@ From the SOC =  "Metabolism and nutrition disorders" there are 15 CTCAE v6.0 Ter
 Note: These are the same terms identified for NCI-CTCAEv5, except "Hyperglycemia" which has been added 
 to NCICTCAEv6 grading criteria.
 
-From the SOC =  "Blood and lymphatic system disorders" there are 3 CTCAE v6.0 Terms:
+From the SOC =  "Blood and lymphatic system disorders" there are 4 CTCAE v6.0 Terms:
 
   + Anemia
+  + Eosinophilia
   + Leukocytosis
   + Thrombocytopenia
 
@@ -849,7 +851,7 @@ via the arguments `high_indicator` and `low_indicator` in the function `derive_v
 For example, setting `high_indicator = "HIGH"` would mean any observations with `BNRIND = "HIGH"` would
 be deemed to have a high abnormal Baseline Value. Likewise, setting `low_indicator = "LOW"` would mean any
 observations with `BNRIND = "LOW"` would be deemed to have a low abnormal Baseline Value.
-Note: you can pass in multiple values, `abnormal_indicator = c("H", "HIGH")`
+Note: you can pass in multiple values, `high_indicator = c("H", "HIGH")`
 
 Excluding "Creatinine increased", for the other 4 terms, this means if `BNRIND` is abnormal then the grade is always one for the
 baseline observation. For "Creatinine increased" if `BNRIND` is abnormal then the grade could be zero, one or four, as grade 1 and 4

@@ -140,5 +140,6 @@ filter_extreme <- function(dataset,
   }
   data %>%
     ungroup() %>%
-    remove_tmp_vars()
+    remove_tmp_vars() %>%
+    new_admiral_df()
 }

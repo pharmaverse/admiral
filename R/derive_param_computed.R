@@ -40,6 +40,8 @@
 #'   new parameter, i.e., only observations fulfilling the condition are taken
 #'   into account.
 #'
+#'   `r roxygen_float_comparison()`
+#'
 #' @permitted [condition]
 #'
 #' @param parameters Required parameter codes
@@ -462,7 +464,7 @@ derive_param_computed <- function(dataset = NULL,
   )
   hori_data <- hori_return[["hori_data"]]
   if (is.null(hori_data)) {
-    return(dataset)
+    return(new_admiral_df(dataset))
   }
   analysis_vars_chr <- hori_return[["analysis_vars_chr"]]
 
@@ -476,7 +478,7 @@ derive_param_computed <- function(dataset = NULL,
     )[["hori_data"]]
 
     if (is.null(hori_const_data)) {
-      return(dataset)
+      return(new_admiral_df(dataset))
     }
 
     hori_data <- inner_join(hori_data, hori_const_data, by = vars2chr(constant_by_vars))
@@ -522,7 +524,8 @@ derive_param_computed <- function(dataset = NULL,
     process_set_values_to(set_values_to) %>%
     select(-all_of(analysis_vars_chr[str_detect(analysis_vars_chr, "\\.")]))
 
-  bind_rows(dataset, hori_data)
+  bind_rows(dataset, hori_data) %>%
+    new_admiral_df()
 }
 
 #' Asserts `parameters` Argument and Converts to List of Expressions
@@ -598,6 +601,8 @@ assert_parameters_argument <- function(parameters, optional = TRUE) {
 #'
 #'    The specified filter condition is used in the warnings only. It is not
 #'    applied to the input dataset.
+#'
+#'   `r roxygen_float_comparison()`
 #'
 #' @permitted An unquoted expression
 #'

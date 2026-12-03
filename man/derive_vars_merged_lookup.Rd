@@ -14,7 +14,8 @@ derive_vars_merged_lookup(
   filter_add = NULL,
   check_type = "warning",
   duplicate_msg = NULL,
-  print_not_mapped = TRUE
+  print_not_mapped = NULL,
+  check_not_mapped_type = "message"
 )
 }
 \arguments{
@@ -112,6 +113,8 @@ considered.
 Variables defined by the \code{new_vars} argument can be used in the filter
 condition.
 
+Comparing derived numeric variables to fixed values, e.g., \code{PCHG <= -90}, may give unexpected results due to floating point representation. For details and solutions see the "Floating Point Comparisons" section in \code{vignette("concepts_conventions")}.
+
 \describe{
 \item{Permitted values}{an unquoted condition, e.g., \code{AVISIT == "BASELINE"}}
 \item{Default value}{\code{NULL}}
@@ -145,12 +148,22 @@ If the uniqueness check fails, the specified message is displayed.
 }\if{html}{\out{</div>}}}
 }}
 
-\item{print_not_mapped}{Print a list of unique \code{by_vars} values that do not
-have corresponding records from the lookup table?
+\item{print_not_mapped}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Print a list of unique
+\code{by_vars} values that do not have corresponding records from the lookup table?
 
 \describe{
 \item{Permitted values}{\code{TRUE}, \code{FALSE}}
-\item{Default value}{\code{TRUE}}
+\item{Default value}{\code{NULL}}
+}}
+
+\item{check_not_mapped_type}{Check if any observations are not mapped?
+
+If \code{"warning"}, \code{"message"}, or \code{"error"} is specified, the specified message is issued
+if some records from the input dataset are not mapped using the lookup table.
+
+\describe{
+\item{Permitted values}{\code{"none"}, \code{"message"}, \code{"warning"}, \code{"error"}}
+\item{Default value}{\code{"message"}}
 }}
 }
 \value{
@@ -208,7 +221,7 @@ derive_vars_merged_lookup(
   dataset_add = param_lookup,
   by_vars = exprs(VSTESTCD),
   new_vars = exprs(PARAMCD, PARAM),
-  print_not_mapped = TRUE
+  check_not_mapped_type = "message"
 )
 }
 \seealso{

@@ -235,7 +235,8 @@ derive_param_bsa <- function(dataset,
       )
       cnd_muffle(cnd)
     }
-  )
+  ) %>%
+    new_admiral_df()
 }
 
 #' Compute Body Surface Area (BSA)

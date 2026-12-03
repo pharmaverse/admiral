@@ -13,9 +13,12 @@ derive_vars_dtm(
   time_imputation = "first",
   flag_imputation = "auto",
   min_dates = NULL,
+  min_dates_strict = NULL,
   max_dates = NULL,
+  max_dates_strict = NULL,
   preserve = FALSE,
-  ignore_seconds_flag = TRUE
+  ignore_seconds_flag = TRUE,
+  check_datetime_type = "error"
 )
 }
 \arguments{
@@ -154,7 +157,8 @@ ensures that the non-missing parts of the \code{dtc} date are not changed.
 A date or date-time object is expected.
 For example
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{impute_dtc_dtm(
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{library(lubridate)
+impute_dtc_dtm(
   "2020-11",
   min_dates = list(
    ymd_hm("2020-12-06T12:12"),
@@ -162,9 +166,10 @@ For example
   ),
   highest_imputation = "M"
 )
+#> [1] "2020-11-11T11:11:00"
 }\if{html}{\out{</div>}}
 
-returns \code{"2020-11-11T11:11:11"} because the possible dates for \code{"2020-11"}
+returns \code{"2020-11-11T11:11:00"} because the possible dates for \code{"2020-11"}
 range from \code{"2020-11-01T00:00:00"} to \code{"2020-11-30T23:59:59"}. Therefore
 \code{"2020-12-06T12:12:12"} is ignored. Returning \code{"2020-12-06T12:12:12"} would
 have changed the month although it is not missing (in the \code{dtc} date).
@@ -172,6 +177,56 @@ have changed the month although it is not missing (in the \code{dtc} date).
 For date variables (not datetime) in the list the time is imputed to
 \code{"00:00:00"}. Specifying date variables makes sense only if the date is
 imputed. If only time is imputed, date variables do not affect the result.
+
+\describe{
+\item{Permitted values}{a list of dates, e.g. \code{list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))}}
+\item{Default value}{\code{NULL}}
+}}
+
+\item{min_dates_strict}{Minimum dates (strict)
+
+The argument works like the \code{min_dates} argument but it affects the behavior
+of the \code{min_dates} and \code{max_dates} arguments. The range that is used to
+determine which of the \code{min_dates} and \code{max_dates} are considered is
+restricted by the dates specified for \code{min_dates_strict} (see example below
+and the example in the "Avoid Imputed Dates Before a Particular Date" section
+in \code{vignette("imputation")}).
+
+This argument is useful if the \code{max_dates} argument is used and there are
+strict restrictions on the imputed date, like the event start date when the
+event end date is imputed.
+
+For example
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{library(lubridate)
+impute_dtc_dtm(
+  c("2020-11", "2020-11"),
+  min_dates_strict = list(
+   c(ymd_hm("2020-11-24T00:00"), ymd_hm("2020-11-11T11:11"))
+  ),
+  max_dates = list(
+    c(ymd_hm("2020-11-22T12:12"), ymd_hm("2020-11-22T12:12"))
+  ),
+  highest_imputation = "M",
+  date_imputation = "last",
+  time_imputation = "last"
+)
+#> [1] "2020-11-30T23:59:59" "2020-11-22T12:12:00"
+}\if{html}{\out{</div>}}
+
+returns (\code{"2020-11-30T23:59:59"}, \code{"2020-11-22T12:12:00"}). The possible
+dates for \code{"2020-11"} range from \code{"2020-11-01T00:00:00"} to
+\code{"2020-11-30T23:59:59"}.
+
+For the first element, the \code{min_dates_strict} argument restricts this range
+to \code{"2020-11-24T00:00:00"} to \code{"2020-11-30T23:59:59"}. Therefore
+\code{"2020-11-22T12:12:00"} (from the \code{max_dates} argument) is ignored as it is
+not within the restricted range.
+
+For the second element, the \code{min_dates_strict} argument restricts this range
+to \code{"2020-11-11T11:11:00"} to \code{"2020-11-30T23:59:59"}. In this case
+\code{"2020-11-22T12:12:00"} (from the \code{max_dates} argument) is within the
+restricted range and is considered.
 
 \describe{
 \item{Permitted values}{a list of dates, e.g. \code{list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))}}
@@ -188,6 +243,54 @@ considered. A date or date-time object is expected.
 For date variables (not datetime) in the list the time is imputed to
 \code{"23:59:59"}. Specifying date variables makes sense only if the date is
 imputed. If only time is imputed, date variables do not affect the result.
+
+\describe{
+\item{Permitted values}{a list of dates, e.g. \code{list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))}}
+\item{Default value}{\code{NULL}}
+}}
+
+\item{max_dates_strict}{Maximum dates (strict)
+
+The argument works like the \code{max_dates} argument but it affects the behavior
+of the \code{min_dates} and \code{max_dates} arguments. The range that is used to
+determine which of the \code{min_dates} and \code{max_dates} are considered is
+restricted by the dates specified for \code{max_dates_strict} (see example below).
+
+This argument is useful if the \code{min_dates} argument is used and there are
+strict restrictions on the imputed date, like date of death or the event end
+date when the event start date is imputed.
+
+For example
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{library(lubridate)
+impute_dtc_dtm(
+  c("2020-11", "2020-11"),
+  max_dates_strict = list(
+   c(ymd_hm("2020-11-24T00:00"), ymd_hm("2020-11-11T11:11"))
+  ),
+  min_dates = list(
+    c(ymd_hm("2020-11-22T12:12"), ymd_hm("2020-11-22T12:12"))
+  ),
+  highest_imputation = "M",
+  date_imputation = "first",
+  time_imputation = "first"
+)
+#> [1] "2020-11-22T12:12:00" "2020-11-01T00:00:00"
+}\if{html}{\out{</div>}}
+
+returns (\code{"2020-11-22T12:12:00"}, \code{"2020-11-01T00:00:00"}). The possible
+dates for \code{"2020-11"} range from \code{"2020-11-01T00:00:00"} to
+\code{"2020-11-30T23:59:59"}.
+
+For the first element, the \code{max_dates_strict} argument restricts this range
+to \code{"2020-11-01T00:00:00"} to \code{"2020-11-24T00:00:00"}. The date
+\code{"2020-11-22T12:12:00"} (from the \code{min_dates} argument) is within the
+restricted range and is therefore considered.
+
+For the second element, the \code{max_dates_strict} argument restricts this range
+to \code{"2020-11-01T00:00:00"} to \code{"2020-11-11T11:11:00"}. In this case
+\code{"2020-11-22T12:12:00"} (from the \code{max_dates} argument) is outside the
+restricted range and thus it is ignored.
 
 \describe{
 \item{Permitted values}{a list of dates, e.g. \code{list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))}}
@@ -220,6 +323,18 @@ admiral 1.4.0 and later.
 \item{Permitted values}{\code{TRUE}, \code{FALSE}}
 \item{Default value}{\code{TRUE}}
 }}
+
+\item{check_datetime_type}{Check if any invalid datetimes are detected?
+
+If \code{"warning"}, \code{"message"}, or \code{"error"} is specified, the specified message is issued
+if any invalid datetimes are detected, either due to a data issue or as a result of
+incorrect imputation. In that case, if \code{check_datetime_type} is not \code{"error"}, the
+function returns \code{NA}.
+
+\describe{
+\item{Permitted values}{\code{"none"}, \code{"message"}, \code{"warning"}, \code{"error"}}
+\item{Default value}{\code{"error"}}
+}}
 }
 \value{
 The input dataset with the datetime \verb{*DTM} (and the date/time imputation
@@ -239,9 +354,14 @@ The presence of a \verb{*DTF} variable is checked and the variable is not derive
 if it already exists in the input dataset. However, if \verb{*TMF} already exists
 in the input dataset, a warning is issued and \verb{*TMF} will be overwritten.
 
-Additionally, the function will throw an error if imputation rules cause an
-invalid datetime (e.g. "2020-02-01T25:00:00") to be generated. In this case,
-the user should adjust the imputation rules.
+Additionally, the function can output a message, throw an error or issue a warning
+(depending on the \code{check_datetime_type} argument) if a data issue or imputation
+rules cause an invalid datetime (e.g. \code{"2020-01-28T25:00:00"}) to be generated. In
+this case, the user should fix the data issue or adjust the imputation rules. It is
+also possible to specify \code{check_datetime_type = "none"} to silently ignore any issues.
+Note that any invalid datetimes will be always returned as \code{NA}.
+
+The datetime is created in UTC.
 }
 \seealso{
 \code{vignette("imputation")}
@@ -449,6 +569,47 @@ derive_vars_dtm(
 #> 5 "2019"              2019-06-30 23:59:59 M      H     
 #> 6 "2019---07"         2019-06-07 23:59:59 M      H     
 #> 7 ""                  NA                  <NA>   <NA>  }\if{html}{\out{</div>}}}
+\subsection{Handle invalid datetimes with a warning (\code{check_datetime_type})}{
+
+By default, if imputation causes an invalid datetime (e.g. day 30 in
+February), an error is thrown. Setting \code{check_datetime_type = "warning"},
+\code{"message"} or \code{"none"} issues a warning, message or nothing at all instead,
+and returns \code{NA} for the invalid datetime(s), allowing execution to continue.
+This can be useful for exploratory work or if a temporary data issue needs
+to be ignored during development.
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{aedt <- tribble(
+  ~AEENDTC,
+  "2020-07",
+  "2020-02",
+  "2020-07-14",
+  "2020-13-01"
+)
+
+derive_vars_dtm(
+  aedt,
+  new_vars_prefix = "AEN",
+  dtc = AEENDTC,
+  highest_imputation = "D",
+  date_imputation = "30",
+  check_datetime_type = "warning"
+)
+#> # A tibble: 4 × 4
+#>   AEENDTC    AENDTM              AENDTF AENTMF
+#>   <chr>      <dttm>              <chr>  <chr> 
+#> 1 2020-07    2020-07-30 00:00:00 D      H     
+#> 2 2020-02    NA                  <NA>   <NA>  
+#> 3 2020-07-14 2020-07-14 00:00:00 <NA>   H     
+#> 4 2020-13-01 NA                  <NA>   <NA>  
+#> Warning: 2 datetimes are invalid, possibly due to a data issue or as a result of
+#> imputation. Please review the function arguments and/or your data and correct
+#> your selection. See the problematic datetimes below, where the raw datetime is
+#> what is passed to the function and the final datetime is the result of any
+#> imputation:
+#> • Raw datetime 2020-02, final datetime 2020-02-30T00:00:00.
+#> • Raw datetime 2020-13-01, final datetime 2020-13-01T00:00:00.
+#> i You can control whether this is a message/warning/error, or switch it off
+#>   entirely, through the `check_datetime_type` argument.}\if{html}{\out{</div>}}}
 \subsection{Further examples}{
 
 Further example usages of this function can be found in the

@@ -46,9 +46,12 @@
 #' The presence of a `*DTF` variable is checked and if it already exists in the input dataset,
 #' a warning is issued and `*DTF` will be overwritten.
 #'
-#' Additionally, the function will throw an error if imputation rules cause an
-#' invalid date (e.g. "2020-02-31") to be generated. In this case,  the user should adjust
-#' the imputation rules.
+#' Additionally, the function can output a message, throw an error or issue a warning
+#' (depending on the `check_date_type` argument) if a data issue or imputation
+#' rules cause an invalid date (e.g. `"2020-02-31"`) to be generated. In
+#' this case, the user should fix the data issue or adjust the imputation rules. It is
+#' also possible to specify `check_date_type = "none"` to silently ignore any issues.
+#' Note that any invalid dates will be always returned as `NA`.
 #'
 #' @seealso `vignette("imputation")`
 #'
@@ -183,7 +186,7 @@
 #'   dtc = MHSTDTC,
 #'   highest_imputation = "M",
 #'   date_imputation = "04-06"
-#'   )
+#' )
 #'
 #' @caption Applying a lower boundary to date imputation with (`min_dates`)
 #' @info In this example, we derive `ASTDT` where `AESTDTC` is all partial dates in
@@ -200,12 +203,12 @@
 #'
 #' @code
 #' adae <- tribble(
-#'   ~case, ~AESTDTC, ~TRTSDTM,
-#'   1, "2020-12", ymd_hms("2020-12-06T12:12:12"),
-#'   2, "2020", ymd_hms("2020-12-06T12:12:12"),
-#'   3, "2020-11", ymd_hms("2020-12-06T12:12:12"),
-#'   4, "2020-01", ymd_hms("2020-12-06T12:12:12"),
-#'   5, "2021-01", ymd_hms("2020-12-06T12:12:12")
+#'   ~case, ~AESTDTC,  ~TRTSDTM,
+#'   1,     "2020-12", ymd_hms("2020-12-06T12:12:12"),
+#'   2,     "2020",    ymd_hms("2020-12-06T12:12:12"),
+#'   3,     "2020-11", ymd_hms("2020-12-06T12:12:12"),
+#'   4,     "2020-01", ymd_hms("2020-12-06T12:12:12"),
+#'   5,     "2021-01", ymd_hms("2020-12-06T12:12:12")
 #' )
 #'
 #' derive_vars_dt(
@@ -215,7 +218,39 @@
 #'   highest_imputation = "M",
 #'   date_imputation = "first",
 #'   min_dates = exprs(TRTSDTM)
-#'   )
+#' )
+#'
+#' @caption Restricting the range for `min_dates` (`max_dates_strict`)
+#' @info As in the previous example, we derive `ASTDT` from `AESTDTC`. Here we
+#' additionally consider `AENDT` to determine if the potential start dates
+#' include `TRTSDTM`.
+#'
+#' - For partial dates that could potentially include `TRTSDTM` and where
+#'   `AENDT` is at or after `TRTSDTM` (case 1), the imputed date is adjusted to
+#'   `TRTSDTM`.
+#' - For partial dates that could potentially include `TRTSDTM` but `AENDT` is
+#'   before `TRTSDTM` (case 2), standard imputation rules apply without
+#'   adjustment.
+#'
+#' @code
+#' adae <- tribble(
+#'   ~case, ~AESTDTC,  ~AENDT,            ~TRTSDTM,
+#'   1,     "2020-12", ymd("2020-12-12"), ymd_hms("2020-12-06T12:12:12"),
+#'   2,     "2020",    ymd("2020-11-11"), ymd_hms("2020-12-06T12:12:12"),
+#'   3,     "2020-11", ymd("2020-11-03"), ymd_hms("2020-12-06T12:12:12"),
+#'   4,     "2020-01", ymd("2020-01-04"), ymd_hms("2020-12-06T12:12:12"),
+#'   5,     "2021-01", ymd("2021-01-17"), ymd_hms("2020-12-06T12:12:12")
+#' )
+#'
+#' derive_vars_dt(
+#'   adae,
+#'   dtc = AESTDTC,
+#'   new_vars_prefix = "AST",
+#'   highest_imputation = "M",
+#'   date_imputation = "first",
+#'   min_dates = exprs(TRTSDTM),
+#'   max_dates_strict = exprs(AENDT)
+#' )
 #'
 #' @caption Applying an upper boundary to date imputation with (`max_dates`)
 #' @info In this example, we derive `ASTDT` where `AESTDTC` is all partial dates in
@@ -232,12 +267,12 @@
 #'
 #' @code
 #' adae <- tribble(
-#'   ~case, ~AESTDTC, ~TRTSDTM, ~TRTEDTM,
-#'   1, "2020-12", ymd_hms("2020-01-01T12:12:12"), ymd_hms("2020-12-20T23:59:59"),
-#'   2, "2020", ymd_hms("2020-01-01T12:12:12"), ymd_hms("2020-12-20T23:59:59"),
-#'   3, "2020-11", ymd_hms("2020-01-01T12:12:12"), ymd_hms("2020-12-20T23:59:59"),
-#'   4, "2020-01", ymd_hms("2020-01-01T12:12:12"), ymd_hms("2020-12-20T23:59:59"),
-#'   5, "2021-01", ymd_hms("2020-01-01T12:12:12"), ymd_hms("2020-12-20T23:59:59")
+#'   ~case, ~AESTDTC,  ~TRTEDTM,
+#'   1,     "2020-12", ymd_hms("2020-12-20T23:59:59"),
+#'   2,     "2020",    ymd_hms("2020-12-20T23:59:59"),
+#'   3,     "2020-11", ymd_hms("2020-12-20T23:59:59"),
+#'   4,     "2020-01", ymd_hms("2020-12-20T23:59:59"),
+#'   5,     "2021-01", ymd_hms("2020-12-20T23:59:59")
 #' )
 #'
 #' derive_vars_dt(
@@ -263,6 +298,31 @@
 #'   date_imputation = "mid",
 #'   preserve = TRUE
 #' )
+#' @caption Handle invalid dates with a warning (`check_date_type`)
+#' @info By default, if imputation causes an invalid date (e.g. day 30 in
+#' February), an error is thrown. Setting `check_date_type = "warning"`, `"message"` or
+#' `"none"` issues a warning, message or nothing at all instead, and returns `NA` for
+#' the invalid date(s), allowing execution to continue. This can be useful for
+#' exploratory work or if a  temporary data issue needs to be ignored during
+#' development.
+#'
+#' @code [expected_cnds = "warning"]
+#' mhdt2 <- tribble(
+#'   ~MHSTDTC,
+#'   "2019-01",
+#'   "2019-02",
+#'   "2019-01-29"
+#' )
+#'
+#' derive_vars_dt(
+#'   mhdt2,
+#'   new_vars_prefix = "AST",
+#'   dtc = MHSTDTC,
+#'   highest_imputation = "D",
+#'   date_imputation = "30",
+#'   check_date_type = "warning"
+#' )
+#'
 #' @caption Further examples
 #' @info Further example usages of this function can be found in the
 #'   `vignette("imputation")`.
@@ -273,8 +333,11 @@ derive_vars_dt <- function(dataset,
                            date_imputation = "first",
                            flag_imputation = "auto",
                            min_dates = NULL,
+                           min_dates_strict = NULL,
                            max_dates = NULL,
-                           preserve = FALSE) {
+                           max_dates_strict = NULL,
+                           preserve = FALSE,
+                           check_date_type = "error") {
   # check and quote arguments
   dtc <- assert_symbol(enexpr(dtc))
   assert_data_frame(dataset, required_vars = exprs(!!dtc))
@@ -293,7 +356,9 @@ derive_vars_dt <- function(dataset,
     highest_imputation_values = c("Y", "M", "D", "n"),
     date_imputation = date_imputation,
     min_dates = min_dates,
-    max_dates = max_dates
+    min_dates_strict = min_dates_strict,
+    max_dates = max_dates,
+    max_dates_strict = max_dates_strict
   )
 
   # output varname
@@ -308,8 +373,11 @@ derive_vars_dt <- function(dataset,
         highest_imputation = highest_imputation,
         date_imputation = date_imputation,
         min_dates = lapply(min_dates, eval_tidy, data = as_data_mask(.)),
+        min_dates_strict = lapply(min_dates_strict, eval_tidy, data = as_data_mask(.)),
         max_dates = lapply(max_dates, eval_tidy, data = as_data_mask(.)),
-        preserve = preserve
+        max_dates_strict = lapply(max_dates_strict, eval_tidy, data = as_data_mask(.)),
+        preserve = preserve,
+        check_date_type = check_date_type
       )
     )
 
@@ -331,7 +399,7 @@ derive_vars_dt <- function(dataset,
     }
   }
 
-  dataset
+  new_admiral_df(dataset)
 }
 
 #' Convert a Date Character Vector into a Date Object
@@ -346,6 +414,13 @@ derive_vars_dt <- function(dataset,
 #'
 #' @details This is a vector-oriented helper and is not usually called directly on a data
 #' frame with `%>%`.
+#'
+#' Additionally, the function can output a message, throw an error or issue a warning
+#' (depending on the `check_date_type` argument) if a data issue or imputation
+#' rules cause an invalid date (e.g. `"2020-02-31"`) to be generated. In
+#' this case, the user should fix the data issue or adjust the imputation rules. It is
+#' also possible to specify `check_date_type = "none"` to silently ignore any issues.
+#' Note that any invalid dates will be always returned as `NA`.
 #'
 #' @return a date object
 #'
@@ -362,8 +437,11 @@ convert_dtc_to_dt <- function(dtc,
                               highest_imputation = "n",
                               date_imputation = "first",
                               min_dates = NULL,
+                              min_dates_strict = NULL,
                               max_dates = NULL,
-                              preserve = FALSE) {
+                              max_dates_strict = NULL,
+                              preserve = FALSE,
+                              check_date_type = "error") {
   assert_character_vector(dtc)
   warn_if_invalid_dtc(dtc, is_valid_dtc(dtc))
 
@@ -373,8 +451,11 @@ convert_dtc_to_dt <- function(dtc,
     highest_imputation = highest_imputation,
     date_imputation = date_imputation,
     min_dates = min_dates,
+    min_dates_strict = min_dates_strict,
     max_dates = max_dates,
-    preserve = preserve
+    max_dates_strict = max_dates_strict,
+    preserve = preserve,
+    check_date_type = check_date_type
   )
   imputed_dtc <- if_else(
     str_starts(imputed_dtc, "(0000|9999)") | imputed_dtc %in% c("0000-01-01", "9999-12-31"), # nolint
@@ -451,21 +532,63 @@ convert_dtc_to_dt <- function(dtc,
 #' A date or date-time object is expected.
 #' For example
 #'
-#' ```{r echo=TRUE, eval=FALSE}
-#' impute_dtc_dtm(
+#' ```{r echo=TRUE, eval=TRUE}
+#' library(lubridate, warn.conflicts = FALSE)
+#' impute_dtc_dt(
 #'   "2020-11",
 #'   min_dates = list(
-#'    ymd_hms("2020-12-06T12:12:12"),
-#'    ymd_hms("2020-11-11T11:11:11")
+#'    ymd("2020-12-06"),
+#'    ymd("2020-11-11")
 #'   ),
 #'   highest_imputation = "M"
 #' )
 #' ```
 #'
-#' returns `"2020-11-11T11:11:11"` because the possible dates for `"2020-11"`
-#' range from `"2020-11-01T00:00:00"` to `"2020-11-30T23:59:59"`. Therefore
-#' `"2020-12-06T12:12:12"` is ignored. Returning `"2020-12-06T12:12:12"` would
-#' have changed the month although it is not missing (in the `dtc` date).
+#' returns `"2020-11-11"` because the possible dates for `"2020-11"` range from
+#' `"2020-11-01"` to `"2020-11-30"`. Therefore `"2020-12-06"` is ignored.
+#' Returning `"2020-12-06"` would have changed the month although it is not
+#' missing (in the `dtc` date).
+#'
+#' @permitted [date_list]
+#'
+#' @param min_dates_strict Minimum dates (strict)
+#'
+#' The argument works like the `min_dates` argument but it affects the behavior
+#' of the `min_dates` and `max_dates` arguments. The range that is used to
+#' determine which of the `min_dates` and `max_dates` are considered is
+#' restricted by the dates specified for `min_dates_strict` (see example below
+#' and the example in the "Avoid Imputed Dates Before a Particular Date" section
+#' in `vignette("imputation")`).
+#'
+#' This argument is useful if the `max_dates` argument is used and there are
+#' strict restrictions on the imputed date, like the event start date when the
+#' event end date is imputed.
+#'
+#' For example
+#' ```{r echo=TRUE, eval=TRUE}
+#' library(lubridate)
+#' impute_dtc_dt(
+#'   c("2020-11", "2020-11"),
+#'   min_dates_strict = list(
+#'    c(ymd("2020-11-24"), ymd("2020-11-11"))
+#'   ),
+#'   max_dates = list(
+#'     c(ymd("2020-11-22"), ymd("2020-11-22"))
+#'   ),
+#'   highest_imputation = "M",
+#'   date_imputation = "last"
+#' )
+#' ```
+#' returns `"2020-11-30"`. The possible dates for `"2020-11"` range from
+#' `"2020-11-01"` to `"2020-11-30"`.
+#'
+#' For the first element, the `min_dates_strict` argument restricts this range
+#' to `"2020-11-24"` to `"2020-11-30"`. Therefore `"2020-11-22"` (from the
+#' `max_dates` argument) is ignored as it is not within the restricted range.
+#'
+#' For the second element, the `min_dates_strict` argument restricts this range
+#' to `"2020-11-11"` to `"2020-11-30"`. In this case `"2020-11-22"` (from the
+#' `max_dates` argument) is within the restricted range and is considered.
 #'
 #' @permitted [date_list]
 #'
@@ -478,6 +601,46 @@ convert_dtc_to_dt <- function(dtc,
 #'
 #' @permitted [date_list]
 #'
+#' @param max_dates_strict Maximum dates (strict)
+#'
+#' The argument works like the `max_dates` argument but it affects the behavior
+#' of the `min_dates` and `max_dates` arguments. The range that is used to
+#' determine which of the `min_dates` and `max_dates` are considered is
+#' restricted by the dates specified for `max_dates_strict` (see example below).
+#'
+#' This argument is useful if the `min_dates` argument is used and there are
+#' strict restrictions on the imputed date, like date of death or the event end
+#' date when the event start date is imputed.
+#'
+#' For example
+#' ```{r echo=TRUE, eval=TRUE}
+#' library(lubridate)
+#' impute_dtc_dt(
+#'   c("2020-11", "2020-11"),
+#'   max_dates_strict = list(
+#'    c(ymd("2020-11-24"), ymd("2020-11-11"))
+#'   ),
+#'   min_dates = list(
+#'     c(ymd("2020-11-22"), ymd("2020-11-22"))
+#'   ),
+#'   highest_imputation = "M",
+#'   date_imputation = "first"
+#' )
+#' ```
+#' returns (`"2020-11-22"`, `"2020-11-01"`). The possible dates for `"2020-11"`
+#' range from `"2020-11-01"` to `"2020-11-30"`.
+#'
+#' For the first element, the `max_dates_strict` argument restricts this range
+#' to `"2020-11-01"` to `"2020-11-24"`. The date `"2020-11-22"` (from the
+#' `min_dates` argument) is within the restricted range and is therefore
+#' considered.
+#'
+#' For the second element, the `max_dates_strict` argument restricts this range
+#' to `"2020-11-01"` to `"2020-11-11"`. In this case `"2020-11-22"` (from the
+#' `max_dates` argument) is outside the restricted range and thus it is ignored.
+#'
+#' @permitted [date_list]
+#'
 #' @param preserve Preserve day if month is missing and day is present
 #'
 #' For example `"2019---07"` would return `"2019-06-07` if `preserve = TRUE`
@@ -485,14 +648,25 @@ convert_dtc_to_dt <- function(dtc,
 #'
 #' @permitted [boolean]
 #'
+#' @param check_date_type Check if any invalid dates are detected?
+#'
+#' If any invalid dates are detected, either due to a data issue or as a result of
+#' incorrect imputation, `check_date_type` controls whether an error is thrown or
+#' a warning is issued. If the latter, the function returns `NA`.
+#'
+#' @permitted [msg_type]
+#'
 #' @details
 #'
 #' This is a vector-oriented helper and is not usually called directly on a data
 #' frame with `%>%`.
 #'
-#' Additionally, the function will throw an error if imputation rules cause an
-#' invalid datetime (e.g. "2020-02-31") to be generated. In this case, the user
-#' should adjust the imputation rules.
+#' Additionally, the function can output a message, throw an error or issue a warning
+#' (depending on the `check_date_type` argument) if a data issue or imputation
+#' rules cause an invalid date (e.g. `"2020-02-31"`) to be generated. In
+#' this case, the user should fix the data issue or adjust the imputation rules. It is
+#' also possible to specify `check_date_type = "none"` to silently ignore any issues.
+#' Note that any invalid dates will be always returned as `NA`.
 #'
 #' @return A character vector
 #'
@@ -574,12 +748,25 @@ convert_dtc_to_dt <- function(dtc,
 #'   ),
 #'   highest_imputation = "Y"
 #' )
+#'
+#' # Control error vs warning behavior for invalid dates
+#' # By default (check_date_type = "error"), imputing day 30 for February raises an error
+#' # Setting check_date_type = "warning" returns NA with a warning instead
+#' impute_dtc_dt(
+#'   "2020-02",
+#'   highest_imputation = "D",
+#'   date_imputation = "30",
+#'   check_date_type = "warning"
+#' )
 impute_dtc_dt <- function(dtc,
                           highest_imputation = "n",
                           date_imputation = "first",
                           min_dates = NULL,
+                          min_dates_strict = NULL,
                           max_dates = NULL,
-                          preserve = FALSE) {
+                          max_dates_strict = NULL,
+                          preserve = FALSE,
+                          check_date_type = "error") {
   # Check arguments ----
   assert_character_vector(dtc)
   valid_dtc <- is_valid_dtc(dtc)
@@ -591,12 +778,19 @@ impute_dtc_dt <- function(dtc,
     year = "Y"
   )
 
+  assert_dates_strict(
+    min_dates_strict = min_dates_strict,
+    max_dates_strict = max_dates_strict
+  )
+
   assert_highest_imputation(
     highest_imputation = highest_imputation,
     highest_imputation_values = imputation_levels,
     date_imputation = date_imputation,
     min_dates = min_dates,
-    max_dates = max_dates
+    min_dates_strict = min_dates_strict,
+    max_dates = max_dates,
+    max_dates_strict = max_dates_strict
   )
 
   highest_imputation <- dt_level(highest_imputation)
@@ -608,6 +802,13 @@ impute_dtc_dt <- function(dtc,
     highest_imputation = highest_imputation,
     date_imputation = date_imputation
   )
+
+  check_date_type <-
+    assert_character_scalar(
+      check_date_type,
+      values = c("none", "message", "warning", "error"),
+      case_sensitive = FALSE
+    )
 
   if (length(dtc) == 0) {
     return(character(0))
@@ -639,23 +840,47 @@ impute_dtc_dt <- function(dtc,
     imputed_dtc <- adjust_last_day_imputation(imputed_dtc, partial)
   }
 
-  # Check if any imputations produced invalid dates ----
+  # Check if any dates (raw or following imputation) are invalid ----
   is_valid <- is_valid_dtc(imputed_dtc, check_dtc = TRUE)
   if (!all(is_valid)) {
     invalid_indices <- which(!is_valid)
 
-    invalid_examples <- dtc[invalid_indices] %>%
-      paste("imputed to", imputed_dtc[invalid_indices]) %>%
-      unique()
-    n_invalid <- length(invalid_examples)
+    if (check_date_type != "none") {
+      invalid_raw <- dtc[invalid_indices]
+      invalid_imputed <- imputed_dtc[invalid_indices]
+      dedup <- !duplicated(paste(invalid_raw, invalid_imputed))
+      invalid_raw <- invalid_raw[dedup]
+      invalid_imputed <- invalid_imputed[dedup]
+      n_invalid <- length(invalid_raw)
 
-    cli_abort(c(
-      paste0(
-        "{n_invalid} imputed date{?s} {?is/are} invalid. Please ",
-        "review the function arguments and/or your data and correct your selection{?s}.",
-        "{qty(n_invalid)} See the problematic date{?s}: {invalid_examples}."
+      invalid_bullets <- setNames(
+        paste0("Raw date ", invalid_raw, ", final date ", invalid_imputed, "."),
+        rep("*", n_invalid)
       )
-    ))
+
+      cli_function <- switch(check_date_type,
+        message = cli_inform,
+        warning = cli_warn,
+        error = cli_abort
+      )
+
+      cli_function(c(
+        paste0(
+          "{n_invalid} date{?s} {?is/are} invalid, possibly due to a data issue or as a result of ",
+          "imputation. Please review the function arguments and/or your data and correct your ",
+          "selection. See the problematic date{?s} below, where the raw date is what is passed to ",
+          "the function and the final date is the result of any imputation:"
+        ),
+        invalid_bullets,
+        "i" = paste0(
+          "You can control whether this is a message/warning/error, or switch ",
+          "it off entirely, through the {.arg check_date_type} argument."
+        )
+      ))
+    }
+
+    # Set any invalid dates to NA
+    imputed_dtc[invalid_indices] <- NA_character_
   }
 
   # Handle min_dates and max_dates argument ----
@@ -663,7 +888,9 @@ impute_dtc_dt <- function(dtc,
     dtc,
     imputed_dtc = imputed_dtc,
     min_dates = min_dates,
-    max_dates = max_dates
+    min_dates_strict = min_dates_strict,
+    max_dates = max_dates,
+    max_dates_strict = max_dates_strict
   )
 
   restricted
@@ -676,13 +903,12 @@ impute_dtc_dt <- function(dtc,
 #' @inheritParams impute_dtc_dt
 #'
 #' @returns
-#'   - The last of the minimum dates (`min_dates`) which are in the range of the
-#'   partial `--DTC` date (`dtc`)
-#'   - The first of the maximum dates (`max_dates`) which are in the range of the
-#'   partial `--DTC` date (`dtc`)
+#'   - The last of the minimum dates (`min_dates` and `min_dates_strict`) which
+#'    are in the range of the partial `--DTC` date (`dtc`)
+#'   - The first of the maximum dates (`max_dates` and `max_dates_strict`) which
+#'    are in the range of the partial `--DTC` date (`dtc`)
 #'   - `imputed_dtc` if the partial `--DTC` date (`dtc`) is not in range of any of
 #'   the minimum or maximum dates.
-#'
 #'
 #' @family utils_impute
 #'
@@ -692,26 +918,36 @@ impute_dtc_dt <- function(dtc,
 restrict_imputed_dtc_dt <- function(dtc,
                                     imputed_dtc,
                                     min_dates,
-                                    max_dates) {
-  any_mindate <- !(is.null(min_dates) || length(min_dates) == 0)
-  any_maxdate <- !(is.null(max_dates) || length(max_dates) == 0)
+                                    min_dates_strict,
+                                    max_dates,
+                                    max_dates_strict) {
+  any_mindate <- !((is.null(min_dates) || length(min_dates) == 0) &&
+    (is.null(min_dates_strict) || length(min_dates_strict) == 0))
+  any_maxdate <- !((is.null(max_dates) || length(max_dates) == 0) &&
+    (is.null(max_dates_strict) || length(max_dates_strict) == 0))
   if (any_mindate || any_maxdate) {
     # determine range of possible dates
     dtc_range <-
       get_dt_dtm_range(
         dtc,
+        lower_bounds = min_dates_strict,
+        upper_bounds = max_dates_strict,
         create_datetime = FALSE
       )
     min_dtc <- dtc_range[["lower"]]
     max_dtc <- dtc_range[["upper"]]
   }
   if (any_mindate) {
-    if (length(unique(c(length(imputed_dtc), unlist(lapply(min_dates, length))))) != 1) {
-      cli_abort("Length of {.arg min_dates} do not match length of dates to be imputed.")
+    all_min_dates <- c(min_dates, min_dates_strict)
+    if (length(unique(c(length(imputed_dtc), lengths(all_min_dates)))) != 1) {
+      cli_abort(paste(
+        "Length of {.arg min_dates} or {.arg min_dates_strict} does not match",
+        "length of dates to be imputed."
+      ))
     }
     # for each minimum date within the range ensure that the imputed date is not
     # before it
-    for (min_date in min_dates) {
+    for (min_date in all_min_dates) {
       assert_date_vector(min_date)
       min_date_iso <- strftime(min_date, format = "%Y-%m-%d", tz = "UTC")
       imputed_dtc <- if_else(
@@ -723,12 +959,16 @@ restrict_imputed_dtc_dt <- function(dtc,
     }
   }
   if (any_maxdate) {
-    if (length(unique(c(length(imputed_dtc), unlist(lapply(max_dates, length))))) != 1) {
-      cli_abort("Length of {.arg max_dates} do not match length of dates to be imputed.")
+    all_max_dates <- c(max_dates, max_dates_strict)
+    if (length(unique(c(length(imputed_dtc), lengths(all_max_dates)))) != 1) {
+      cli_abort(paste(
+        "Length of {.arg max_dates} or {.arg max_dates_strict} does not match",
+        "length of dates to be imputed."
+      ))
     }
     # for each maximum date within the range ensure that the imputed date is not
     # after it
-    for (max_date in max_dates) {
+    for (max_date in all_max_dates) {
       assert_date_vector(max_date)
       max_date_iso <- strftime(max_date, format = "%Y-%m-%d", tz = "UTC")
       imputed_dtc <- if_else(

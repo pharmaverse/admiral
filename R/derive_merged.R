@@ -74,6 +74,8 @@
 #'   Variables defined by the `new_vars` argument can be used in the filter
 #'   condition.
 #'
+#'   `r roxygen_float_comparison()`
+#'
 #' @permitted [condition]
 #'
 #' @param mode Selection mode
@@ -406,7 +408,7 @@ derive_vars_merged <- function(dataset,
   assert_data_frame(dataset, required_vars = by_vars_left)
   assert_data_frame(
     dataset_add,
-    required_vars = expr_c(
+    required_vars = c(
       by_vars_right,
       setdiff(extract_vars(order), replace_values_by_names(new_vars)),
       extract_vars(new_vars)
@@ -535,7 +537,8 @@ derive_vars_merged <- function(dataset,
   }
 
   dataset %>%
-    remove_tmp_vars()
+    remove_tmp_vars() %>%
+    new_admiral_df()
 }
 
 
@@ -575,6 +578,8 @@ derive_vars_merged <- function(dataset,
 #'   value (`missing_value`) for by groups not present in the additional
 #'   dataset.
 #'
+#'   `r roxygen_float_comparison()`
+#'
 #' @permitted [condition]
 #'
 #' @param true_value True value
@@ -597,6 +602,8 @@ derive_vars_merged <- function(dataset,
 #'   Only observations fulfilling the specified condition are taken into account
 #'   for flagging. If the argument is not specified, all observations are
 #'   considered.
+#'
+#'   `r roxygen_float_comparison()`
 #'
 #' @permitted [condition]
 #'
@@ -706,7 +713,8 @@ derive_var_merged_exist_flag <- function(dataset,
     check_type = "none",
     mode = "last"
   ) %>%
-    mutate(!!new_var := if_else(!!new_var == 1, true_value, false_value, missing_value))
+    mutate(!!new_var := if_else(!!new_var == 1, true_value, false_value, missing_value)) %>%
+    new_admiral_df()
 }
 
 #' Merge Lookup Table with Source Dataset
@@ -721,10 +729,17 @@ derive_var_merged_exist_flag <- function(dataset,
 #'
 #' @permitted [dataset]
 #'
-#' @param print_not_mapped Print a list of unique `by_vars` values that do not
-#' have corresponding records from the lookup table?
+#' @param print_not_mapped `r lifecycle::badge("deprecated")` Print a list of unique
+#' `by_vars` values that do not have corresponding records from the lookup table?
 #'
 #' @permitted [boolean]
+#'
+#' @param check_not_mapped_type Check if any observations are not mapped?
+#'
+#'   If `"warning"`, `"message"`, or `"error"` is specified, the specified message is issued
+#'   if some records from the input dataset are not mapped using the lookup table.
+#'
+#' @permitted [msg_type]
 #'
 #' @inheritParams derive_vars_merged
 #'
@@ -782,7 +797,7 @@ derive_var_merged_exist_flag <- function(dataset,
 #'   dataset_add = param_lookup,
 #'   by_vars = exprs(VSTESTCD),
 #'   new_vars = exprs(PARAMCD, PARAM),
-#'   print_not_mapped = TRUE
+#'   check_not_mapped_type = "message"
 #' )
 derive_vars_merged_lookup <- function(dataset,
                                       dataset_add,
@@ -793,10 +808,38 @@ derive_vars_merged_lookup <- function(dataset,
                                       filter_add = NULL,
                                       check_type = "warning",
                                       duplicate_msg = NULL,
-                                      print_not_mapped = TRUE) {
+                                      print_not_mapped = NULL,
+                                      check_not_mapped_type = "message") {
   by_vars_left <- replace_values_by_names(by_vars)
-  assert_logical_scalar(print_not_mapped)
+  assert_logical_scalar(print_not_mapped, optional = TRUE)
   filter_add <- assert_filter_cond(enexpr(filter_add), optional = TRUE)
+  check_not_mapped_type <-
+    assert_character_scalar(
+      check_not_mapped_type,
+      values = c("none", "warning", "error", "message"),
+      case_sensitive = FALSE
+    )
+
+  if (!is.null(print_not_mapped)) {
+    deprecate_inform(
+      when = "1.6.0",
+      what = "derive_vars_merged_lookup(print_not_mapped)",
+      with = "derive_vars_merged_lookup(check_not_mapped_type)",
+      details = c(
+        x = "This message will turn into a warning at the beginning of 2028.",
+        # nolint start: line_length_linter
+        i = "See admiral's deprecation guidance:
+              https://pharmaverse.github.io/admiraldev/dev/articles/programming_strategy.html#deprecation"
+        # nolint end: line_length_linter
+      )
+    )
+
+    # Upgrade check_not_mapped_type to "message" if deprecated argument
+    # print_not_mapped was used instead
+    if (check_not_mapped_type == "none" && print_not_mapped) {
+      check_not_mapped_type <- "message"
+    }
+  }
 
   tmp_lookup_flag <- get_new_tmp_var(dataset_add, prefix = "tmp_lookup_flag")
 
@@ -813,12 +856,16 @@ derive_vars_merged_lookup <- function(dataset,
     duplicate_msg = duplicate_msg
   )
 
-  if (print_not_mapped) {
+  if (check_not_mapped_type != "none") {
+    # Identify if any unmapped records exist
     temp_not_mapped <- res %>%
       filter(is.na(!!tmp_lookup_flag)) %>%
       distinct(!!!by_vars_left)
 
-    if (nrow(temp_not_mapped) > 0) {
+    some_not_mapped <- nrow(temp_not_mapped) > 0
+
+    # Store unmapped records
+    if (some_not_mapped) {
       # nolint start: undesirable_function_linter
       admiral_environment$nmap <- structure(
         temp_not_mapped,
@@ -826,21 +873,32 @@ derive_vars_merged_lookup <- function(dataset,
         by_vars = vars2chr(by_vars_left)
       )
       # nolint end
+    }
 
-      cli_inform(
+    if (check_not_mapped_type != "none" && some_not_mapped) {
+      cli_function <- switch(check_not_mapped_type,
+        warning = cli_warn,
+        message = cli_inform,
+        error = cli_abort
+      )
+
+      cli_function(
         c("List of {.var {vars2chr(by_vars_left)}} not mapped:",
           capture.output(temp_not_mapped),
-          i = "Run {.run admiral::get_not_mapped()} to access the full list."
+          i = "Run {.run admiral::get_not_mapped()} to access the full list.",
+          i = "If this is acceptable, consider using `check_not_mapped = \"none\"."
         )
       )
-    } else if (nrow(temp_not_mapped) == 0) {
+    } else if (check_not_mapped_type != "none" && !some_not_mapped) {
       cli_inform(
         "All {.var {vars2chr(by_vars_left)}} are mapped."
       )
     }
   }
 
-  res %>% remove_tmp_vars()
+  res %>%
+    remove_tmp_vars() %>%
+    new_admiral_df()
 }
 
 #' Get list of records not mapped from the lookup table.
@@ -908,6 +966,8 @@ get_not_mapped <- function() {
 #'   for summarizing. If the argument is not specified, all observations are
 #'   considered.
 #'
+#'   `r roxygen_float_comparison()`
+#'
 #' @permitted [condition]
 #'
 #' @inheritParams derive_vars_merged
@@ -932,7 +992,7 @@ get_not_mapped <- function() {
 #' @family der_gen
 #' @keywords der_gen
 #'
-#' @seealso [derive_summary_records()], [get_summary_records()]
+#' @seealso [derive_summary_records()]
 #'
 #' @export
 #'
@@ -1139,7 +1199,7 @@ derive_vars_merged_summary <- function(dataset,
   )
   assert_data_frame(
     dataset_add,
-    required_vars = expr_c(by_vars_right, extract_vars(new_vars))
+    required_vars = c(by_vars_right, extract_vars(new_vars))
   )
 
   # Summarise the analysis value and merge to the original dataset
@@ -1178,7 +1238,8 @@ derive_vars_merged_summary <- function(dataset,
         by_vars = cnd$by_vars
       )
     }
-  )
+  ) %>%
+    new_admiral_df()
 }
 
 #' Merge Summary Variables
@@ -1237,6 +1298,8 @@ derive_vars_merged_summary <- function(dataset,
 #'   for summarizing. If the argument is not specified, all observations are
 #'   considered.
 #'
+#'   `r roxygen_float_comparison()`
+#'
 #' @permitted [condition]
 #'
 #' @inheritParams derive_vars_merged
@@ -1261,7 +1324,7 @@ derive_vars_merged_summary <- function(dataset,
 #' @family deprecated
 #' @keywords deprecated
 #'
-#' @seealso [derive_summary_records()], [get_summary_records()]
+#' @seealso [derive_summary_records()]
 #'
 #' @export
 #'
@@ -1271,13 +1334,12 @@ derive_var_merged_summary <- function(dataset,
                                       new_vars = NULL,
                                       filter_add = NULL,
                                       missing_values = NULL) {
-  deprecate_inform(
+  deprecate_warn(
     when = "1.4",
     what = "derive_var_merged_summary()",
     with = "derive_vars_merged_summary()",
     details = c(
-      x = "Function is brought inline with our programming strategy - warning
-      will be issued in January 2027",
+      x = "This message will turn into an error at the beginning of 2028.",
       i = "See admiral's deprecation guidance:
       https://pharmaverse.github.io/admiraldev/dev/articles/programming_strategy.html#deprecation"
     )
@@ -1297,5 +1359,6 @@ derive_var_merged_summary <- function(dataset,
     new_vars = new_vars,
     filter_add = !!enexpr(filter_add),
     missing_values = missing_values
-  )
+  ) %>%
+    new_admiral_df()
 }

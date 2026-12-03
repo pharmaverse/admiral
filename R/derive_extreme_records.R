@@ -49,6 +49,8 @@
 #'   Only observations in `dataset_add` fulfilling the specified condition are
 #'   considered.
 #'
+#'   `r roxygen_float_comparison()`
+#'
 #' @permitted [condition]
 #'
 #' @param mode Selection mode (first or last)
@@ -584,7 +586,7 @@ derive_extreme_records <- function(dataset = NULL,
   )
   assert_data_frame(
     dataset_add,
-    required_vars = expr_c(by_vars, extract_vars(order))
+    required_vars = c(by_vars, extract_vars(order))
   )
   assert_data_frame(
     dataset_ref,
@@ -647,5 +649,6 @@ derive_extreme_records <- function(dataset = NULL,
 
 
   # Create output dataset
-  bind_rows(dataset, new_obs)
+  bind_rows(dataset, new_obs) %>%
+    new_admiral_df()
 }

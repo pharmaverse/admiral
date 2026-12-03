@@ -36,10 +36,14 @@ AVISITN
 Abercrombie
 Akinyi
 Alanine
+Alcántara
 Alkalosis
 Analyte
+Anaphylactic
 Andrii
+Angioedema
 Ania
+Anticholinergic
 Arianna
 Asha
 Aspartate
@@ -98,6 +102,7 @@ Dinakar
 DuBois
 Duniec
 Durations
+Dyspnoea
 EMA
 EOI
 EOSSTT
@@ -106,6 +111,8 @@ EPI
 Edoardo
 Ehmann
 Enki
+Eosinophilia
+Espinosa
 Estimand
 Evaluable
 Evt
@@ -151,6 +158,8 @@ Hypokalemia
 Hypomagnesemia
 Hyponatremia
 Hypophosphatemia
+Hypotension
+ICH
 IG
 INR
 Iain
@@ -165,6 +174,7 @@ Kangjie
 Khatri
 Kirill
 Koeger
+Koji
 Konstantina
 Koukourikou
 Kulkarni
@@ -177,6 +187,7 @@ LLOQ
 LOCF
 Leena
 Leukocytosis
+Liam
 Lipase
 Liu
 MDRD
@@ -190,6 +201,7 @@ MedDRA
 Meds
 Metatools
 Methemoglobin
+Miyazawa
 Modularity
 Morrish
 Mosteller
@@ -328,6 +340,7 @@ aminotransferase
 analyte
 analytes
 analytics
+anaphylactic
 anticoagulation
 aspartate
 atalanta
@@ -360,6 +373,7 @@ estimand
 estimands
 evaluable
 exprs
+failsafe
 fil
 findable
 fmt
@@ -367,6 +381,7 @@ framingham
 funder
 glomerular
 groupwise
+hypotension
 intercurrent
 json
 kapa
@@ -380,6 +395,7 @@ mmHg
 mmol
 modularized
 msec
+nonmissing
 occds
 onwards
 parttime
@@ -392,6 +408,7 @@ pre
 predose
 prev
 prm
+pruritus
 quosures
 recoded
 renv
@@ -401,6 +418,7 @@ responder
 responders
 rlang
 roche
+roclet
 roxygen
 scalable
 signif
