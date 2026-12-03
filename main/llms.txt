@@ -539,6 +539,11 @@ to produce additional datasets
 
   Create a `flag_event` Object
 
+- [`nfrlt_special()`](https:/pharmaverse.github.io/admiral/main/reference/nfrlt_special.md)
+  **\[experimental\]** :
+
+  Create a `nfrlt_special` Object
+
 - [`query()`](https:/pharmaverse.github.io/admiral/main/reference/query.md)
   :
 

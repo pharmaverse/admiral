@@ -111,6 +111,15 @@
   [admiral](https://pharmaverse.github.io/admiral/) creates date-times
   in UTC. ([\#2763](https://github.com/pharmaverse/admiral/issues/2763))
 
+- [`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_nfrlt.md)
+  gained the `special_values` and `keep_unit_for_special` arguments.
+  `special_values` expects a list of
+  [`nfrlt_special()`](https:/pharmaverse.github.io/admiral/main/reference/nfrlt_special.md)
+  objects (new function) and allows assigning fixed values, e.g.,
+  `99998` for unscheduled visits, instead of the derived nominal
+  relative time.
+  ([\#3168](https://github.com/pharmaverse/admiral/issues/3168))
+
 - [`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/main/reference/create_single_dose_dataset.md)
   now issues an informative error if the `DOSE_WINDOW` column of
   `lookup_table` contains unsupported or missing values for the dose
@@ -132,6 +141,15 @@
   ([\#3221](https://github.com/pharmaverse/admiral/issues/3221))
 
 ### Breaking Changes
+
+- The `set_values_to_na` argument of the experimental function
+  [`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_nfrlt.md)
+  was removed without a deprecation cycle because its functionality is
+  covered by the new `special_values` argument. Use
+  `special_values = list(nfrlt_special(condition = <condition>, value = NA_real_))`
+  instead, together with `keep_unit_for_special = FALSE` to also set the
+  unit variable to `NA`.
+  ([\#3168](https://github.com/pharmaverse/admiral/issues/3168))
 
 - [`compute_qual_imputation()`](https:/pharmaverse.github.io/admiral/main/reference/compute_qual_imputation.md)
   now requires qualified results to match `^[<>]=?[0-9]+[.]?[0-9]*$`.

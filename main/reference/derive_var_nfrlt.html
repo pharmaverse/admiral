@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <a class="navbar-brand me-2" href="../index.html">admiral</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0.9032</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0.9033</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,7 +126,8 @@ day-based offset. Optionally creates a corresponding unit variable.</p>
 <span>  first_dose_day <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  treatment_duration <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  range_method <span class="op">=</span> <span class="st">"midpoint"</span>,</span>
-<span>  set_values_to_na <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  special_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  keep_unit_for_special <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -267,17 +268,36 @@ with start returns 0, with end returns 6.</p>
 </dl></dd>
 
 
-<dt id="arg-set-values-to-na">set_values_to_na<a class="anchor" aria-label="anchor" href="#arg-set-values-to-na"></a></dt>
-<dd><p>An optional condition that marks derived NFRLT
-values as <code>NA</code>. For example, <code>set_values_to_na = VISIT == "UNSCHEDULED"</code>
-will set NFRLT to <code>NA</code> for all unscheduled visits. Can use any variables
-in the dataset. When <code>new_var_unit</code> is specified, the unit variable will
-also be set to <code>NA</code> for these records.</p>
+<dt id="arg-special-values">special_values<a class="anchor" aria-label="anchor" href="#arg-special-values"></a></dt>
+<dd><p>Special values to assign</p>
+<p>A list of <code><a href="nfrlt_special.html">nfrlt_special()</a></code> objects. For records where the <code>condition</code> of
+an object is <code>TRUE</code>, the new variable is set to the <code>value</code> of the object
+instead of the derived nominal time, e.g., <code>99998</code> for unscheduled visits.
+No visit day, timepoint, treatment duration, or unit conversion is applied
+to these values. If a record fulfills the conditions of more than one
+object, the first object in the list is used. To set the new variable to
+<code>NA</code> for certain records, use <code>value = NA_real_</code>.</p>
 <dl><dt>Permitted values</dt>
-<dd><p>Condition (optional)</p></dd>
+<dd><p>a list of <code><a href="nfrlt_special.html">nfrlt_special()</a></code> objects</p></dd>
 
 <dt>Default value</dt>
 <dd><p><code>NULL</code></p></dd>
+
+
+</dl></dd>
+
+
+<dt id="arg-keep-unit-for-special">keep_unit_for_special<a class="anchor" aria-label="anchor" href="#arg-keep-unit-for-special"></a></dt>
+<dd><p>Populate the unit variable for special values?</p>
+<p>If set to <code>TRUE</code>, the unit variable (<code>new_var_unit</code>) is set to <code>out_unit</code>
+for records which got a special value (see <code>special_values</code>). If set to
+<code>FALSE</code>, it is set to <code>NA</code> for these records. The argument is ignored if
+<code>new_var_unit</code> or <code>special_values</code> is not specified.</p>
+<dl><dt>Permitted values</dt>
+<dd><p><code>TRUE</code>, <code>FALSE</code></p></dd>
+
+<dt>Default value</dt>
+<dd><p><code>TRUE</code></p></dd>
 
 
 </dl></dd>
@@ -338,8 +358,8 @@ instantaneous absorption</p></li>
 hours (scalar) or as a variable name containing duration per record</p></li>
 <li><p><strong>Exposure records (EX)</strong>: Can be called without <code>tpt_var</code> to derive
 NFRLT based only on visit day</p></li>
-<li><p><strong>Unscheduled visits</strong>: Use <code>set_values_to_na</code> to set NFRLT to <code>NA</code> for
-unscheduled or early discontinuation visits</p></li>
+<li><p><strong>Unscheduled visits</strong>: Use <code>special_values</code> to set NFRLT to <code>NA</code> or
+to a special value for unscheduled or early discontinuation visits</p></li>
 <li><p><strong>Variable treatment durations</strong>: Use a variable name (e.g., <code>EXDUR</code>)
 when different subjects or visits have different treatment durations</p></li>
 <li><p><strong>Hours output</strong>: Use <code>out_unit = "hours"</code> (default) for variables like
@@ -364,13 +384,15 @@ dosing occurs on Day 3, a "24H Post-dose" sample taken on Day 4 should
 have <code>visit_day = 4</code>.</p></li>
 <li><p>For crossover studies, consider deriving NFRLT separately per period</p></li>
 <li><p><code>NA</code> values in <code>visit_day</code> will automatically result in <code>NA</code> for NFRLT
-(no need to use <code>set_values_to_na</code> for this case)</p></li>
+(no need to use <code>special_values</code> for this case)</p></li>
 <li><p><code>NA</code> values in <code>tpt_var</code> will result in <code>NA</code> for NFRLT</p></li>
 <li><p><code>NA</code> values in the <code>treatment_duration</code> variable (if using a variable)
 will result in <code>NA</code> for NFRLT for those records</p></li>
-<li><p>Use <code>set_values_to_na</code> when you need to set NFRLT to <code>NA</code> based on other
-variables (e.g., <code>VISIT == "UNSCHEDULED"</code>), especially when <code>visit_day</code>
-is populated but should not be used for the NFRLT calculation</p></li>
+<li><p>Use <code>special_values</code> with <code>value = NA_real_</code> when you need to set NFRLT to
+<code>NA</code> based on other variables (e.g., <code>VISIT == "UNSCHEDULED"</code>),
+especially when <code>visit_day</code> is populated but should not be used for the
+NFRLT calculation. Set <code>keep_unit_for_special = FALSE</code> to also set the
+unit variable to <code>NA</code> for these records.</p></li>
 <li><p>If <code>tpt_var</code> is not provided or doesn't exist in the dataset, timepoint
 contribution is assumed to be 0 hours</p></li>
 <li><p>When using non-hour units, timepoint contributions are still calculated
@@ -380,18 +402,23 @@ is converted to the specified unit</p></li>
 <code>out_unit</code>, preserving case and format</p></li>
 </ul><p><strong>Setting Special Values:</strong></p>
 <p>If you need to set NFRLT to a specific value (e.g., 99999) for certain
-visits instead of <code>NA</code>, use <code>set_values_to_na</code> first to set them to <code>NA</code>,
-then use a subsequent <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code> call to replace those <code>NA</code> values:</p>
+visits instead of the derived nominal time, use <code>special_values</code>:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="va">dataset</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
 <span>    <span class="va">...</span>,</span>
-<span>    set_values_to_na <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>NFRLT <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">NFRLT</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span>, <span class="fl">99999</span>, <span class="va">NFRLT</span><span class="op">)</span><span class="op">)</span></span></code></pre><p></p></div>
+<span>    special_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span>, value <span class="op">=</span> <span class="fl">99998</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"END OF STUDY"</span>, value <span class="op">=</span> <span class="fl">99999</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre><p></p></div>
+<p>The special values are used as provided, i.e., they are not converted to
+<code>out_unit</code>. Whether the unit variable is populated for these records is
+controlled by <code>keep_unit_for_special</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="convert_xxtpt_to_hours.html">convert_xxtpt_to_hours()</a></code>, <code><a href="derive_vars_duration.html">derive_vars_duration()</a></code></p>
+    <div class="dont-index"><p><code><a href="convert_xxtpt_to_hours.html">convert_xxtpt_to_hours()</a></code>, <code><a href="derive_vars_duration.html">derive_vars_duration()</a></code>,
+<code><a href="nfrlt_special.html">nfrlt_special()</a></code></p>
 <p>BDS-Findings Functions that returns variable appended to dataset:
 <code><a href="derive_var_analysis_ratio.html">derive_var_analysis_ratio()</a></code>,
 <code><a href="derive_var_anrind.html">derive_var_anrind()</a></code>,
@@ -804,16 +831,17 @@ then use a subsequent <code><a href="https://dplyr.tidyverse.org/reference/mutat
 <span><span class="co">#&gt; 3 001          15   336 HOURS      14 days          2 weeks  </span></span></code></pre><p></p></div>
 </div>
 <div class="section">
-<h3 id="unscheduled-visits">Unscheduled visits<a class="anchor" aria-label="anchor" href="#unscheduled-visits"></a></h3>
+<h3 id="unscheduled-and-early-discontinuation-visits">Unscheduled and early discontinuation visits<a class="anchor" aria-label="anchor" href="#unscheduled-and-early-discontinuation-visits"></a></h3>
 
 
-<p>Setting NFRLT to NA for unscheduled visits</p>
+<p>Setting NFRLT and the unit variable to NA for unscheduled and study
+drug early discontinuation visits</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="va">adpc_unsched</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">USUBJID</span>, <span class="op">~</span><span class="va">VISITDY</span>, <span class="op">~</span><span class="va">VISIT</span>,        <span class="op">~</span><span class="va">PCTPT</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,     <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,     <span class="st">"2H Post-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"UNSCHEDULED"</span>, <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"UNSCHEDULED"</span>, <span class="st">"2H Post-dose"</span></span>
+<span>  <span class="op">~</span><span class="va">USUBJID</span>, <span class="op">~</span><span class="va">VISITDY</span>, <span class="op">~</span><span class="va">VISIT</span>,                             <span class="op">~</span><span class="va">PCTPT</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,                          <span class="st">"Pre-dose"</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,                          <span class="st">"2H Post-dose"</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">999</span>,      <span class="st">"UNSCHEDULED"</span>,                      <span class="st">"Pre-dose"</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">998</span>,      <span class="st">"STUDY DRUG EARLY DISCONTINUATION"</span>, <span class="st">"Pre-dose"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
@@ -822,109 +850,83 @@ then use a subsequent <code><a href="https://dplyr.tidyverse.org/reference/mutat
 <span>  new_var_unit <span class="op">=</span> <span class="va">FRLTU</span>,</span>
 <span>  tpt_var <span class="op">=</span> <span class="va">PCTPT</span>,</span>
 <span>  visit_day <span class="op">=</span> <span class="va">VISITDY</span>,</span>
-<span>  set_values_to_na <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span></span>
+<span>  special_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span></span>
+<span>      condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UNSCHEDULED"</span>, <span class="st">"STUDY DRUG EARLY DISCONTINUATION"</span><span class="op">)</span>,</span>
+<span>      value <span class="op">=</span> <span class="cn">NA_real_</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  keep_unit_for_special <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; # An admiral dataset</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
-<span><span class="co">#&gt;   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 001           1 VISIT 1     Pre-dose         0 HOURS</span></span>
-<span><span class="co">#&gt; 2 001           1 VISIT 1     2H Post-dose     2 HOURS</span></span>
-<span><span class="co">#&gt; 3 001          NA UNSCHEDULED Pre-dose        NA &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 4 001          NA UNSCHEDULED 2H Post-dose    NA &lt;NA&gt; </span></span></code></pre><p></p></div>
-</div>
-<div class="section">
-<h3 id="early-discontinuation-visits">Early discontinuation visits<a class="anchor" aria-label="anchor" href="#early-discontinuation-visits"></a></h3>
-
-
-<p>Handling study drug early discontinuation</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="va">adpc_disc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">USUBJID</span>, <span class="op">~</span><span class="va">VISITDY</span>, <span class="op">~</span><span class="va">VISIT</span>,                              <span class="op">~</span><span class="va">PCTPT</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,                           <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,                           <span class="st">"2H Post-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"STUDY DRUG EARLY DISCONTINUATION"</span>,  <span class="st">"Pre-dose"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
-<span>  <span class="va">adpc_disc</span>,</span>
-<span>  new_var <span class="op">=</span> <span class="va">NFRLT</span>,</span>
-<span>  new_var_unit <span class="op">=</span> <span class="va">FRLTU</span>,</span>
-<span>  tpt_var <span class="op">=</span> <span class="va">PCTPT</span>,</span>
-<span>  visit_day <span class="op">=</span> <span class="va">VISITDY</span>,</span>
-<span>  set_values_to_na <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"STUDY DRUG EARLY DISCONTINUATION"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # An admiral dataset</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
 <span><span class="co">#&gt;   USUBJID VISITDY VISIT                            PCTPT        NFRLT FRLTU</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;                            &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;</span></span>
 <span><span class="co">#&gt; 1 001           1 VISIT 1                          Pre-dose         0 HOURS</span></span>
 <span><span class="co">#&gt; 2 001           1 VISIT 1                          2H Post-dose     2 HOURS</span></span>
-<span><span class="co">#&gt; 3 001          NA STUDY DRUG EARLY DISCONTINUATION Pre-dose        NA &lt;NA&gt; </span></span></code></pre><p></p></div>
+<span><span class="co">#&gt; 3 001         999 UNSCHEDULED                      Pre-dose        NA &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 4 001         998 STUDY DRUG EARLY DISCONTINUATION Pre-dose        NA &lt;NA&gt; </span></span></code></pre><p></p></div>
 </div>
 <div class="section">
-<h3 id="multiple-exclusion-criteria">Multiple exclusion criteria<a class="anchor" aria-label="anchor" href="#multiple-exclusion-criteria"></a></h3>
+<h3 id="setting-special-values">Setting special values<a class="anchor" aria-label="anchor" href="#setting-special-values"></a></h3>
 
 
-<p>Excluding multiple visit types</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="va">adpc_multi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">USUBJID</span>, <span class="op">~</span><span class="va">VISITDY</span>, <span class="op">~</span><span class="va">VISIT</span>,                              <span class="op">~</span><span class="va">PCTPT</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,                           <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"UNSCHEDULED"</span>,                       <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"STUDY DRUG EARLY DISCONTINUATION"</span>,  <span class="st">"Pre-dose"</span></span>
+<p>Using <code>special_values</code> to set NFRLT to 99998 for unscheduled visits
+and to 99999 for end of study visits. The timepoint is not considered for
+these records.</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="va">adpc_special</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">USUBJID</span>, <span class="op">~</span><span class="va">VISITDY</span>, <span class="op">~</span><span class="va">VISIT</span>,          <span class="op">~</span><span class="va">PCTPT</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"CYCLE 1 DAY 1"</span>, <span class="st">"Pre-dose"</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"CYCLE 1 DAY 1"</span>, <span class="st">"2H Post-dose"</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">999</span>,      <span class="st">"UNSCHEDULED"</span>,   <span class="st">"Post-dose"</span>,</span>
+<span>  <span class="st">"001"</span>,    <span class="fl">998</span>,      <span class="st">"END OF STUDY"</span>,  <span class="st">"Post-dose"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
-<span>  <span class="va">adpc_multi</span>,</span>
+<span>  <span class="va">adpc_special</span>,</span>
 <span>  new_var <span class="op">=</span> <span class="va">NFRLT</span>,</span>
 <span>  new_var_unit <span class="op">=</span> <span class="va">FRLTU</span>,</span>
 <span>  tpt_var <span class="op">=</span> <span class="va">PCTPT</span>,</span>
 <span>  visit_day <span class="op">=</span> <span class="va">VISITDY</span>,</span>
-<span>  set_values_to_na <span class="op">=</span> <span class="va">VISIT</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"UNSCHEDULED"</span>,</span>
-<span>    <span class="st">"STUDY DRUG EARLY DISCONTINUATION"</span></span>
+<span>  special_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span>, value <span class="op">=</span> <span class="fl">99998</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"END OF STUDY"</span>, value <span class="op">=</span> <span class="fl">99999</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; # An admiral dataset</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
-<span><span class="co">#&gt;   USUBJID VISITDY VISIT                            PCTPT    NFRLT FRLTU</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;                            &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 001           1 VISIT 1                          Pre-dose     0 HOURS</span></span>
-<span><span class="co">#&gt; 2 001          NA UNSCHEDULED                      Pre-dose    NA &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 3 001          NA STUDY DRUG EARLY DISCONTINUATION Pre-dose    NA &lt;NA&gt; </span></span></code></pre><p></p></div>
-</div>
-<div class="section">
-<h3 id="setting-special-values-instead-of-na">Setting special values instead of NA<a class="anchor" aria-label="anchor" href="#setting-special-values-instead-of-na"></a></h3>
-
-
-<p>Using mutate to set NFRLT to 99999 for unscheduled visits</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="va">adpc_unsched_value</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">USUBJID</span>, <span class="op">~</span><span class="va">VISITDY</span>, <span class="op">~</span><span class="va">VISIT</span>,        <span class="op">~</span><span class="va">PCTPT</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,     <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="fl">1</span>,        <span class="st">"VISIT 1"</span>,     <span class="st">"2H Post-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"UNSCHEDULED"</span>, <span class="st">"Pre-dose"</span>,</span>
-<span>  <span class="st">"001"</span>,    <span class="cn">NA_real_</span>, <span class="st">"UNSCHEDULED"</span>, <span class="st">"2H Post-dose"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">adpc_unsched_value</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
-<span>    new_var <span class="op">=</span> <span class="va">NFRLT</span>,</span>
-<span>    new_var_unit <span class="op">=</span> <span class="va">FRLTU</span>,</span>
-<span>    tpt_var <span class="op">=</span> <span class="va">PCTPT</span>,</span>
-<span>    visit_day <span class="op">=</span> <span class="va">VISITDY</span>,</span>
-<span>    set_values_to_na <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    NFRLT <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">NFRLT</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span>, <span class="fl">99999</span>, <span class="va">NFRLT</span><span class="op">)</span>,</span>
-<span>    FRLTU <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">FRLTU</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span>, <span class="cn">NA_character_</span>, <span class="va">FRLTU</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; # An admiral dataset</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
-<span><span class="co">#&gt;   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 001           1 VISIT 1     Pre-dose         0 HOURS</span></span>
-<span><span class="co">#&gt; 2 001           1 VISIT 1     2H Post-dose     2 HOURS</span></span>
-<span><span class="co">#&gt; 3 001          NA UNSCHEDULED Pre-dose     99999 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 4 001          NA UNSCHEDULED 2H Post-dose 99999 &lt;NA&gt; </span></span></code></pre><p></p></div>
+<span><span class="co">#&gt;   USUBJID VISITDY VISIT         PCTPT        NFRLT FRLTU</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 001           1 CYCLE 1 DAY 1 Pre-dose         0 HOURS</span></span>
+<span><span class="co">#&gt; 2 001           1 CYCLE 1 DAY 1 2H Post-dose     2 HOURS</span></span>
+<span><span class="co">#&gt; 3 001         999 UNSCHEDULED   Post-dose    99998 HOURS</span></span>
+<span><span class="co">#&gt; 4 001         998 END OF STUDY  Post-dose    99999 HOURS</span></span></code></pre><p></p></div>
+</div>
+<div class="section">
+<h3 id="special-values-without-unit">Special values without unit<a class="anchor" aria-label="anchor" href="#special-values-without-unit"></a></h3>
+
+
+<p>Setting the unit variable to <code>NA</code> for special values</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
+<span>  <span class="va">adpc_special</span>,</span>
+<span>  new_var <span class="op">=</span> <span class="va">NFRLT</span>,</span>
+<span>  new_var_unit <span class="op">=</span> <span class="va">FRLTU</span>,</span>
+<span>  tpt_var <span class="op">=</span> <span class="va">PCTPT</span>,</span>
+<span>  visit_day <span class="op">=</span> <span class="va">VISITDY</span>,</span>
+<span>  special_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"UNSCHEDULED"</span>, value <span class="op">=</span> <span class="fl">99998</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="va">VISIT</span> <span class="op">==</span> <span class="st">"END OF STUDY"</span>, value <span class="op">=</span> <span class="fl">99999</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  keep_unit_for_special <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; # An admiral dataset</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
+<span><span class="co">#&gt;   USUBJID VISITDY VISIT         PCTPT        NFRLT FRLTU</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 001           1 CYCLE 1 DAY 1 Pre-dose         0 HOURS</span></span>
+<span><span class="co">#&gt; 2 001           1 CYCLE 1 DAY 1 2H Post-dose     2 HOURS</span></span>
+<span><span class="co">#&gt; 3 001         999 UNSCHEDULED   Post-dose    99998 &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 4 001         998 END OF STUDY  Post-dose    99999 &lt;NA&gt; </span></span></code></pre><p></p></div>
 </div>
 <div class="section">
 <h3 id="custom-range-method">Custom range method<a class="anchor" aria-label="anchor" href="#custom-range-method"></a></h3>

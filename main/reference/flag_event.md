@@ -81,5 +81,6 @@ Source Objects:
 [`event()`](https:/pharmaverse.github.io/admiral/main/reference/event.md),
 [`event_joined()`](https:/pharmaverse.github.io/admiral/main/reference/event_joined.md),
 [`event_source()`](https:/pharmaverse.github.io/admiral/main/reference/event_source.md),
+[`nfrlt_special()`](https:/pharmaverse.github.io/admiral/main/reference/nfrlt_special.md),
 [`query()`](https:/pharmaverse.github.io/admiral/main/reference/query.md),
 [`tte_source()`](https:/pharmaverse.github.io/admiral/main/reference/tte_source.md)

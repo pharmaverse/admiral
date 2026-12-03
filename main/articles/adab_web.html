@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <a class="navbar-brand me-2" href="../index.html">admiral</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0.9032</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0.9033</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -341,8 +341,8 @@ time. User would add custom code for this.</p>
 <span>    AVISITN <span class="op">=</span> <span class="va">VISITNUM</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Assign nominal time to NFRLT in DAYS</span></span>
-<span>  <span class="co"># Special visits can be set to NA then can add more code to assign custom values</span></span>
-<span>  <span class="co">#   (i.e. UNSCHEDULED to 99999, etc.)</span></span>
+<span>  <span class="co"># Special visits are assigned custom values (the first matching condition is</span></span>
+<span>  <span class="co">#   used). The unit variable is not populated for these records.</span></span>
 <span>  <span class="fu"><a href="../reference/derive_var_nfrlt.html">derive_var_nfrlt</a></span><span class="op">(</span></span>
 <span>    new_var <span class="op">=</span> <span class="va">NFRLT</span>,</span>
 <span>    new_var_unit <span class="op">=</span> <span class="va">FRLTU</span>,</span>
@@ -350,14 +350,11 @@ time. User would add custom code for this.</p>
 <span>    tpt_var <span class="op">=</span> <span class="va">ISTPT</span>,</span>
 <span>    visit_day <span class="op">=</span> <span class="va">VISITDY</span>,</span>
 <span>    treatment_duration <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>    set_values_to_na <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="va">VISIT</span><span class="op">)</span>, <span class="st">"UNSCHED"</span><span class="op">)</span> <span class="op">|</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="va">VISIT</span><span class="op">)</span>, <span class="st">"TREATMENT DISC"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    NFRLT <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="va">VISIT</span><span class="op">)</span>, <span class="st">"TREATMENT DISC"</span><span class="op">)</span> <span class="op">~</span> <span class="fl">99997</span>,</span>
-<span>      <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="va">VISIT</span><span class="op">)</span>, <span class="st">"UNSCHED"</span><span class="op">)</span> <span class="op">~</span> <span class="fl">99999</span>,</span>
-<span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="va">NFRLT</span></span>
-<span>    <span class="op">)</span></span>
+<span>    special_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="va">VISIT</span><span class="op">)</span>, <span class="st">"TREATMENT DISC"</span><span class="op">)</span>, value <span class="op">=</span> <span class="fl">99997</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="../reference/nfrlt_special.html">nfrlt_special</a></span><span class="op">(</span>condition <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="va">VISIT</span><span class="op">)</span>, <span class="st">"UNSCHED"</span><span class="op">)</span>, value <span class="op">=</span> <span class="fl">99999</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    keep_unit_for_special <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Join ADSL with is (need TRTSDT for ADY derivation)</span></span>
 <span>  <span class="fu"><a href="../reference/derive_vars_merged.html">derive_vars_merged</a></span><span class="op">(</span></span>
