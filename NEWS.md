@@ -63,7 +63,7 @@ criteria combined). Previously records could be graded using another `FILTER`'s 
 - In `dose_freq_lookup`, `DOSE_COUNT` for `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"`
 is now the number of doses per hour (e.g., `5 / 24`). Previously it was the number of
 hours between doses (e.g., `24 / 5`), so `create_single_dose_dataset()` created 116
-records for one day of `"5 TIMES PER DAY"`.
+records for one day of `"5 TIMES PER DAY"`. (#3233)
 
 ## Breaking Changes
 
