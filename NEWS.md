@@ -85,6 +85,9 @@ were also fixed so that subjects aged exactly 14 are graded. (#3219)
 when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
 criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
 
+- The "Lab Grading", "Creating Questionnaire ADaMs", "Creating a PK NCA or Population PK ADaM"
+ and "Hy's Law Implementation" articles are now web-only. (#3230)
+
 ## Breaking Changes
 
 - The `set_values_to_na` argument of the experimental function `derive_var_nfrlt()`

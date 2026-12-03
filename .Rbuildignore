@@ -6,6 +6,7 @@
 ^_pkgdown\.yml$
 ^.github$
 ^.lintr.R$
+^.claude$
 ^docs$
 ^Meta$
 ^codecov\.yml$
@@ -15,6 +16,7 @@
 ^vignettes/faq\.Rmd$
 ^LICENSE\.md$
 ^\.github$
+^CLAUDE\.md$
 ^admiral\.Rcheck$
 ^admiral.*\.tar\.gz$
 ^admiral.*\.tgz$

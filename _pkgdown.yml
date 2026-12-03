@@ -281,13 +281,13 @@ navbar:
       - text: Creating a BDS Time-to-Event ADaM
         href: articles/bds_tte.html
       - text: Creating Questionnaire ADaMs
-        href: articles/questionnaires.html
+        href: articles/questionnaires_web.html
       - text: Creating a PK NCA or Population PK ADaM
-        href: articles/pk_adnca.html
+        href: articles/pk_adnca_web.html
       - text: Creating an Antidrug Antibody ADaM
         href: articles/adab_web.html
       - text: Hy's Law Implementation
-        href: articles/hys_law.html
+        href: articles/hys_law_web.html
       - text: -------
       - text: "Special Topics Guides"
       - text: Date and Time Imputation
@@ -299,7 +299,7 @@ navbar:
       - text: Queries Dataset Documentation
         href: articles/queries_dataset.html
       - text: Lab Grading
-        href: articles/lab_grading.html
+        href: articles/lab_grading_web.html
       - text: Estimands
         href: articles/estimands_web.html
       - text: Summarizing ADaM Datasets
