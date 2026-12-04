@@ -178,7 +178,7 @@ if \code{intensity} at treatment start < \code{intensity} and \code{start_date} 
 
 The behavior of \code{derive_var_trtemfl()} is aligned with the proposed
 treatment-emergent AE assignment in the following
-\href{https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf}{PHUSE White Paper}.
+\href{https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf}{PHUSE White Paper}.
 See the final example in the examples section below.
 }
 \seealso{
@@ -409,7 +409,7 @@ derive_var_trtemfl(
 
 Here we present more cases (some new, some similar to the examples above)
 which are aligned one-to-one with the scenarios in the
-\href{https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf}{PHUSE White Paper}
+\href{https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf}{PHUSE White Paper}
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{adae3 <- tribble(
   ~USUBJID, ~TRTSDTM, ~TRTEDTM, ~ASTDTM, ~AENDTM, ~AEITOXGR, ~AETOXGR,
