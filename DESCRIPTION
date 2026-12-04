@@ -35,7 +35,7 @@ BugReports: https://github.com/pharmaverse/admiral/issues
 Depends:
     R (>= 4.1)
 Imports:
-    admiraldev (>= 1.6.0),
+    admiraldev (>= 1.6.1),
     cli (>= 3.6.2),
     dplyr (>= 1.2.0),
     hms (>= 0.5.3),
