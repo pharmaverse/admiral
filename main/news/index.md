@@ -140,6 +140,12 @@
   another `FILTER`’s criteria.
   ([\#3221](https://github.com/pharmaverse/admiral/issues/3221))
 
+- Fixed issue in
+  [`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/main/reference/create_single_dose_dataset.md)
+  to ensure correct number of records is created in the
+  `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"` cases.
+  ([\#3233](https://github.com/pharmaverse/admiral/issues/3233))
+
 ### Breaking Changes
 
 - The `set_values_to_na` argument of the experimental function
