@@ -184,9 +184,8 @@ summary(advs)
 #> ✔ Checks passed: every parameter has AVAL or AVALC populated
 ```
 
-See [Summarizing ADaM
-Datasets](https:/pharmaverse.github.io/admiral/3234_1_point_6_release/articles/admiral_df_web.md)
-for more on what the summary reports and how to make the most of it.
+See the “Summarizing ADaM Datasets” User Guide for more on what the
+summary reports and how to make the most of it.
 
 **Note:** For the users’ convenience,
 [admiral](https://pharmaverse.github.io/admiral/) actually provides
@@ -357,9 +356,7 @@ reports the subjects, records, and parameters (or other content,
 depending on the type of dataset) and runs some quick checks, e.g.
 whether there is one record per key variable combination (if the keys
 are supplied). The templates do this before saving the final dataset.
-See [Summarizing ADaM
-Datasets](https:/pharmaverse.github.io/admiral/3234_1_point_6_release/articles/admiral_df_web.md)
-for details.
+See the “Summarizing ADaM Datasets” User Guide for details.
 
 ## Support
 

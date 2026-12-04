@@ -240,10 +240,9 @@ assignments and then combined. Calling
 [`summary()`](https:/pharmaverse.github.io/admiral/3234_1_point_6_release/reference/summary.admiral_df.md)
 on the combined dataset gives a quick overview of the parameters
 created, with their record and subject counts and the range of `AVAL`
-(see [Summarizing ADaM
-Datasets](https:/pharmaverse.github.io/admiral/3234_1_point_6_release/articles/admiral_df_web.md)
-for details). Parameters such as `ADJ`, whose result is in `AVALC`, show
-all `AVAL` values as missing:
+(see the “Summarizing ADaM Datasets” User Guide for details). Parameters
+such as `ADJ`, whose result is in `AVALC`, show all `AVAL` values as
+missing:
 
 ``` r
 adex_durd <- adex %>%

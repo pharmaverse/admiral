@@ -562,9 +562,8 @@ summary(advs)
 #>   baseline record per USUBJID, PARAMCD, BASETYPE
 ```
 
-See [Summarizing ADaM
-Datasets](https:/pharmaverse.github.io/admiral/3234_1_point_6_release/articles/admiral_df_web.md)
-for more on what the summary reports.
+See the “Summarizing ADaM Datasets” User Guide for more on what the
+summary reports.
 
 Lastly, the `BASE`, and `BNRIND` columns can be derived using the
 [admiral](https://pharmaverse.github.io/admiral/) function
