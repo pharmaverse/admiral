@@ -85,6 +85,9 @@ were also fixed so that subjects aged exactly 14 are graded. (#3219)
 when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
 criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
 
+- Fixed issue in `create_single_dose_dataset()` to ensure correct number of records is 
+created in the `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"` cases. (#3233)
+
 ## Breaking Changes
 
 - The `set_values_to_na` argument of the experimental function `derive_var_nfrlt()`

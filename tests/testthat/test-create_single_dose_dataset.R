@@ -481,3 +481,42 @@ test_that("create_single_dose_dataset Test 14: Unused unsupported DOSE_WINDOW is
 
   expect_equal(nrow(actual_output), 3L)
 })
+
+## Test 15: Works as expected for # TIMES PER DAY cases ----
+test_that("create_single_dose_dataset Test 15: Works as expected for # TIMES PER DAY cases", {
+  input <- tibble::tribble(
+    ~STUDYID, ~USUBJID, ~EXDOSFRQ, ~ASTDT, ~ASTDTM, ~AENDT, ~AENDTM,
+    "STUDY01", "P01", "6 TIMES PER DAY", ymd("2021-01-01"), ymd_hms("2021-01-01 00:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 20:00:00")
+  )
+  expected_output <- tibble::tribble(
+    ~STUDYID, ~USUBJID, ~EXDOSFRQ, ~ASTDT, ~ASTDTM, ~AENDT, ~AENDTM,
+    "STUDY01", "P01", "ONCE", ymd("2021-01-01"), ymd_hms("2021-01-01 00:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 00:00:00"),
+    "STUDY01", "P01", "ONCE", ymd("2021-01-01"), ymd_hms("2021-01-01 04:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 04:00:00"),
+    "STUDY01", "P01", "ONCE", ymd("2021-01-01"), ymd_hms("2021-01-01 08:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 08:00:00"),
+    "STUDY01", "P01", "ONCE", ymd("2021-01-01"), ymd_hms("2021-01-01 12:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 12:00:00"),
+    "STUDY01", "P01", "ONCE", ymd("2021-01-01"), ymd_hms("2021-01-01 16:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 16:00:00"),
+    "STUDY01", "P01", "ONCE", ymd("2021-01-01"), ymd_hms("2021-01-01 20:00:00"),
+    ymd("2021-01-01"), ymd_hms("2021-01-01 20:00:00")
+  )
+
+  expect_dfs_equal(
+    create_single_dose_dataset(
+      dataset = input,
+      start_date = ASTDT,
+      start_datetime = ASTDTM,
+      end_date = AENDT,
+      end_datetime = AENDTM,
+      keep_source_vars = exprs(
+        !!!get_admiral_option("subject_keys"), EXDOSFRQ, ASTDT, ASTDTM, AENDT, AENDTM
+      )
+    ),
+    expected_output,
+    keys = "ASTDTM"
+  )
+})
