@@ -342,6 +342,7 @@ derive_vars_dt(
   new_vars_prefix = "AST",
   dtc = MHSTDTC
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 2
 #>   MHSTDTC               ASTDT     
 #>   <chr>                 <date>    
@@ -368,6 +369,7 @@ on the date.
   highest_imputation = "M",
   date_imputation = "first"
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 3
 #>   MHSTDTC               ASTDT      ASTDTF
 #>   <chr>                 <date>     <chr> 
@@ -392,6 +394,7 @@ the day for \code{"2020-02"}.
   highest_imputation = "D",
   date_imputation = "10"
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 3
 #>   MHSTDTC               ASTDT      ASTDTF
 #>   <chr>                 <date>     <chr> 
@@ -425,6 +428,7 @@ derive_vars_dt(
   highest_imputation = "M",
   date_imputation = "last"
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 3
 #>   QSDTC                 ADT        ADTF 
 #>   <chr>                 <date>     <chr>
@@ -464,6 +468,7 @@ derive_vars_dt(
   date_imputation = "mid",
   flag_imputation = "none"
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 2
 #>   EXSTDTC               TRTSDT    
 #>   <chr>                 <date>    
@@ -487,6 +492,7 @@ imputation of the record with \code{"2019-02"}.
   highest_imputation = "M",
   date_imputation = "04-06"
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 3
 #>   MHSTDTC               ASTDT      ASTDTF
 #>   <chr>                 <date>     <chr> 
@@ -530,6 +536,7 @@ derive_vars_dt(
   date_imputation = "first",
   min_dates = exprs(TRTSDTM)
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 5
 #>    case AESTDTC TRTSDTM             ASTDT      ASTDTF
 #>   <dbl> <chr>   <dttm>              <date>     <chr> 
@@ -570,6 +577,7 @@ derive_vars_dt(
   min_dates = exprs(TRTSDTM),
   max_dates_strict = exprs(AENDT)
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 6
 #>    case AESTDTC AENDT      TRTSDTM             ASTDT      ASTDTF
 #>   <dbl> <chr>   <date>     <dttm>              <date>     <chr> 
@@ -611,6 +619,7 @@ derive_vars_dt(
   date_imputation = "last",
   max_dates = exprs(TRTEDTM)
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 5
 #>    case AESTDTC TRTEDTM             ASTDT      ASTDTF
 #>   <dbl> <chr>   <dttm>              <date>     <chr> 
@@ -633,6 +642,7 @@ For example, \code{"2019---07"}, will be displayed as \code{"2019-06-07"} rather
   date_imputation = "mid",
   preserve = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 7 × 3
 #>   MHSTDTC               ASTDT      ASTDTF
 #>   <chr>                 <date>     <chr> 
@@ -667,6 +677,7 @@ derive_vars_dt(
   date_imputation = "30",
   check_date_type = "warning"
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 3
 #>   MHSTDTC    ASTDT      ASTDTF
 #>   <chr>      <date>     <chr> 

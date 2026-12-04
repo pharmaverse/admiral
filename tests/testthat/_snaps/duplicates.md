@@ -5,6 +5,7 @@
     Message
       Duplicate records with respect to `USUBJID`.
     Output
+      # An admiral dataset
       # A tibble: 4 x 3
         USUBJID COUNTRY  AAGE
       * <chr>   <chr>   <dbl>

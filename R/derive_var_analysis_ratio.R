@@ -67,6 +67,8 @@ derive_var_analysis_ratio <- function(dataset,
                                       numer_var,
                                       denom_var,
                                       new_var = NULL) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   numer_var <- assert_symbol(enexpr(numer_var))
   denom_var <- assert_symbol(enexpr(denom_var))
 
@@ -83,5 +85,5 @@ derive_var_analysis_ratio <- function(dataset,
         !!numer_var / !!denom_var
       )
     )
-  new_admiral_df(dataset)
+  new_admiral_df(dataset, metadata_from = dataset_orig)
 }

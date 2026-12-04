@@ -206,5 +206,5 @@ derive_param_exist_flag <- function(dataset = NULL,
 
   # Create output dataset
   bind_rows(dataset, new_obs) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

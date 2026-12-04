@@ -8,7 +8,8 @@ admiral_df(
   dataset,
   dataset_keys = NULL,
   dataset_name = NULL,
-  dataset_class = NULL
+  dataset_class = NULL,
+  metadata_from = NULL
 )
 }
 \arguments{
@@ -57,6 +58,16 @@ classes (device-level, and the device versions of \code{"BDS"}, \code{"TTE"}, an
 \code{"MDTTE"}, \code{"MDOCCDS"}, or \code{NULL}}
 \item{Default value}{\code{NULL}}
 }}
+
+\item{metadata_from}{If not \code{NULL}, the metadata (\code{dataset_keys},
+\code{dataset_name}, \code{dataset_class}) of the specified \code{admiral_df()} object is
+copied to new object. Value specified for the \verb{dataset_*} arguments precede
+the values from \code{metadata_from}.
+
+\describe{
+\item{Permitted values}{a dataset, i.e., a \code{data.frame} or tibble or \code{NULL}}
+\item{Default value}{\code{NULL}}
+}}
 }
 \value{
 \code{dataset} with the \code{admiral_df} class, and the \code{"admiral_dataset_keys"},
@@ -70,9 +81,9 @@ stored by a previous call).
 Tags a data frame with the \code{admiral_df} class and stores its metadata: the
 key variables -- the variables which uniquely identify its records -- the
 dataset name, and the ADaM dataset class. Call it on the finished dataset,
-once it has been derived, e.g. just before summarizing it: the metadata is
-not guaranteed to survive the derivations which build the dataset (see
-Details). The metadata is read back with \code{\link[=get_dataset_keys]{get_dataset_keys()}},
+once it has been derived, e.g. just before summarizing it: \code{{admiral}}
+functions keep the metadata, but some \code{{dplyr}} and \code{{tidyr}} operations drop
+it (see Details). The metadata is read back with \code{\link[=get_dataset_keys]{get_dataset_keys()}},
 \code{\link[=get_dataset_name]{get_dataset_name()}}, and \code{\link[=get_dataset_class]{get_dataset_class()}}.
 
 Called on a dataset which is already an \code{admiral_df}, it updates the
@@ -94,11 +105,15 @@ converts. \code{{admiral}} does not read specification objects itself; to use th
 keys defined in a \code{{metacore}} specification, extract them in the calling
 code, e.g. \code{chr2vars(metacore::get_keys(spec, "ADVS")$variable)}.
 
-All \code{{admiral}} dataset functions tag their output with the \code{admiral_df}
-class, but they do not carry the metadata through. The core \code{{dplyr}} verbs
-(\code{mutate()}, \code{filter()}, \code{arrange()}, \code{select()}, \code{rename()}, \code{slice()},
-\code{distinct()}, joins where \code{dataset} is \code{x}, ...) restore data frame
-attributes, so the metadata survives those. It is \emph{not} preserved by
+\code{{admiral}} functions which modify a dataset, such as the \verb{derive_*()} and
+\verb{filter_*()} functions, return an \code{admiral_df} with the metadata of the
+dataset passed in. Functions which build a new dataset from other inputs,
+such as \code{\link[=create_period_dataset]{create_period_dataset()}}, return an \code{admiral_df} without the
+metadata of their input, as it does not describe their output.
+
+The core \code{{dplyr}} verbs (\code{mutate()}, \code{filter()}, \code{arrange()}, \code{select()},
+\code{rename()}, \code{slice()}, \code{distinct()}, joins where \code{dataset} is \code{x}, ...)
+restore data frame attributes, so the metadata survives those. It is \emph{not} preserved by
 operations which build a new data frame, in particular:
 \itemize{
 \item \code{summarise()},
@@ -119,17 +134,14 @@ The keys are stored as plain variable names, so they are not updated by
 dataset means it has changed since its keys were set.
 }
 \seealso{
-Utilities used within Derivation functions:
-\code{\link[=extract_unit]{extract_unit()}},
+The admiral_df Class:
 \code{\link[=get_dataset_class]{get_dataset_class()}},
 \code{\link[=get_dataset_keys]{get_dataset_keys()}},
 \code{\link[=get_dataset_name]{get_dataset_name()}},
-\code{\link[=get_flagged_records]{get_flagged_records()}},
-\code{\link[=get_not_mapped]{get_not_mapped()}},
-\code{\link[=get_vars_query]{get_vars_query()}}
+\code{\link[=summary.admiral_df]{summary.admiral_df()}}
 }
-\concept{utils_help}
-\keyword{utils_help}
+\concept{admiral_df}
+\keyword{admiral_df}
 \section{Examples}{
 \subsection{Tagging a dataset with its metadata}{
 

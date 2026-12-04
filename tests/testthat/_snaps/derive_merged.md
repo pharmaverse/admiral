@@ -75,6 +75,7 @@
       new_vars = exprs(WEIGHTBL = AVAL), filter_add = AVISIT == "BASELINE",
       relationship = "one-to-one")
     Output
+      # An admiral dataset (class: ADSL (inferred))
       # A tibble: 4 x 5
         USUBJID SEX   COUNTRY STUDYID WEIGHTBL
         <chr>   <chr> <chr>   <chr>      <dbl>
@@ -92,6 +93,7 @@
     Condition
       Warning:
       List of `VSTESTCD` and `VSTEST` not mapped:
+      # An admiral dataset
       # A tibble: 1 x 2
       VSTESTCD VSTEST
       <chr> <chr>
@@ -107,6 +109,7 @@
       check_not_mapped_type = "message")
     Message
       List of `VSTESTCD` and `VSTEST` not mapped:
+      # An admiral dataset
       # A tibble: 1 x 2
       VSTESTCD VSTEST
       <chr> <chr>
@@ -126,6 +129,7 @@
       x This message will turn into a warning at the beginning of 2028.
       i See admiral's deprecation guidance: https://pharmaverse.github.io/admiraldev/dev/articles/programming_strategy.html#deprecation
       List of `VSTESTCD` and `VSTEST` not mapped:
+      # An admiral dataset
       # A tibble: 2 x 2
       VSTESTCD VSTEST
       <chr> <chr>
@@ -134,6 +138,7 @@
       i Run `admiral::get_not_mapped()` to access the full list.
       i If this is acceptable, consider using `check_not_mapped = "none".
     Output
+      # An admiral dataset
       # A tibble: 5 x 8
         USUBJID VSTESTCD VSTEST                   VSORRES VSSEQ STUDYID PARAMCD PARAM 
         <chr>   <chr>    <chr>                      <dbl> <dbl> <chr>   <chr>   <chr> 
@@ -151,6 +156,7 @@
         check_not_mapped_type = "message")
     Message
       List of `VSTESTCD` and `VSTEST` not mapped:
+      # An admiral dataset
       # A tibble: 1 x 2
       VSTESTCD VSTEST
       <chr> <chr>

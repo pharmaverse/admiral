@@ -399,6 +399,8 @@ derive_vars_merged <- function(dataset,
                                check_type = "warning",
                                duplicate_msg = NULL,
                                relationship = NULL) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   filter_add <- assert_filter_cond(enexpr(filter_add), optional = TRUE)
   assert_vars(by_vars)
   by_vars_left <- replace_values_by_names(by_vars)
@@ -538,7 +540,7 @@ derive_vars_merged <- function(dataset,
 
   dataset %>%
     remove_tmp_vars() %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset_orig)
 }
 
 
@@ -714,7 +716,7 @@ derive_var_merged_exist_flag <- function(dataset,
     mode = "last"
   ) %>%
     mutate(!!new_var := if_else(!!new_var == 1, true_value, false_value, missing_value)) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Merge Lookup Table with Source Dataset
@@ -898,7 +900,7 @@ derive_vars_merged_lookup <- function(dataset,
 
   res %>%
     remove_tmp_vars() %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Get list of records not mapped from the lookup table.
@@ -1239,7 +1241,7 @@ derive_vars_merged_summary <- function(dataset,
       )
     }
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Merge Summary Variables
@@ -1360,5 +1362,5 @@ derive_var_merged_summary <- function(dataset,
     filter_add = !!enexpr(filter_add),
     missing_values = missing_values
   ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

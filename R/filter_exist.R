@@ -92,7 +92,7 @@ filter_exist <- function(dataset,
         filter_if(filter_add),
       by = vars2chr(by_vars)
     ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }
 
 #' Returns records that don't fit into existing by groups in a filtered source dataset
@@ -178,5 +178,5 @@ filter_not_exist <- function(dataset,
         filter_if(filter_add),
       by = vars2chr(by_vars)
     ) %>%
-    new_admiral_df()
+    new_admiral_df(metadata_from = dataset)
 }

@@ -186,6 +186,8 @@ derive_var_ontrtfl <- function(dataset,
                                ignore_time_for_ref_end_date = TRUE,
                                filter_pre_timepoint = NULL,
                                span_period = FALSE) {
+  # keep the input to restore its metadata at the end
+  dataset_orig <- dataset
   new_var <- assert_symbol(enexpr(new_var))
   start_date <- assert_symbol(enexpr(start_date))
   end_date <- assert_symbol(enexpr(end_date), optional = TRUE)
@@ -283,5 +285,5 @@ derive_var_ontrtfl <- function(dataset,
     )
   }
 
-  new_admiral_df(dataset)
+  new_admiral_df(dataset, metadata_from = dataset_orig)
 }

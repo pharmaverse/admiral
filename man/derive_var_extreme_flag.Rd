@@ -199,6 +199,7 @@ variable is passed through the \code{new_var = LASTFL} call.
   ) \%>\%
   arrange(STUDYID, USUBJID, PARAMCD, ADT) \%>\%
   select(STUDYID, everything())
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 7
 #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL LASTFL
 #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr> 
@@ -230,6 +231,7 @@ of \code{desc()} within the sorting specified by \code{order}:
   ) \%>\%
   arrange(STUDYID, USUBJID, PARAMCD, ADT) \%>\%
   select(STUDYID, everything())
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 7
 #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL FIRSTFL
 #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>  
@@ -266,6 +268,7 @@ which is why they were not specified in the example above.
   ) \%>\%
   arrange(STUDYID, USUBJID, PARAMCD, ADT) \%>\%
   select(STUDYID, everything())
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 7
 #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL LASTFL
 #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr> 
@@ -306,6 +309,7 @@ to ensure we only flag the \emph{first} occurrence, we specify \code{AESTDY} and
   ) \%>\%
   arrange(STUDYID, USUBJID, AESTDY, AESEQ) \%>\%
   select(STUDYID, USUBJID, AEDECOD, AESEV, AESTDY, AESEQ, AOCCIFL)
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 7 × 7
 #>   STUDYID USUBJID AEDECOD   AESEV  AESTDY AESEQ AOCCIFL
 #>   <chr>   <chr>   <chr>     <chr>   <dbl> <dbl> <chr>  
@@ -348,6 +352,7 @@ on the same day (e.g. for subject \code{"1015"}) as they are both flagged.
   ) \%>\%
   arrange(STUDYID, USUBJID, AESTDY, AESEQ) \%>\%
   select(STUDYID, USUBJID, AEDECOD, AESEV, AESTDY, AESEQ, AOCCIFL)
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 7 × 7
 #>   STUDYID USUBJID AEDECOD   AESEV  AESTDY AESEQ AOCCIFL
 #>   <chr>   <chr>   <chr>     <chr>   <dbl> <dbl> <chr>  
@@ -386,6 +391,7 @@ argument.
 ) \%>\%
   arrange(STUDYID, USUBJID, PARAMCD, ADT) \%>\%
   select(STUDYID, everything())
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 7
 #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
 #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -427,6 +433,7 @@ subject \code{"1023"}'s temperature records.
 ) \%>\%
   arrange(STUDYID, USUBJID, PARAMCD, ADT) \%>\%
   select(STUDYID, everything())
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 7
 #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
 #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -472,6 +479,7 @@ we again select the latest observation if there are multiple.
 ) \%>\%
   arrange(STUDYID, USUBJID, PARAMCD, ADT) \%>\%
   select(STUDYID, everything())
+#> # An admiral dataset (class: BDS (inferred))
 #> # A tibble: 14 × 7
 #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
 #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>

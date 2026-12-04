@@ -2,17 +2,33 @@
 
 ## New Features
 
-- Added the `admiral_df` S3 class. All `{admiral}` dataset functions now tag their
-output datasets with this class, preserving their existing classes. (#3160)
+- Added the `admiral_df` S3 class, which carries the metadata of a dataset and
+provides a `summary()` method for checking it. See the "Summarizing ADaM
+Datasets" article for details.
 
-- Added function `admiral_df()`. Tags a data frame with the `admiral_df` class and
-stores its metadata: the key variables -- the variables which uniquely identify its
-records -- the dataset name, and the ADaM dataset class. See the function
-documentation for details. (#3198)
+  - All `{admiral}` dataset functions now tag their output datasets with this
+    class, preserving their existing classes. Functions which modify a dataset
+    keep its metadata. (#3160)
 
-- Added functions `get_dataset_keys()`, `get_dataset_name()`, and
-`get_dataset_class()` to read the metadata stored by `admiral_df()`. If no class has
-been stored, `get_dataset_class()` infers it from the dataset. (#3198)
+  - Added function `admiral_df()`, which tags a data frame with the class and
+    stores its metadata: the key variables -- the variables which uniquely
+    identify its records -- the dataset name, and the ADaM dataset class. The
+    metadata is read back with the new functions `get_dataset_keys()`,
+    `get_dataset_name()`, and `get_dataset_class()`. If no class has been
+    stored, `get_dataset_class()` infers it from the dataset. (#3198)
+
+  - Calling `summary()` on an `admiral_df` dataset now prints a short report:
+    the dataset name and ADaM class, the number of subjects, observations and
+    variables, and whether the dataset has one record per key (if the keys were
+    set with `admiral_df()`). Depending on the dataset class (`ADSL`, `BDS`,
+    `OCCDS`, `TTE`, or their medical device counterparts) it also reports e.g.
+    the subjects per treatment arm, the records and subjects per parameter, or
+    the events and censored per parameter, and checks e.g. for more than one
+    baseline record per subject and parameter, or for more than one first
+    occurrence flagged per subject. Its `adsl` argument compares the dataset
+    with the ADSL: the subjects with records overall, in the safety population
+    and per arm, and the subjects which are not in ADSL. Medical device
+    datasets are summarized and checked per device (`SPDEVID`). (#3209)
 
 ## Updates of Existing Functions
 
@@ -52,9 +68,18 @@ datetime without time zone, or if their time zones differ. The documentation
 of `compute_duration()`, `derive_vars_dtm()`, and `convert_dtc_to_dtm()` was
 updated to state that `{admiral}` creates date-times in UTC. (#2763)
 
+- `derive_var_nfrlt()` gained the `special_values` and `keep_unit_for_special`
+arguments. `special_values` expects a list of `nfrlt_special()` objects (new
+function) and allows assigning fixed values, e.g., `99998` for unscheduled
+visits, instead of the derived nominal relative time. (#3168)
+
 - `create_single_dose_dataset()` now issues an informative error if the
 `DOSE_WINDOW` column of `lookup_table` contains unsupported or missing values for the
 dose frequencies in the input dataset. (#3215)
+
+- `derive_var_atoxgr_dir()` no longer drops records not covered by any `FILTER` in the
+grading metadata; they are kept with a missing grade. The DAIDS `"Phosphate, Low"` criteria
+were also fixed so that subjects aged exactly 14 are graded. (#3219)
 
 - `derive_var_atoxgr_dir()` now applies the correct grading criteria for each `FILTER`
 when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
@@ -66,6 +91,12 @@ hours between doses (e.g., `24 / 5`), so `create_single_dose_dataset()` created 
 records for one day of `"5 TIMES PER DAY"`. (#3233)
 
 ## Breaking Changes
+
+- The `set_values_to_na` argument of the experimental function `derive_var_nfrlt()`
+was removed without a deprecation cycle because its functionality is covered by the new
+`special_values` argument. Use `special_values = list(nfrlt_special(condition = <condition>,
+value = NA_real_))` instead, together with `keep_unit_for_special = FALSE` to also set
+the unit variable to `NA`. (#3168)
 
 - `compute_qual_imputation()` now requires qualified results to match
   `^[<>]=?[0-9]+[.]?[0-9]*$`. Malformed strings previously converted to numbers,
