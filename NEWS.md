@@ -85,9 +85,6 @@ were also fixed so that subjects aged exactly 14 are graded. (#3219)
 when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
 criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
 
-- The "Lab Grading", "Creating Questionnaire ADaMs", "Creating a PK NCA or Population PK ADaM"
- and "Hy's Law Implementation" articles are now web-only. (#3230)
-
 ## Breaking Changes
 
 - The `set_values_to_na` argument of the experimental function `derive_var_nfrlt()`
@@ -170,6 +167,9 @@ together. Additionally, the package manifesto was moved to the `{admiraldev}` we
   can give unexpected results and how to avoid this. The section is referenced in the
   documentation of all function arguments which accept conditions, e.g., `condition` of
   `derive_vars_crit_flag()` or `filter_add` of `derive_vars_merged()`. (#3178)
+
+- The "Lab Grading", "Creating Questionnaire ADaMs", "Creating a PK NCA or Population PK ADaM"
+ and "Hy's Law Implementation" articles are now web-only. (#3230)
 
 ## Various
 
