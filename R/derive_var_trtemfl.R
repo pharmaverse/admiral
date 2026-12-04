@@ -118,7 +118,7 @@
 #'  The behavior of `derive_var_trtemfl()` is aligned with the proposed
 #'  treatment-emergent AE assignment in the following
 # nolint start
-#'  [PHUSE White Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf).
+#'  [PHUSE White Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf).
 # nolint end
 #'  See the final example in the examples section below.
 #'
@@ -276,7 +276,7 @@
 #' @info Here we present more cases (some new, some similar to the examples above)
 #'   which are aligned one-to-one with the scenarios in the
 # nolint start
-#'   [PHUSE White Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf)
+#'   [PHUSE White Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf)
 # nolint end
 #' @code
 #' adae3 <- tribble(

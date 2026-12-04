@@ -180,6 +180,9 @@ together. Additionally, the package manifesto was moved to the `{admiraldev}` we
   documentation of all function arguments which accept conditions, e.g., `condition` of
   `derive_vars_crit_flag()` or `filter_add` of `derive_vars_merged()`. (#3178)
 
+- The "Lab Grading", "Creating Questionnaire ADaMs", "Creating a PK NCA or Population PK ADaM"
+ and "Hy's Law Implementation" articles are now web-only. (#3230)
+
 ## Various
 
 - The minimum `dplyr` version was bumped to `1.2.0` to make use of the new
@@ -558,7 +561,7 @@ subsets, however this can lead to issues when the input dataset is empty. Now
 the derivation is called for all subsets. (#2645)
 
 - The examples section for the function `derive_var_trtemfl()` was enhanced to include a showcasing of all scenarios discussed in the following [PHUSE 
-White Paper on Treatment-Emergent AEs](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf). (#2455)
+White Paper on Treatment-Emergent AEs](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf). (#2455)
 
 - `derive_var_atoxgr_dir()` updated to handle more than one unit in grading metadata. Related to providing US (Conventional) units for grading (#2557).
 
