@@ -93,7 +93,7 @@ dose_freq_lookup <- tribble(
       str_detect(CDISC_VALUE, "PER [WMY]") ~
         as.numeric(str_remove_all(CDISC_VALUE, "[\\D]")),
       str_detect(CDISC_VALUE, "PER [D]") ~
-        24 / as.numeric(str_remove_all(CDISC_VALUE, "[\\D]")),
+        as.numeric(str_remove_all(CDISC_VALUE, "[\\D]")) / 24,
       str_detect(CDISC_VALUE, "^Q\\d{1,2}(H|MIN)") ~
         1 / as.numeric(str_remove_all(CDISC_VALUE, "[\\D]")),
       str_detect(CDISC_VALUE, "^(Q|EVERY)\\s?\\d{1,2}") ~
