@@ -1,4 +1,4 @@
-# admiral (development version)
+# admiral 1.6.0
 
 ## New Features
 
@@ -8,14 +8,16 @@ Datasets" article for details.
 
   - All `{admiral}` dataset functions now tag their output datasets with this
     class, preserving their existing classes. Functions which modify a dataset
-    keep its metadata. (#3160)
+    keep its metadata. (#3186)
 
   - Added function `admiral_df()`, which tags a data frame with the class and
     stores its metadata: the key variables -- the variables which uniquely
     identify its records -- the dataset name, and the ADaM dataset class. The
     metadata is read back with the new functions `get_dataset_keys()`,
-    `get_dataset_name()`, and `get_dataset_class()`. If no class has been
-    stored, `get_dataset_class()` infers it from the dataset. (#3198)
+    `get_dataset_name()`, and `get_dataset_class()`. Metadata can also be 
+    inherited from the input dataset using the `metadata_from` argument. 
+    If no class has been stored, `get_dataset_class()` attempts to infer it 
+    from the dataset. (#3198)
 
   - Calling `summary()` on an `admiral_df` dataset now prints a short report:
     the dataset name and ADaM class, the number of subjects, observations and
@@ -54,14 +56,36 @@ functions:
     the functions continue executing and return `NA` for any invalid dates/datetimes. 
     The informative note was also improved and aligned across the functions. (#3204)
     
+- Various updates were made to `create_single_dose_dataset()`:
+
+  - The function's default behavior was fixed with an update to the
+    `dose_freq_lookup` object to ensure the correct number of records is 
+    created in the `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"` cases. (#3233)
+    
+  - The function now issues an informative error if the `DOSE_WINDOW` column 
+    of `lookup_table` contains unsupported or missing values for the
+    dose frequencies in the input dataset. (#3215)
+
+- Various updates were made to `derive_var_atoxgr_dir()`: 
+   
+  - The function no longer drops records not covered by any `FILTER` in the
+    grading metadata; they are kept with a missing grade. The DAIDS 
+    `"Phosphate, Low"` criteria were also fixed so that subjects aged exactly 
+    14 are graded. (#3219)
+      
+  - The function now applies the correct grading criteria for each `FILTER`
+    when the grading metadata contains more than one row per `FILTER` (e.g., 
+    SI and CV criteria combined). Previously records could be graded using 
+    another `FILTER`'s criteria. (#3221)
+    
 - `derive_vars_merged_lookup()` was enhanced with a new `check_not_mapped_type` argument
 which allows users to control whether a message, warning, error, or no message at all
 is issued when some records are not mapped using the lookup dataset. The `print_not_mapped`
-argument will thus be deprecated. (#3188)
+argument is deprecated. (#3188)
 
-- The NCICTCAEv5 + NCICTCAEv6 grading criteria (`atoxgr_criteria_ctcv5`, 
+- The NCICTCAEv5 and NCICTCAEv6 grading criteria (`atoxgr_criteria_ctcv5`, 
 `atoxgr_criteria_ctcv5_uscv`, `atoxgr_criteria_ctcv6`, `atoxgr_criteria_ctcv6_uscv`)
-were updated to add the term `"Eosinophilia"` (#3191).
+were updated to add the term `"Eosinophilia"`. (#3191)
 
 - `compute_duration()` now issues an error if either of `start_date` or `end_date` is a
 datetime without time zone, or if their time zones differ. The documentation
@@ -72,21 +96,6 @@ updated to state that `{admiral}` creates date-times in UTC. (#2763)
 arguments. `special_values` expects a list of `nfrlt_special()` objects (new
 function) and allows assigning fixed values, e.g., `99998` for unscheduled
 visits, instead of the derived nominal relative time. (#3168)
-
-- `create_single_dose_dataset()` now issues an informative error if the
-`DOSE_WINDOW` column of `lookup_table` contains unsupported or missing values for the
-dose frequencies in the input dataset. (#3215)
-
-- `derive_var_atoxgr_dir()` no longer drops records not covered by any `FILTER` in the
-grading metadata; they are kept with a missing grade. The DAIDS `"Phosphate, Low"` criteria
-were also fixed so that subjects aged exactly 14 are graded. (#3219)
-
-- `derive_var_atoxgr_dir()` now applies the correct grading criteria for each `FILTER`
-when the grading metadata contains more than one row per `FILTER` (e.g., SI and CV
-criteria combined). Previously records could be graded using another `FILTER`'s criteria. (#3221)
-
-- Fixed issue in `create_single_dose_dataset()` to ensure correct number of records is 
-created in the `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"` cases. (#3233)
 
 ## Breaking Changes
 
@@ -152,7 +161,7 @@ duplicate checks, and confirmation across records with `event_joined()`. (#3165)
 - The OCCDS vignette was updated to add a section describing how to derive SMQ variables for
   algorithmic queries. (#3184)
 
-- Corrected the `ADLB` template label for `PARAMCD = "CK"` from `"Creatinine Kinase"` to `"Creatine Kinase"` (#3170).
+- Corrected the `ADLB` template label for `PARAMCD = "CK"` from `"Creatinine Kinase"` to `"Creatine Kinase"`. (#3170)
 
 - Updated the "Lab Grading" vignette to replace the deprecated `abnormal_indicator` argument reference
   with the new `high_indicator` argument in `derive_var_atoxgr_dir()`.
@@ -184,7 +193,7 @@ duplicate warning in the "Higher Order Functions" vignette. (#3153)
 <details>
 <summary>Developer Notes</summary>
 
-- Updated to roxygen2 8.1.0. (#3171)
+- Updated to roxygen2 8.1.2. (#3234)
 
 - Replaced internal uses of `expr_c()` with `c()` due to `{admiraldev}`'s deprecation of `expr_c()`. (#3179)
 
