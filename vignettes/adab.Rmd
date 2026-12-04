@@ -11,11 +11,4 @@ editor_options:
     wrap: 72
 ---
 
-```{r setup, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
-
 This article is web-only - please access it through the User Guides section of the [admiral website](https://pharmaverse.github.io/admiral/cran-release/).
