@@ -11,8 +11,11 @@ impute_dtc_dt(
   highest_imputation = "n",
   date_imputation = "first",
   min_dates = NULL,
+  min_dates_strict = NULL,
   max_dates = NULL,
-  preserve = FALSE
+  max_dates_strict = NULL,
+  preserve = FALSE,
+  check_date_type = "error"
 )
 ```
 
@@ -116,20 +119,75 @@ impute_dtc_dt(
   parts of the `dtc` date are not changed. A date or date-time object is
   expected. For example
 
-      impute_dtc_dtm(
+      library(lubridate, warn.conflicts = FALSE)
+      impute_dtc_dt(
         "2020-11",
         min_dates = list(
-         ymd_hms("2020-12-06T12:12:12"),
-         ymd_hms("2020-11-11T11:11:11")
+         ymd("2020-12-06"),
+         ymd("2020-11-11")
         ),
         highest_imputation = "M"
       )
+      #> [1] "2020-11-11"
 
-  returns `"2020-11-11T11:11:11"` because the possible dates for
-  `"2020-11"` range from `"2020-11-01T00:00:00"` to
-  `"2020-11-30T23:59:59"`. Therefore `"2020-12-06T12:12:12"` is ignored.
-  Returning `"2020-12-06T12:12:12"` would have changed the month
+  returns `"2020-11-11"` because the possible dates for `"2020-11"`
+  range from `"2020-11-01"` to `"2020-11-30"`. Therefore `"2020-12-06"`
+  is ignored. Returning `"2020-12-06"` would have changed the month
   although it is not missing (in the `dtc` date).
+
+  Permitted values
+
+  :   a list of dates, e.g.
+      `list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))`
+
+  Default value
+
+  :   `NULL`
+
+- min_dates_strict:
+
+  Minimum dates (strict)
+
+  The argument works like the `min_dates` argument but it affects the
+  behavior of the `min_dates` and `max_dates` arguments. The range that
+  is used to determine which of the `min_dates` and `max_dates` are
+  considered is restricted by the dates specified for `min_dates_strict`
+  (see example below and the example in the "Avoid Imputed Dates Before
+  a Particular Date" section in
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+
+  This argument is useful if the `max_dates` argument is used and there
+  are strict restrictions on the imputed date, like the event start date
+  when the event end date is imputed.
+
+  For example
+
+      library(lubridate)
+      impute_dtc_dt(
+        c("2020-11", "2020-11"),
+        min_dates_strict = list(
+         c(ymd("2020-11-24"), ymd("2020-11-11"))
+        ),
+        max_dates = list(
+          c(ymd("2020-11-22"), ymd("2020-11-22"))
+        ),
+        highest_imputation = "M",
+        date_imputation = "last"
+      )
+      #> [1] "2020-11-30" "2020-11-22"
+
+  returns `"2020-11-30"`. The possible dates for `"2020-11"` range from
+  `"2020-11-01"` to `"2020-11-30"`.
+
+  For the first element, the `min_dates_strict` argument restricts this
+  range to `"2020-11-24"` to `"2020-11-30"`. Therefore `"2020-11-22"`
+  (from the `max_dates` argument) is ignored as it is not within the
+  restricted range.
+
+  For the second element, the `min_dates_strict` argument restricts this
+  range to `"2020-11-11"` to `"2020-11-30"`. In this case `"2020-11-22"`
+  (from the `max_dates` argument) is within the restricted range and is
+  considered.
 
   Permitted values
 
@@ -158,6 +216,58 @@ impute_dtc_dt(
 
   :   `NULL`
 
+- max_dates_strict:
+
+  Maximum dates (strict)
+
+  The argument works like the `max_dates` argument but it affects the
+  behavior of the `min_dates` and `max_dates` arguments. The range that
+  is used to determine which of the `min_dates` and `max_dates` are
+  considered is restricted by the dates specified for `max_dates_strict`
+  (see example below).
+
+  This argument is useful if the `min_dates` argument is used and there
+  are strict restrictions on the imputed date, like date of death or the
+  event end date when the event start date is imputed.
+
+  For example
+
+      library(lubridate)
+      impute_dtc_dt(
+        c("2020-11", "2020-11"),
+        max_dates_strict = list(
+         c(ymd("2020-11-24"), ymd("2020-11-11"))
+        ),
+        min_dates = list(
+          c(ymd("2020-11-22"), ymd("2020-11-22"))
+        ),
+        highest_imputation = "M",
+        date_imputation = "first"
+      )
+      #> [1] "2020-11-22" "2020-11-01"
+
+  returns (`"2020-11-22"`, `"2020-11-01"`). The possible dates for
+  `"2020-11"` range from `"2020-11-01"` to `"2020-11-30"`.
+
+  For the first element, the `max_dates_strict` argument restricts this
+  range to `"2020-11-01"` to `"2020-11-24"`. The date `"2020-11-22"`
+  (from the `min_dates` argument) is within the restricted range and is
+  therefore considered.
+
+  For the second element, the `max_dates_strict` argument restricts this
+  range to `"2020-11-01"` to `"2020-11-11"`. In this case `"2020-11-22"`
+  (from the `max_dates` argument) is outside the restricted range and
+  thus it is ignored.
+
+  Permitted values
+
+  :   a list of dates, e.g.
+      `list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))`
+
+  Default value
+
+  :   `NULL`
+
 - preserve:
 
   Preserve day if month is missing and day is present
@@ -173,6 +283,23 @@ impute_dtc_dt(
 
   :   `FALSE`
 
+- check_date_type:
+
+  Check if any invalid dates are detected?
+
+  If any invalid dates are detected, either due to a data issue or as a
+  result of incorrect imputation, `check_date_type` controls whether an
+  error is thrown or a warning is issued. If the latter, the function
+  returns `NA`.
+
+  Permitted values
+
+  :   `"none"`, `"message"`, `"warning"`, `"error"`
+
+  Default value
+
+  :   `"error"`
+
 ## Value
 
 A character vector
@@ -182,22 +309,26 @@ A character vector
 This is a vector-oriented helper and is not usually called directly on a
 data frame with `%>%`.
 
-Additionally, the function will throw an error if imputation rules cause
-an invalid datetime (e.g. "2020-02-31") to be generated. In this case,
-the user should adjust the imputation rules.
+Additionally, the function can output a message, throw an error or issue
+a warning (depending on the `check_date_type` argument) if a data issue
+or imputation rules cause an invalid date (e.g. `"2020-02-31"`) to be
+generated. In this case, the user should fix the data issue or adjust
+the imputation rules. It is also possible to specify
+`check_date_type = "none"` to silently ignore any issues. Note that any
+invalid dates will be always returned as `NA`.
 
 ## See also
 
 Date/Time Computation Functions that returns a vector:
-[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_age_years.md),
-[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_dtf.md),
-[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_duration.md),
-[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_tmf.md),
-[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_date_to_dtm.md),
-[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md),
-[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dtm.md),
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md),
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dtm.md)
+[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_age_years.md),
+[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_dtf.md),
+[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_duration.md),
+[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_tmf.md),
+[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_date_to_dtm.md),
+[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md),
+[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dtm.md),
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md)
 
 ## Examples
 
@@ -286,4 +417,22 @@ impute_dtc_dt(
   highest_imputation = "Y"
 )
 #> [1] "2020-12-06" "2020-01-01"
+
+# Control error vs warning behavior for invalid dates
+# By default (check_date_type = "error"), imputing day 30 for February raises an error
+# Setting check_date_type = "warning" returns NA with a warning instead
+impute_dtc_dt(
+  "2020-02",
+  highest_imputation = "D",
+  date_imputation = "30",
+  check_date_type = "warning"
+)
+#> Warning: 1 date is invalid, possibly due to a data issue or as a result of imputation.
+#> Please review the function arguments and/or your data and correct your
+#> selection. See the problematic date below, where the raw date is what is passed
+#> to the function and the final date is the result of any imputation:
+#> • Raw date 2020-02, final date 2020-02-30.
+#> ℹ You can control whether this is a message/warning/error, or switch it off
+#>   entirely, through the `check_date_type` argument.
+#> [1] NA
 ```

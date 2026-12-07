@@ -84,16 +84,16 @@ missing value, the missing value is replaced by `missing_value` (e.g.
 ## See also
 
 BDS-Findings Functions that returns variable appended to dataset:
-[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_analysis_ratio.md),
-[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_anrind.md),
-[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr.md),
-[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr_dir.md),
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_base.md),
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_chg.md),
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_nfrlt.md),
-[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_ontrtfl.md),
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_pchg.md),
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_crit_flag.md)
+[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_analysis_ratio.md),
+[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_anrind.md),
+[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr.md),
+[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr_dir.md),
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_base.md),
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_chg.md),
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md),
+[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_ontrtfl.md),
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_pchg.md),
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_crit_flag.md)
 
 ## Examples
 
@@ -117,6 +117,7 @@ data %>%
     from_var = BNRIND,
     to_var = ANRIND
   )
+#> # An admiral dataset
 #> # A tibble: 6 × 7
 #>   USUBJID PARAMCD  AVAL ABLFL BNRIND ANRIND SHIFT1          
 #>   <chr>   <chr>   <dbl> <chr> <chr>  <chr>  <chr>           
@@ -139,6 +140,7 @@ data %>%
     ),
     filter = is.na(ABLFL)
   )
+#> # An admiral dataset
 #> # A tibble: 6 × 7
 #>   USUBJID PARAMCD  AVAL ABLFL BNRIND ANRIND SHIFT1        
 #>   <chr>   <chr>   <dbl> <chr> <chr>  <chr>  <chr>         

@@ -27,8 +27,12 @@ derive_vars_dy(dataset, reference_date, source_vars)
   A date or date-time column, e.g., date of first treatment or date-time
   of last exposure to treatment.
 
+  Datetimes must have the same time zone as `source_vars`, e.g., UTC as
+  created by
+  [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md).
+
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -39,7 +43,7 @@ derive_vars_dy(dataset, reference_date, source_vars)
 - source_vars:
 
   A list of datetime or date variables created using
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   from which dates are to be extracted. This can either be a list of
   date(time) variables or named `*DY` variables and corresponding
   `*DT(M)` variables e.g. `exprs(TRTSDTM, ASTDTM, AENDT)` or
@@ -71,12 +75,12 @@ in DY.
 
 Date/Time Derivation Functions that returns variable appended to
 dataset:
-[`derive_var_trtdurd()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_trtdurd.md),
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md),
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md),
-[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm_to_dt.md),
-[`derive_vars_dtm_to_tm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm_to_tm.md),
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`derive_var_trtdurd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_trtdurd.md),
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md),
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md),
+[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_dt.md),
+[`derive_vars_dtm_to_tm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_tm.md),
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
 
 ## Examples
 
@@ -100,6 +104,7 @@ derive_vars_dy(
   reference_date = TRTSDTM,
   source_vars = exprs(TRTSDTM, ASTDTM, AENDT)
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 6
 #>   TRTSDTM             ASTDTM              AENDT      TRTSDY ASTDY AENDY
 #>   <dttm>              <dttm>              <date>      <dbl> <dbl> <dbl>
@@ -120,6 +125,7 @@ derive_vars_dy(
   reference_date = TRTSDT,
   source_vars = exprs(TRTSDT, DEATHDY = DTHDT)
 )
+#> # An admiral dataset
 #> # A tibble: 1 × 4
 #>   TRTSDT     DTHDT      TRTSDY DEATHDY
 #>   <date>     <date>      <dbl>   <dbl>

@@ -93,12 +93,14 @@ adex <- adex %>%
   mutate(EXPLDOS = if_else(EXTRT == "PLACEBO", 0, 54))
 
 distinct(adex, EXTRT, EXPLDOS)
+#> # An admiral dataset
 #> # A tibble: 2 × 2
 #>   EXTRT      EXPLDOS
 #>   <chr>        <dbl>
 #> 1 PLACEBO          0
 #> 2 XANOMELINE      54
 count(adex, EXADJ)
+#> # An admiral dataset
 #> # A tibble: 1 × 2
 #>   EXADJ     n
 #>   <chr> <int>
@@ -108,7 +110,7 @@ count(adex, EXADJ)
 ### Derive/Impute Numeric Date/Time and Analysis Day (`ADT`, `ADTM`, `ADY`, `ADTF`, `ATMF`)
 
 The function
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
 can be used to derive `ADT`. This function allows the user to impute the
 date as well.
 
@@ -121,7 +123,7 @@ adex <- derive_vars_dt(adex, new_vars_prefix = "AEN", dtc = EXENDTC)
 
 The next examples demonstrates the datetime imputation features
 available in the
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
 function, where the time is imputed as “00:00:00”:
 
 ``` r
@@ -145,7 +147,7 @@ The example above imputes the start date to the first first day of the
 month and imputes the end date to the last day of the month.
 
 Please see the [Date and Time
-Imputation](https:/pharmaverse.github.io/admiral/v1.5.0/articles/imputation.Rmd)
+Imputation](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.Rmd)
 for additional examples on calculating and imputing analysis dates.
 
 Next, the analysis study days can be derived:
@@ -161,7 +163,7 @@ adex <-
 ### Compute duration for a record
 
 To compute the duration of treatment or exposure for a record, the
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
 function can be used.
 
 ``` r
@@ -187,7 +189,7 @@ adex <- adex %>%
 ```
 
 Please refer to the
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
 documentation for detailed information on the input parameters.
 
 It may be necessary to calculate additional intermediate values. For
@@ -209,7 +211,7 @@ record. This is another approach to deriving a total dose parameter when
 `EXDOSFRQ != ONCE`.
 
 The function
-[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_single_dose_dataset.md)
+[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_single_dose_dataset.md)
 can be used to expand a record containing a start date, an end date, and
 a dosing frequency to a corresponding set of records each representing
 one dose (i.e. `EXDOSFRQ == "ONCE"`).
@@ -233,8 +235,14 @@ duration, dose administered, dose adjusted, etc. based on one exposure
 record in SDTM.
 
 These records can be derived using simple
-[`dplyr::mutate`](https://dplyr.tidyverse.org/reference/mutate.html)
-assignments and then combined:
+[`dplyr::mutate()`](https://dplyr.tidyverse.org/reference/mutate.html)
+assignments and then combined. Calling
+[`summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+on the combined dataset gives a quick overview of the parameters
+created, with their record and subject counts and the range of `AVAL`
+(see the “Summarizing ADaM Datasets” User Guide for details). Parameters
+such as `ADJ`, whose result is in `AVALC`, show all `AVAL` values as
+missing:
 
 ``` r
 adex_durd <- adex %>%
@@ -276,22 +284,24 @@ adex <- bind_rows(
 ) %>%
   mutate(PARCAT1 = "INDIVIDUAL")
 
-count(adex, PARAMCD)
-#> # A tibble: 5 × 2
-#>   PARAMCD     n
-#>   <chr>   <int>
-#> 1 ADJ        13
-#> 2 ADJAE      13
-#> 3 DOSE       13
-#> 4 DURD       13
-#> 5 PLDOSE     13
+summary(adex)
+#> ── adex: BDS summary ───────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 6
+#> Observations: 65 | Variables: 41
+#> ℹ Structure: not checked, no keys set (see `admiral_df()`)
+#> 3 numeric parameters (AVAL):
+#>   PARAMCD  records  subjects  missing  min  median   max
+#>   DOSE          13         6        0    0       0  4266
+#>   DURD          13         6        0    5      16   160
+#>   PLDOSE        13         6        0    0       0  4266
+#> ✖ 2 parameters have neither `AVAL` nor `AVALC` populated: "ADJ" and "ADJAE"
 ```
 
 ### Create Summary Records
 
 Exposure is commonly analyzed by a timing interval (e.g. `APHASE`,
 `APERIOD`, `AVISIT`, etc.). For these types of calculations, the
-[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exposure.md)
+[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exposure.md)
 function may be used. In addition to creating a summarized `AVAL`, the
 function will also compute minimum and maximum dates for the record.
 
@@ -320,7 +330,7 @@ Note that, in addition to `PARAMCD`, `PARCAT1`, `AVAL`, `ASTDT` and
 be populated in the new records.
 
 Multiple parameters (records) may be created at one time using the
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/call_derivation.md)
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/call_derivation.md)
 function:
 
 ``` r
@@ -374,6 +384,7 @@ adex <- adex %>%
   )
 
 count(adex, PARAMCD, PARCAT1)
+#> # An admiral dataset
 #> # A tibble: 10 × 3
 #>    PARAMCD PARCAT1        n
 #>    <chr>   <chr>      <int>
@@ -390,7 +401,7 @@ count(adex, PARAMCD, PARCAT1)
 ```
 
 Dose intensity can be calculated using the function
-[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_doseint.md).
+[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_doseint.md).
 The planned dose and administered dose are passed into the function and
 a new record is created with the dose intensity calculation. Again, only
 those variables specified in the `by_vars` argument will be populated in
@@ -410,7 +421,7 @@ The default calculation for dose intensity is: Administered Doses /
 Planned Doses \* 100.
 
 Please see the
-[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_doseint.md)
+[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_doseint.md)
 documentation to see how planned doses of 0 or `NA` are handled.
 
 ### Assign `PARAMCD`, `PARAMN`, etc. from Reference tables
@@ -443,6 +454,7 @@ adex <- derive_vars_merged(
 )
 
 count(adex, PARAMCD, PARAM, PARAMN)
+#> # An admiral dataset
 #> # A tibble: 11 × 4
 #>    PARAMCD  PARAM                                                   PARAMN     n
 #>    <chr>    <chr>                                                    <dbl> <int>
@@ -465,7 +477,7 @@ needed for the join depending on your lookup/metadata table.
 ### Derive Categorization Variables (`AVALCATy`)
 
 We can use the
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_cat.md)
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_cat.md)
 function to derive the categorization variables.
 
 ``` r
@@ -490,7 +502,7 @@ adex <- adex %>%
 ### Assign `ASEQ`
 
 The [admiral](https://pharmaverse.github.io/admiral/) function
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md)
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md)
 can be used to derive `ASEQ`. Note that creating `ASEQ` is not required
 for all ADaM datasets according to the ADaM IG, and this is just for
 demonstration purpose. An example call is:

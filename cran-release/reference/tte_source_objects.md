@@ -1,7 +1,7 @@
 # Pre-Defined Time-to-Event Source Objects
 
 These pre-defined `tte_source` objects can be used as input to
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md).
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md).
 
 ## Usage
 
@@ -36,25 +36,25 @@ ae_wd_event
 To see the definition of the various objects simply print the object in
 the R console, e.g. `print(death_event)`. For details of how to use
 these objects please refer to
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md).
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md).
 
 ## See also
 
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md),
-[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md),
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md),
-[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md),
+[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md),
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md),
+[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
 
 Source Objects:
-[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/basket_select.md),
-[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md),
-[`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md),
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md),
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md),
-[`flag_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/flag_event.md),
-[`query()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/query.md),
-[`records_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/records_source.md),
-[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md)
+[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/basket_select.md),
+[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md),
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md),
+[`flag_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/flag_event.md),
+[`nfrlt_special()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/nfrlt_special.md),
+[`query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/query.md),
+[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
 
 ## Examples
 
@@ -77,7 +77,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_wd_event 
@@ -91,7 +92,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_gr35_event 
@@ -105,7 +107,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> lastalive_censor 
@@ -132,7 +135,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_ser_event 
@@ -146,7 +150,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_gr2_event 
@@ -160,7 +165,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_event 
@@ -174,7 +180,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_gr4_event 
@@ -188,7 +195,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_gr5_event 
@@ -202,7 +210,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> ae_sev_event 
@@ -216,7 +225,8 @@ for (obj in list_tte_source_objects()$object) {
 #>   SRCDOM: "ADAE"
 #>   SRCVAR: "ASTDT"
 #>   SRCSEQ: AESEQ
-#> order: NULL
+#> order:
+#>   AESEQ
 #> consider_end_dates: TRUE
 #> 
 #> death_event 

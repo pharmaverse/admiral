@@ -1,7 +1,7 @@
 # Create a Set of Parameters
 
 Create a set of variable parameters/function arguments to be used in
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/call_derivation.md).
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/call_derivation.md).
 
 ## Usage
 
@@ -25,10 +25,10 @@ An object of class `params`
 
 ## See also
 
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/call_derivation.md)
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/call_derivation.md)
 
 Other Advanced Functions:
-[`list_tte_source_objects()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/list_tte_source_objects.md)
+[`list_tte_source_objects()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/list_tte_source_objects.md)
 
 ## Examples
 
@@ -91,6 +91,7 @@ adae %>%
     min_dates = exprs(TRTSDT),
     max_dates = exprs(TRTEDT)
   )
+#> # An admiral dataset
 #> # A tibble: 16 × 7
 #>    USUBJID AESTDTC    AEENDTC    TRTSDT     TRTEDT     ASTDT      AENDT     
 #>    <chr>   <chr>      <chr>      <date>     <date>     <date>     <date>    
@@ -128,6 +129,7 @@ call_derivation(
   min_dates = exprs(TRTSDT),
   max_dates = exprs(TRTEDT)
 )
+#> # An admiral dataset
 #> # A tibble: 16 × 7
 #>    USUBJID AESTDTC    AEENDTC    TRTSDT     TRTEDT     ASTDT      AENDT     
 #>    <chr>   <chr>      <chr>      <date>     <date>     <date>     <date>    

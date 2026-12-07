@@ -43,7 +43,7 @@ derive_var_extreme_flag(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -59,12 +59,12 @@ derive_var_extreme_flag(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -184,19 +184,19 @@ dataset.
 
 General Derivation Functions for all ADaMs that returns variable
 appended to dataset:
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_joined_exist_flag.md),
-[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_ef_msrc.md),
-[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_exist_flag.md),
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md),
-[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_relative_flag.md),
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_cat.md),
-[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_computed.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined_summary.md),
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md),
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_lookup.md),
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md),
-[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_transposed.md)
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md),
+[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_ef_msrc.md),
+[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_exist_flag.md),
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md),
+[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_relative_flag.md),
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_cat.md),
+[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_computed.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined_summary.md),
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md),
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_lookup.md),
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md),
+[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_transposed.md)
 
 ## Examples
 
@@ -260,6 +260,7 @@ of the new variable is passed through the `new_var = LASTFL` call.
       ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL LASTFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -281,7 +282,7 @@ of the new variable is passed through the `new_var = LASTFL` call.
 Note here that a similar `FIRSTFL` variable could instead be derived
 simply by switching to `mode = "first"`. Alternatively, we could make
 use of
-[`desc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-desc.md)
+[`desc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-desc.md)
 within the sorting specified by `order`:
 
     advs %>%
@@ -293,6 +294,7 @@ within the sorting specified by `order`:
       ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL FIRSTFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -330,6 +332,7 @@ which is why they were not specified in the example above.
       ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL LASTFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -371,6 +374,7 @@ ensure we only flag the *first* occurrence, we specify `AESTDY` and
       ) %>%
       arrange(STUDYID, USUBJID, AESTDY, AESEQ) %>%
       select(STUDYID, USUBJID, AEDECOD, AESEV, AESTDY, AESEQ, AOCCIFL)
+    #> # An admiral dataset (class: OCCDS (inferred))
     #> # A tibble: 7 × 7
     #>   STUDYID USUBJID AEDECOD   AESEV  AESTDY AESEQ AOCCIFL
     #>   <chr>   <chr>   <chr>     <chr>   <dbl> <dbl> <chr>
@@ -416,6 +420,7 @@ flagged.
       ) %>%
       arrange(STUDYID, USUBJID, AESTDY, AESEQ) %>%
       select(STUDYID, USUBJID, AEDECOD, AESEV, AESTDY, AESEQ, AOCCIFL)
+    #> # An admiral dataset (class: OCCDS (inferred))
     #> # A tibble: 7 × 7
     #>   STUDYID USUBJID AEDECOD   AESEV  AESTDY AESEQ AOCCIFL
     #>   <chr>   <chr>   <chr>     <chr>   <dbl> <dbl> <chr>
@@ -433,9 +438,9 @@ flagged.
 flag `ABLFL`, so the following section contains various examples of this
 in action for the `ADVS` dataset. Note that for these derivations it is
 often convenient to leverage higher order functions such as
-[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/restrict_derivation.md)
+[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/restrict_derivation.md)
 and
-[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/slice_derivation.md).
+[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/slice_derivation.md).
 Please read the [Higher Order
 Functions](https://pharmaverse.github.io/admiral/cran-release/articles/higher_order.html)
 vignette, as well as their specific reference pages, to learn more.
@@ -443,7 +448,7 @@ vignette, as well as their specific reference pages, to learn more.
 To set the baseline flag for the last observation among those where
 `AVISIT = "BASELINE"`, we can use a similar call to the examples above
 but wrapping inside of
-[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/restrict_derivation.md)
+[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/restrict_derivation.md)
 and making use of the `filter` argument.
 
     restrict_derivation(
@@ -459,6 +464,7 @@ and making use of the `filter` argument.
     ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -481,7 +487,7 @@ Alternatively, to set baseline as the lowest observation among those
 where `AVISIT = "BASELINE"` (selecting the latest if there are multiple)
 we can modify the `order` argument, ensuring to sort by descending
 `AVAL` before `ADT`. Note here the synergy between
-[`desc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-desc.md)
+[`desc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-desc.md)
 and `mode`, because `mode = "last"` applies to both the ordering
 variables `AVAL` and `ADT` and so we need to reverse only the ordering
 of the former to ensure that the lowest value is selected but also that
@@ -501,6 +507,7 @@ the latest one among multiple is preferred. This is relevant for subject
     ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>
@@ -521,9 +528,9 @@ the latest one among multiple is preferred. This is relevant for subject
 
 In practice, baseline-setting may vary on a parameter by parameter
 basis, in which case
-[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/slice_derivation.md)
+[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/slice_derivation.md)
 could be used in place of
-[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/restrict_derivation.md).
+[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/restrict_derivation.md).
 In the example below, we set the baseline flag as follows: for
 temperature records, as the lowest value recorded at a baseline visit;
 for weight records, as the highest value recorded at a baseline visit.
@@ -549,6 +556,7 @@ multiple.
     ) %>%
       arrange(STUDYID, USUBJID, PARAMCD, ADT) %>%
       select(STUDYID, everything())
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 14 × 7
     #>    STUDYID USUBJID PARAMCD AVISIT    ADT         AVAL ABLFL
     #>    <chr>   <chr>   <chr>   <chr>     <date>     <dbl> <chr>

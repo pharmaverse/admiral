@@ -58,7 +58,7 @@ derive_param_tte(
   Source datasets
 
   A named list of datasets is expected. The `dataset_name` field of
-  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md)
+  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
   refers to the dataset provided in the list.
 
   Permitted values
@@ -85,7 +85,7 @@ derive_param_tte(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -115,7 +115,7 @@ derive_param_tte(
   Time to event end date(s)
 
   A list of
-  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
   objects is expected. Each date restricts the observation period for
   time-to-event analysis. For each subject the earliest date across all
   `end_dates` is used as the end date for that subject. The records
@@ -148,7 +148,7 @@ derive_param_tte(
   Sources and conditions defining events
 
   A list of
-  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md)
+  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)
   objects is expected.
 
   Permitted values
@@ -164,7 +164,7 @@ derive_param_tte(
   Sources and conditions defining censorings
 
   A list of
-  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
   objects is expected. Each record defined by the `censor_conditions`
   should be a possible censoring time, i.e., at this time it should be
   known that the event of interest has not yet occurred. Assessment
@@ -226,7 +226,7 @@ derive_param_tte(
   Variables to set
 
   A named list returned by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   defining the variables to be set for the new parameter, e.g.
   `exprs(PARAMCD = "OS", PARAM = "Overall Survival")` is expected. The
   values must be symbols, character strings, numeric values,
@@ -235,7 +235,7 @@ derive_param_tte(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(AVALC = VSSTRESC, AVAL = yn_to_numeric(AVALC))`
 
   Default value
@@ -247,13 +247,13 @@ derive_param_tte(
   Variables to uniquely identify a subject
 
   A list of symbols created using
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   is expected.
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -268,9 +268,9 @@ derive_param_tte(
   message is issued if the observations of the source datasets are not
   unique with respect to the by variables and the date and order
   specified in the
-  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md)
+  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)
   and
-  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
   objects.
 
   Permitted values
@@ -374,8 +374,8 @@ Finally:
 
 ## See also
 
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md),
-[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md),
+[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
 
 ## Examples
 
@@ -385,11 +385,11 @@ For each subject the time to first adverse event should be created as a
 parameter.
 
 - The event source object is created using
-  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md)
+  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)
   and the date is set to adverse event start date.
 
 - The censor source object is created using
-  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+  [`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
   and the date is set to end of study date.
 
 - The event and censor source objects are then passed to
@@ -450,6 +450,7 @@ parameter.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 2 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -482,6 +483,7 @@ output dataset, they can be stored in `PARCATy` variables.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 4 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -519,6 +521,7 @@ for `"Cough"`, it was then passed to the function using the
         PARAM = paste("Time to First", AEDECOD, "Adverse Event")
       )
     )
+    #> # An admiral dataset (class: TTE (inferred))
     #> # A tibble: 4 × 11
     #>   USUBJID STUDYID EVNTDESC     SRCDOM SRCVAR SRCSEQ  CNSR ADT        STARTDT
     #>   <chr>   <chr>   <chr>        <chr>  <chr>   <dbl> <int> <date>     <date>
@@ -533,10 +536,11 @@ for `"Cough"`, it was then passed to the function using the
 
 For investigating the issue, the dataset of the duplicate source records
 can be obtained by calling
-[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_duplicates_dataset.md):
+[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_duplicates_dataset.md):
 
     get_duplicates_dataset()
     #> Duplicate records with respect to `STUDYID`, `USUBJID`, `AEDECOD`, and `ASTDT`.
+    #> # An admiral dataset (class: OCCDS (inferred))
     #> # A tibble: 2 × 6
     #>   STUDYID USUBJID AEDECOD ASTDT      AESEQ AESER
     #> * <chr>   <chr>   <chr>   <date>     <dbl> <chr>
@@ -547,11 +551,11 @@ Common options to solve the issue:
 
 - Restricting the source records by specifying/updating the `filter`
   argument in the
-  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md)/[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)/[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
   calls.
 
 - Specifying additional variables for `order` in the
-  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md)/[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+  [`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)/[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
   calls.
 
 - Setting `check_type = "none"` in the `derive_param_tte()` call to
@@ -586,6 +590,7 @@ from within the `derive_param_tte()` function call itself.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 4 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -622,6 +627,7 @@ example here only using serious adverse events.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 4 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -678,6 +684,7 @@ end of study date was ever missing.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 2 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                       ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                       <date>     <int>  <dbl>
@@ -697,7 +704,7 @@ period and events/censorings occurring after this date are not
 considered.
 
 In the example two
-[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/censor_source.md)
+[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md)
 objects are defined, `eos` and `newdrg`, for end of study date and new
 drug date, respectively, and then passed to the `end_dates` argument.
 
@@ -767,6 +774,7 @@ drug date, respectively, and then passed to the `end_dates` argument.
         by_vars = exprs(USUBJID),
         new_vars = exprs(EOSDT, NEWDRGDT)
       )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
     #>   USUBJID ADT         CNSR STARTDT    EOSDT      NEWDRGDT
     #>   <chr>   <date>     <int> <date>     <date>     <date>
@@ -851,6 +859,7 @@ conservative approach.
         by_vars = exprs(USUBJID),
         new_vars = exprs(EOSDT, NEWDRGDT)
       )
+    #> # An admiral dataset
     #> # A tibble: 3 × 7
     #>   USUBJID ADT         CNSR STARTDT    PARAMCD  EOSDT      NEWDRGDT
     #>   <chr>   <date>     <int> <date>     <chr>    <date>     <date>
@@ -1043,6 +1052,7 @@ is set to `"NO POST-BASELINE ASSESSMENT"`.
       set_values_to = exprs(PARAMCD = "TTWORSE")
     ) %>%
       select(-STUDYID, -PARAMCD)
+    #> # An admiral dataset
     #> # A tibble: 6 × 8
     #>   USUBJID ADT        EVNTDESC            SRCDOM SRCVAR  CNSR CNSDTDSC STARTDT
     #>   <chr>   <date>     <chr>               <chr>  <chr>  <int> <chr>    <date>
@@ -1150,6 +1160,7 @@ set by the end dates.
       set_values_to = exprs(PARAMCD = "TTWORSE")
     ) %>%
       select(-STUDYID, -PARAMCD, -STARTDT, -SRCDOM, -SRCVAR)
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID ADT        EVNTDESC      CNSR CNSDTDSC
     #>   <chr>   <date>     <chr>        <int> <chr>
@@ -1217,6 +1228,7 @@ date they are known to be alive.
       )
     ) %>%
       select(USUBJID, STARTDTM, PARAMCD, PARAM, ADTM, CNSR)
+    #> # An admiral dataset
     #> # A tibble: 2 × 6
     #>   USUBJID STARTDTM            PARAMCD PARAM            ADTM                 CNSR
     #>   <chr>   <dttm>              <chr>   <chr>            <dttm>              <int>
@@ -1299,6 +1311,7 @@ responders.
       )
     ) %>%
       select(USUBJID, STARTDT, PARAMCD, PARAM, ADT, CNSR, SRCSEQ)
+    #> # An admiral dataset
     #> # A tibble: 2 × 7
     #>   USUBJID STARTDT    PARAMCD PARAM                ADT         CNSR SRCSEQ
     #>   <chr>   <date>     <chr>   <chr>                <date>     <int>  <dbl>
@@ -1308,6 +1321,6 @@ responders.
 ### Further examples
 
 Further example usages of this function can be found in the
-[`vignette("bds_tte")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/bds_tte.md)
+[`vignette("bds_tte")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/bds_tte.md)
 and
-[`vignette("tte_analyses")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/tte_analyses.md).
+[`vignette("tte_analyses")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/tte_analyses.md).

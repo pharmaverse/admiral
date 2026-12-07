@@ -17,7 +17,8 @@ derive_vars_merged_lookup(
   filter_add = NULL,
   check_type = "warning",
   duplicate_msg = NULL,
-  print_not_mapped = TRUE
+  print_not_mapped = NULL,
+  check_not_mapped_type = "message"
 )
 ```
 
@@ -66,7 +67,7 @@ derive_vars_merged_lookup(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -86,12 +87,12 @@ derive_vars_merged_lookup(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -127,7 +128,7 @@ derive_vars_merged_lookup(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -162,6 +163,12 @@ derive_vars_merged_lookup(
 
   Variables defined by the `new_vars` argument can be used in the filter
   condition.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -211,8 +218,8 @@ derive_vars_merged_lookup(
 
 - print_not_mapped:
 
-  Print a list of unique `by_vars` values that do not have corresponding
-  records from the lookup table?
+  **\[deprecated\]** Print a list of unique `by_vars` values that do not
+  have corresponding records from the lookup table?
 
   Permitted values
 
@@ -220,7 +227,23 @@ derive_vars_merged_lookup(
 
   Default value
 
-  :   `TRUE`
+  :   `NULL`
+
+- check_not_mapped_type:
+
+  Check if any observations are not mapped?
+
+  If `"warning"`, `"message"`, or `"error"` is specified, the specified
+  message is issued if some records from the input dataset are not
+  mapped using the lookup table.
+
+  Permitted values
+
+  :   `"none"`, `"message"`, `"warning"`, `"error"`
+
+  Default value
+
+  :   `"message"`
 
 ## Value
 
@@ -234,19 +257,19 @@ table (by specifying `print_not_mapped = TRUE`).
 
 General Derivation Functions for all ADaMs that returns variable
 appended to dataset:
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_flag.md),
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_joined_exist_flag.md),
-[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_ef_msrc.md),
-[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_exist_flag.md),
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md),
-[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_relative_flag.md),
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_cat.md),
-[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_computed.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined_summary.md),
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md),
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md),
-[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_transposed.md)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md),
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md),
+[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_ef_msrc.md),
+[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_exist_flag.md),
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md),
+[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_relative_flag.md),
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_cat.md),
+[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_computed.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined_summary.md),
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md),
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md),
+[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_transposed.md)
 
 ## Examples
 
@@ -293,9 +316,10 @@ derive_vars_merged_lookup(
   dataset_add = param_lookup,
   by_vars = exprs(VSTESTCD),
   new_vars = exprs(PARAMCD, PARAM),
-  print_not_mapped = TRUE
+  check_not_mapped_type = "message"
 )
 #> All `VSTESTCD` are mapped.
+#> # An admiral dataset
 #> # A tibble: 21 × 8
 #>    STUDYID DOMAIN USUBJID VISIT       VSTESTCD VSTEST      PARAMCD PARAM        
 #>    <chr>   <chr>  <chr>   <chr>       <chr>    <chr>       <chr>   <chr>        

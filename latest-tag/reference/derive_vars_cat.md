@@ -24,7 +24,7 @@ derive_vars_cat(dataset, definition, by_vars = NULL)
 - definition:
 
   List of expressions created by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md).
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md).
   Must be in rectangular format and specified using the same syntax as
   when creating a `tibble` using the
   [`tribble()`](https://tibble.tidyverse.org/reference/tribble.html)
@@ -54,6 +54,12 @@ derive_vars_cat(dataset, definition, by_vars = NULL)
       exprs(~VSTEST,   ~condition,  ~AVALCAT1, ~AVALCA1N,
             "Height", AVAL >= 140, ">=140 cm",         1,
             "Height",  AVAL < 140,  "<140 cm",         2)
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Default value
 
@@ -115,19 +121,19 @@ to avoid overlap. In this case, the middle condition should be:
 
 General Derivation Functions for all ADaMs that returns variable
 appended to dataset:
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_flag.md),
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_joined_exist_flag.md),
-[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_ef_msrc.md),
-[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_exist_flag.md),
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md),
-[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_relative_flag.md),
-[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_computed.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined_summary.md),
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md),
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_lookup.md),
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md),
-[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_transposed.md)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md),
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md),
+[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_ef_msrc.md),
+[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_exist_flag.md),
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md),
+[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_relative_flag.md),
+[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_computed.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined_summary.md),
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md),
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_lookup.md),
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md),
+[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_transposed.md)
 
 ## Examples
 
@@ -169,6 +175,7 @@ match any condition will have `NA` values for the new variables.
       dataset = advs,
       definition = definition
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 6
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N NEWCOL
     #>   <chr>       <chr>  <dbl> <chr>       <dbl> <chr>
@@ -202,6 +209,7 @@ categories for both Height and Weight measurements using
       definition = definition2,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 5
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
     #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -233,6 +241,7 @@ avoid ambiguity, even though the function uses first-match logic.
       definition = definition3,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 5
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
     #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -273,6 +282,7 @@ ranges, which is common in laboratory data analysis.
         definition = definition_mcrit,
         by_vars = exprs(PARAM)
       )
+    #> # An admiral dataset
     #> # A tibble: 5 × 7
     #>   USUBJID     PARAM  AVAL AVALU ANRHI MCRIT1ML   MCRIT1MN
     #>   <chr>       <chr> <dbl> <chr> <dbl> <chr>         <dbl>
@@ -302,6 +312,7 @@ conditions cannot be evaluated.
       definition = definition4,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 5
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N
     #>   <chr>       <chr>  <dbl> <chr>       <dbl>
@@ -334,6 +345,7 @@ from the same set of conditions.
       definition = definition5,
       by_vars = exprs(VSTEST)
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 8
     #>   USUBJID     VSTEST  AVAL AVALCAT1 AVALCA1N AVALCAT2 AVALCA2N AVALCAT3
     #>   <chr>       <chr>  <dbl> <chr>       <dbl> <chr>       <dbl> <chr>

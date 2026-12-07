@@ -18,7 +18,7 @@ create_single_dose_dataset(
   lookup_table = dose_freq_lookup,
   lookup_column = CDISC_VALUE,
   nominal_time = NULL,
-  keep_source_vars = expr_c(get_admiral_option("subject_keys"), dose_freq, start_date,
+  keep_source_vars = c(get_admiral_option("subject_keys"), dose_freq, start_date,
     start_datetime, end_date, end_datetime)
 )
 ```
@@ -57,7 +57,7 @@ create_single_dose_dataset(
   A date object is expected. This object cannot contain `NA` values.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -73,7 +73,7 @@ create_single_dose_dataset(
   values.
 
   Refer to
-  [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+  [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
   to impute and derive a date-time from a date character vector to a
   date object.
 
@@ -92,7 +92,7 @@ create_single_dose_dataset(
   `NA` values.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -108,7 +108,7 @@ create_single_dose_dataset(
   values.
 
   Refer to
-  [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+  [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
   to impute and derive a date-time from a date character vector to a
   date object.
 
@@ -128,7 +128,7 @@ create_single_dose_dataset(
   table other than the default is used, it must have columns
   `DOSE_WINDOW`, `DOSE_COUNT`, and `CONVERSION_FACTOR`. The default
   table `dose_freq_lookup` is described in detail
-  [here](https:/pharmaverse.github.io/admiral/v1.5.0/reference/dose_freq_lookup.md).
+  [here](https:/pharmaverse.github.io/admiral/v1.6.0/reference/dose_freq_lookup.md).
 
   Permitted Values for `DOSE_WINDOW`: `"MINUTE"`, `"HOUR"`, `"DAY"`,
   `"WEEK"`, `"MONTH"`, `"YEAR"`
@@ -173,7 +173,7 @@ create_single_dose_dataset(
 
   Default value
 
-  :   `expr_c(get_admiral_option("subject_keys"), dose_freq, start_date, start_datetime, end_date, end_datetime)`
+  :   `c(get_admiral_option("subject_keys"), dose_freq, start_date, start_datetime, end_date, end_datetime)`
 
 ## Value
 
@@ -194,9 +194,9 @@ dataset unchanged.
 ## See also
 
 Creating auxiliary datasets:
-[`consolidate_metadata()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/consolidate_metadata.md),
-[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_period_dataset.md),
-[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_query_data.md)
+[`consolidate_metadata()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/consolidate_metadata.md),
+[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_period_dataset.md),
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md)
 
 ## Examples
 
@@ -219,6 +219,7 @@ data <- tribble(
 )
 
 create_single_dose_dataset(data)
+#> # An admiral dataset
 #> # A tibble: 9 × 5
 #>   STUDYID USUBJID EXDOSFRQ ASTDT      AENDT     
 #>   <chr>   <chr>   <chr>    <date>     <date>    
@@ -254,6 +255,7 @@ create_single_dose_dataset(data,
   start_datetime = ASTDTM,
   end_datetime = AENDTM
 )
+#> # An admiral dataset
 #> # A tibble: 6 × 7
 #>   STUDYID USUBJID EXDOSFRQ ASTDT      ASTDTM              AENDT     
 #>   <chr>   <chr>   <chr>    <date>     <dttm>              <date>    
@@ -289,6 +291,7 @@ create_single_dose_dataset(data,
     USUBJID, EXDOSFRQ, ASTDT, ASTDTM, AENDT, AENDTM, NFRLT
   )
 )
+#> # An admiral dataset
 #> # A tibble: 58 × 7
 #>    USUBJID EXDOSFRQ ASTDT      ASTDTM              AENDT     
 #>    <chr>   <chr>    <date>     <dttm>              <date>    
@@ -399,6 +402,7 @@ create_single_dose_dataset(
     DCUTDT, EXSTDT, EXSTDTM, EXENDT, EXENDTM, EXSTDTC, EXENDTC
   )
 )
+#> # An admiral dataset
 #> # A tibble: 553 × 12
 #>    STUDYID USUBJID EXTRT EXDOSE EXDOSFRQ DCUTDT     EXSTDT    
 #>    <chr>   <chr>   <chr>  <dbl> <chr>    <date>     <date>    

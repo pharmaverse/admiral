@@ -10,7 +10,7 @@ without visiting the [admiral](https://pharmaverse.github.io/admiral/)
 repository.
 
 As a reminder, you can create a starter script from a template using
-[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/use_ad_template.md),
+[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/use_ad_template.md),
 e.g.,
 
 ``` r
@@ -108,8 +108,8 @@ is_dates <- is %>%
     AVISITN = VISITNUM
   ) %>%
   # Assign nominal time to NFRLT in DAYS
-  # Special visits can be set to NA then can add more code to assign custom values
-  #   (i.e. UNSCHEDULED to 99999, etc.)
+  # Special visits are assigned custom values (the first matching condition is
+  #   used). The unit variable is not populated for these records.
   derive_var_nfrlt(
     new_var = NFRLT,
     new_var_unit = FRLTU,
@@ -117,14 +117,11 @@ is_dates <- is %>%
     tpt_var = ISTPT,
     visit_day = VISITDY,
     treatment_duration = 0,
-    set_values_to_na = str_detect(toupper(VISIT), "UNSCHED") | str_detect(toupper(VISIT), "TREATMENT DISC")
-  ) %>%
-  mutate(
-    NFRLT = case_when(
-      str_detect(toupper(VISIT), "TREATMENT DISC") ~ 99997,
-      str_detect(toupper(VISIT), "UNSCHED") ~ 99999,
-      TRUE ~ NFRLT
-    )
+    special_values = list(
+      nfrlt_special(condition = str_detect(toupper(VISIT), "TREATMENT DISC"), value = 99997),
+      nfrlt_special(condition = str_detect(toupper(VISIT), "UNSCHED"), value = 99999)
+    ),
+    keep_unit_for_special = FALSE
   ) %>%
   # Join ADSL with is (need TRTSDT for ADY derivation)
   derive_vars_merged(
@@ -266,10 +263,11 @@ is_aval <- is_basetype %>%
       ADATYPE == "ADA_BAB" & toupper(RESULTC) == "POSITIVE" & is.na(ISSTRESN) & !is.na(MRT) ~ MRT,
       TRUE ~ NA_real_
     ),
-    AVALC = case_when(
+    AVALC = if_else(
       # NABSTAT gets ISSTRESC, Standard ADA is set to NA as AVAL are numeric original results
-      ADATYPE == "ADA_NAB" ~ ISSTRESC,
-      TRUE ~ NA_character_
+      ADATYPE == "ADA_NAB",
+      ISSTRESC,
+      NA_character_
     ),
     AVALU = case_when(
       ADATYPE == "ADA_NAB" ~ ISSTRESU,
@@ -278,9 +276,10 @@ is_aval <- is_basetype %>%
       ~ "titer",
       TRUE ~ NA_character_
     ),
-    DTYPE = case_when(
-      ADATYPE == "ADA_BAB" & toupper(RESULTC) == "POSITIVE" & is.na(ISSTRESN) & !is.na(MRT) ~ "MRT",
-      TRUE ~ NA_character_
+    DTYPE = if_else(
+      ADATYPE == "ADA_BAB" & toupper(RESULTC) == "POSITIVE" & is.na(ISSTRESN) & !is.na(MRT),
+      "MRT",
+      NA_character_
     )
   )
 
@@ -614,32 +613,40 @@ per_tran_final <- per_tran_last %>%
       TRUE ~ NA_real_
     ),
     # Standard TRANADA and PERSADA based on TFLAGV = 1 (Induced)
-    TRANADA = case_when(
-      TFLAGV == 1 & ((COUNT_EXC_LAST == 1 | (COUNT_INC_LAST >= 2 & tdur < 16)) & is.na(LFLAGPOS)) ~ 1,
-      TRUE ~ NA_integer_
+    TRANADA = if_else(
+      TFLAGV == 1 & ((COUNT_EXC_LAST == 1 | (COUNT_INC_LAST >= 2 & tdur < 16)) & is.na(LFLAGPOS)),
+      1,
+      NA_integer_
     ),
-    PERSADA = case_when(
+    PERSADA = if_else(
       TFLAGV == 1 & (COUNT_INC_LAST == 1 & (COUNT_EXC_LAST <= 0 | is.na(COUNT_EXC_LAST)) |
-        (COUNT_INC_LAST >= 2 & tdur >= 16) | LFLAGPOS == 1) ~ 1,
-      TRUE ~ NA_integer_
+        (COUNT_INC_LAST >= 2 & tdur >= 16) | LFLAGPOS == 1),
+      1,
+      NA_integer_
     ),
     # These TRANADAE and PERSADAE based on TFLAGV = 1 or TFLAGV=2 (Induced or Enhanced)
-    TRANADAE = case_when(
-      TFLAGV >= 1 & ((COUNT_EXC_LAST == 1 | (COUNT_INC_LAST >= 2 & tdur < 16)) & is.na(LFLAGPOS)) ~ 1,
-      TRUE ~ NA_integer_
+    TRANADAE = if_else(
+      TFLAGV >= 1 & ((COUNT_EXC_LAST == 1 | (COUNT_INC_LAST >= 2 & tdur < 16)) & is.na(LFLAGPOS)),
+      1,
+      NA_integer_
     ),
-    PERSADAE = case_when(
+    PERSADAE = if_else(
       TFLAGV >= 1 & (COUNT_INC_LAST == 1 & (COUNT_EXC_LAST <= 0 | is.na(COUNT_EXC_LAST)) |
-        (COUNT_INC_LAST >= 2 & tdur >= 16) | LFLAGPOS == 1) ~ 1,
-      TRUE ~ NA_integer_
+        (COUNT_INC_LAST >= 2 & tdur >= 16) | LFLAGPOS == 1),
+      1,
+      NA_integer_
     ),
-    INDUCED = case_when(
-      TFLAGV == 1 ~ "Y",
-      TRUE ~ "N"
+    INDUCED = if_else(
+      TFLAGV == 1,
+      "Y",
+      "N",
+      missing = "N"
     ),
-    ENHANCED = case_when(
-      TFLAGV == 2 ~ "Y",
-      TRUE ~ "N"
+    ENHANCED = if_else(
+      TFLAGV == 2,
+      "Y",
+      "N",
+      missing = "N"
     )
   ) %>%
   # Drop temporary variables that do not need to be merged into main ADAB
@@ -660,21 +667,25 @@ main_aab_rtimes <- main_aab_pertran %>%
     ATPT = ISTPT,
     ADADUR = round(ADADUR, digits = 4),
     TIMADA = round(TIMADA, digits = 4),
-    PERSADA = case_when(
-      is.na(PERSADA) ~ 0,
-      TRUE ~ PERSADA
+    PERSADA = if_else(
+      is.na(PERSADA),
+      0,
+      PERSADA
     ),
-    PERSADAE = case_when(
-      is.na(PERSADAE) ~ 0,
-      TRUE ~ PERSADAE
+    PERSADAE = if_else(
+      is.na(PERSADAE),
+      0,
+      PERSADAE
     ),
-    TRANADA = case_when(
-      is.na(TRANADA) ~ 0,
-      TRUE ~ TRANADA
+    TRANADA = if_else(
+      is.na(TRANADA),
+      0,
+      TRANADA
     ),
-    TRANADAE = case_when(
-      is.na(TRANADAE) ~ 0,
-      TRUE ~ TRANADAE
+    TRANADAE = if_else(
+      is.na(TRANADAE),
+      0,
+      TRANADAE
     ),
     NABSTAT = nabstat_opt1
   )
@@ -877,9 +888,11 @@ adab_incucd <- core_aab %>%
   mutate(
     PARAMCD = "INDUCDy",
     PARAM = paste("Treatment induced ADA,", PARCAT1, sep = " "),
-    AVAL = case_when(
-      TFLAG == 1 ~ 1,
-      TRUE ~ 0
+    AVAL = if_else(
+      TFLAG == 1,
+      1,
+      0,
+      missing = 0
     ),
     AVALC = case_when(
       AVAL == 1 ~ "Y",
@@ -899,9 +912,11 @@ adab_enhanc <- core_aab %>%
   mutate(
     PARAMCD = "ENHANCy",
     PARAM = paste("Treatment enhanced ADA,", PARCAT1, sep = " "),
-    AVAL = case_when(
-      TFLAG == 2 ~ 1,
-      TRUE ~ 0
+    AVAL = if_else(
+      TFLAG == 2,
+      1,
+      0,
+      missing = 0
     ),
     AVALC = case_when(
       AVAL == 1 ~ "Y",
@@ -921,9 +936,11 @@ adab_emerpos <- core_aab %>%
   mutate(
     PARAMCD = "EMERPOSy",
     PARAM = paste("Treatment Emergent - Positive,", PARCAT1, sep = " "),
-    AVAL = case_when(
-      PBFLAG == 1 ~ 1,
-      TRUE ~ 0
+    AVAL = if_else(
+      PBFLAG == 1,
+      1,
+      0,
+      missing = 0
     ),
     AVALC = case_when(
       AVAL == 1 ~ "Y",
@@ -943,9 +960,11 @@ adab_trunaff <- core_aab %>%
   mutate(
     PARAMCD = "TRUNAFFy",
     PARAM = paste("Treatment unaffected,", PARCAT1, sep = " "),
-    AVAL = case_when(
-      TFLAG == 3 ~ 1,
-      TRUE ~ 0
+    AVAL = if_else(
+      TFLAG == 3,
+      1,
+      0,
+      missing = 0
     ),
     AVALC = case_when(
       AVAL == 1 ~ "Y",
@@ -965,9 +984,11 @@ adab_emerneg <- core_aab %>%
   mutate(
     PARAMCD = "EMERNEGy",
     PARAM = paste("Treatment Emergent - Negative,", PARCAT1, sep = " "),
-    AVAL = case_when(
-      PBFLAG == 0 ~ 1,
-      TRUE ~ 0
+    AVAL = if_else(
+      PBFLAG == 0,
+      1,
+      0,
+      missing = 0
     ),
     AVALC = case_when(
       AVAL == 1 ~ "Y",
@@ -987,9 +1008,10 @@ adab_notrrel <- core_aab %>%
   mutate(
     PARAMCD = "NOTRRELy",
     PARAM = paste("No treatment related ADA,", PARCAT1, sep = " "),
-    AVAL = case_when(
-      is.na(PBFLAG) ~ 1,
-      TRUE ~ 0
+    AVAL = if_else(
+      is.na(PBFLAG),
+      1,
+      0
     ),
     AVALC = case_when(
       AVAL == 1 ~ "Y",
@@ -1233,14 +1255,17 @@ adab_params <- adab_adafl %>%
   ) %>%
   # for the original data, assign PARAM
   mutate(
-    PARAM = case_when(
-      !is.na(PARAM_SUFFIX) ~ paste(PARAM, PARAM_SUFFIX, sep = " "),
-      TRUE ~ PARAM
+    PARAM = if_else(
+      !is.na(PARAM_SUFFIX),
+      paste(PARAM, PARAM_SUFFIX, sep = " "),
+      PARAM
     ),
     # Example to assign PARAMCD based on ADAPARM assigned at program start (SDTM.IS < v2.0)
-    PARAMCD = case_when(
-      PARAMCD == ADAPARM ~ PARAMCD,
-      TRUE ~ PARAMCD_NEW
+    PARAMCD = if_else(
+      PARAMCD == ADAPARM,
+      PARAMCD,
+      PARAMCD_NEW,
+      missing = PARAMCD_NEW
     ),
     # Example to assign PARAMCD based ISTESTCD type and last 5 chars of ISBDAGNT (SDTM.IS >= v2.0)
     PARAMCD = case_when(
@@ -1291,6 +1316,20 @@ adab <- adab_prefinal %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# ---- Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adab <- admiral_df(
+  adab,
+  dataset_name = "ADAB",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARCAT1, PARAMCD, BASETYPE, NFRLT, AFRLT, ISSEQ
+  )
+)
+
+summary(adab, adsl = adsl)
+
 # ---- Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -1380,13 +1419,6 @@ adae <- ae %>%
     new_vars = adsl_vars,
     by = exprs(STUDYID, USUBJID)
   ) %>%
-  ## Derive analysis start time ----
-  derive_vars_dtm(
-    dtc = AESTDTC,
-    new_vars_prefix = "AST",
-    highest_imputation = "M",
-    min_dates = exprs(TRTSDT)
-  ) %>%
   ## Derive analysis end time ----
   derive_vars_dtm(
     dtc = AEENDTC,
@@ -1395,6 +1427,14 @@ adae <- ae %>%
     date_imputation = "last",
     time_imputation = "last",
     max_dates = exprs(DTHDT, EOSDT)
+  ) %>%
+  ## Derive analysis start time ----
+  derive_vars_dtm(
+    dtc = AESTDTC,
+    new_vars_prefix = "AST",
+    highest_imputation = "M",
+    min_dates = exprs(TRTSDT),
+    max_dates_strict = exprs(AENDTM) # ensure the start time is not after the end time
   ) %>%
   ## Derive analysis end/start date ----
   derive_vars_dtm_to_dt(exprs(ASTDTM, AENDTM)) %>%
@@ -1485,6 +1525,18 @@ adae <- adae %>%
     by_vars = exprs(STUDYID, USUBJID)
   )
 
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adae <- admiral_df(
+  adae,
+  dataset_name = "ADAE",
+  dataset_keys = exprs(STUDYID, USUBJID, AESEQ)
+)
+
+summary(adae, adsl = adsl)
 
 # Save output ----
 
@@ -1636,6 +1688,18 @@ adcm <- adcm %>%
   )
 
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adcm <- admiral_df(
+  adcm,
+  dataset_name = "ADCM",
+  dataset_keys = exprs(STUDYID, USUBJID, CMSEQ)
+)
+
+summary(adcm, adsl = adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -1746,7 +1810,8 @@ adeg <- adeg %>%
   derive_vars_merged_lookup(
     dataset_add = param_lookup,
     new_vars = exprs(PARAMCD),
-    by_vars = exprs(EGTESTCD)
+    by_vars = exprs(EGTESTCD),
+    check_not_mapped_type = "warning"
   ) %>%
   ## Calculate AVAL and AVALC ----
   mutate(
@@ -1963,6 +2028,20 @@ adeg <- adeg %>%
     by_vars = exprs(STUDYID, USUBJID)
   )
 
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adeg <- admiral_df(
+  adeg,
+  dataset_name = "ADEG",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, ADT, AVISITN, VISITNUM, ATPTN, DTYPE
+  )
+)
+
+summary(adeg, adsl = adsl)
 
 # Save output ----
 
@@ -2304,6 +2383,20 @@ adex <- adex %>%
 # This process will be based on your metadata, no example given for this reason
 # ...
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adex <- admiral_df(
+  adex,
+  dataset_name = "ADEX",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARCAT1, ASTDT, VISIT, VISITNUM, EXSEQ, PARAMCD
+  )
+)
+
+summary(adex, adsl = adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -2361,7 +2454,7 @@ param_lookup <- tibble::tribble(
   "BUN",        "BUN",                     "Blood Urea Nitrogen (mmol/L)",       9,
   "CA",          "CA",                                 "Calcium (mmol/L)",      10,
   "CHOL",    "CHOLES",                             "Cholesterol (mmol/L)",      11,
-  "CK",          "CK",                          "Creatinine Kinase (U/L)",      12,
+  "CK",          "CK",                            "Creatine Kinase (U/L)",      12,
   "CL",          "CL",                                "Chloride (mmol/L)",      13,
   "COLOR",    "COLOR",                                            "Color",      14,
   "CREAT",    "CREAT",                              "Creatinine (umol/L)",      15,
@@ -2427,7 +2520,7 @@ adlb <- adlb %>%
     new_vars = exprs(PARAMCD, PARAM, PARAMN),
     by_vars = exprs(LBTESTCD),
     check_type = "none",
-    print_not_mapped = FALSE
+    check_not_mapped_type = "warning"
   ) %>%
   ## Calculate PARCAT1 AVAL AVALC ANRLO ANRHI ----
   mutate(
@@ -2485,9 +2578,11 @@ adlb <- adlb %>%
       !is.na(VISIT) ~ str_to_title(VISIT),
       TRUE ~ NA_character_
     ),
-    AVISITN = case_when(
-      AVISIT == "Baseline" ~ 0,
-      !is.na(VISITNUM) ~ VISITNUM
+    AVISITN = if_else(
+      AVISIT == "Baseline",
+      0,
+      VISITNUM,
+      missing = VISITNUM
     )
   )
 
@@ -2770,6 +2865,18 @@ adlb <- adlb %>%
 # This process will be based on your metadata, no example given for this reason
 # ...
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adlb <- admiral_df(
+  adlb,
+  dataset_name = "ADLB",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, ADT, AVISITN, VISITNUM)
+)
+
+summary(adlb, adsl = adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -2873,6 +2980,18 @@ hylaw_params <- derive_param_exist_flag(
 # Row bind back to relevant adlb-like dataset
 adlbhy <- adlb_annotated %>%
   bind_rows(hylaw_params)
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset
+adlbhy <- admiral_df(
+  adlbhy,
+  dataset_name = "ADLBHY",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, ADT)
+)
+
+summary(adlbhy)
 
 # Change to whichever directory you want to save the dataset in
 dir <- tools::R_user_dir("admiral_templates_data", which = "cache")
@@ -3058,6 +3177,18 @@ admh <- admh %>%
 # This process will be based on your metadata, no example given for this reason
 # ...
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admh <- admiral_df(
+  admh,
+  dataset_name = "ADMH",
+  dataset_keys = exprs(STUDYID, USUBJID, MHSEQ)
+)
+
+summary(admh, adsl = adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -3189,9 +3320,10 @@ ex_dates <- ex %>%
     visit_day = VISITDY
   ) %>%
   # Set missing end dates to start date
-  mutate(AENDTM = case_when(
-    is.na(AENDTM) ~ ASTDTM,
-    TRUE ~ AENDTM
+  mutate(AENDTM = if_else(
+    is.na(AENDTM),
+    ASTDTM,
+    AENDTM
   )) %>%
   # Derive dates from date/times
   derive_vars_dtm_to_dt(exprs(ASTDTM)) %>%
@@ -3396,9 +3528,11 @@ adpc_nrrlt <- adpc_arrlt %>%
       is.na(NFRLT_prev) ~ NFRLT - min_NFRLT,
       TRUE ~ NFRLT - NFRLT_prev
     ),
-    NXRLT = case_when(
-      EVID == 1 ~ 0,
-      TRUE ~ NFRLT - NFRLT_next
+    NXRLT = if_else(
+      EVID == 1,
+      0,
+      NFRLT - NFRLT_next,
+      missing = NFRLT - NFRLT_next
     )
   )
 
@@ -3411,13 +3545,17 @@ adpc_nrrlt <- adpc_arrlt %>%
 adpc_aval <- adpc_nrrlt %>%
   mutate(
     PARCAT1 = PCSPEC,
-    ATPTN = case_when(
-      EVID == 1 ~ 0,
-      TRUE ~ PCTPTNUM
+    ATPTN = if_else(
+      EVID == 1,
+      0,
+      PCTPTNUM,
+      missing = PCTPTNUM
     ),
-    ATPT = case_when(
-      EVID == 1 ~ "Dose",
-      TRUE ~ PCTPT
+    ATPT = if_else(
+      EVID == 1,
+      "Dose",
+      PCTPT,
+      missing = PCTPT
     ),
     ATPTREF = case_when(
       EVID == 1 ~ AVISIT,
@@ -3446,13 +3584,17 @@ adpc_aval <- adpc_nrrlt %>%
     PARAMCD = coalesce(PCTESTCD, "DOSE"),
     ALLOQ = PCLLOQ,
     # Derive AVAL
-    AVAL = case_when(
-      EVID == 1 ~ EXDOSE,
-      TRUE ~ PCSTRESN
+    AVAL = if_else(
+      EVID == 1,
+      EXDOSE,
+      PCSTRESN,
+      missing = PCSTRESN
     ),
-    AVALU = case_when(
-      EVID == 1 ~ EXDOSU,
-      TRUE ~ PCSTRESU
+    AVALU = if_else(
+      EVID == 1,
+      EXDOSU,
+      PCSTRESU,
+      missing = PCSTRESU
     ),
     AVALCAT1 = if_else(PCSTRESC == "<BLQ", PCSTRESC, prettyNum(signif(AVAL, digits = 3))),
   ) %>%
@@ -3507,9 +3649,10 @@ adpc_dtype <- bind_rows(adpc_lloq, dtype) %>%
   arrange(STUDYID, USUBJID, BASETYPE, ADTM, NFRLT) %>%
   mutate(
     # Derive baseline flag for pre-dose records
-    ABLFL = case_when(
-      ATPT == "Pre-dose" & !is.na(AVAL) ~ "Y",
-      TRUE ~ NA_character_
+    ABLFL = if_else(
+      ATPT == "Pre-dose" & !is.na(AVAL),
+      "Y",
+      NA_character_
     ),
     # Derive MRRLT, ANL01FL and ANL02FL
     MRRLT = if_else(ARRLT < 0, 0, ARRLT),
@@ -3587,6 +3730,20 @@ adpc <- adpc_baselines %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# ---- Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adpc <- admiral_df(
+  adpc,
+  dataset_name = "ADPC",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, ADTM, BASETYPE, AVISITN, ATPTN, PARCAT1, DTYPE
+  )
+)
+
+summary(adpc, adsl = adsl)
+
 # ---- Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -3742,6 +3899,18 @@ adpp <- adpp_avisit %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adpp <- admiral_df(
+  adpp,
+  dataset_name = "ADPP",
+  dataset_keys = exprs(STUDYID, USUBJID, SRCSEQ)
+)
+
+summary(adpp, adsl = admiral_adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -3870,9 +4039,10 @@ ex_dates <- ex %>%
     visit_day = VISITDY
   ) %>%
   # Set missing end dates to start date
-  mutate(AENDTM = case_when(
-    is.na(AENDTM) ~ ASTDTM,
-    TRUE ~ AENDTM
+  mutate(AENDTM = if_else(
+    is.na(AENDTM),
+    ASTDTM,
+    AENDTM
   )) %>%
   # Derive dates from date/times
   derive_vars_dtm_to_dt(exprs(ASTDTM)) %>%
@@ -4036,9 +4206,11 @@ adppk_aval <- adppk_aprlt %>%
       TRT01P == "Placebo" ~ 0
     ),
     # Derive PARAMCD
-    PARAMCD = case_when(
-      EVID == 1 ~ "DOSE",
-      TRUE ~ PCTESTCD
+    PARAMCD = if_else(
+      EVID == 1,
+      "DOSE",
+      PCTESTCD,
+      missing = PCTESTCD
     ),
     ALLOQ = PCLLOQ,
     # Derive CMT
@@ -4048,24 +4220,30 @@ adppk_aval <- adppk_aprlt %>%
       TRUE ~ 3
     ),
     # Derive BLQFL/BLQFN
-    BLQFL = case_when(
-      PCSTRESC == "<BLQ" ~ "Y",
-      TRUE ~ "N"
+    BLQFL = if_else(
+      PCSTRESC == "<BLQ",
+      "Y",
+      "N",
+      missing = "N"
     ),
-    BLQFN = case_when(
-      PCSTRESC == "<BLQ" ~ 1,
-      TRUE ~ 0
+    BLQFN = if_else(
+      PCSTRESC == "<BLQ",
+      1,
+      0,
+      missing = 0
     ),
-    AMT = case_when(
-      EVID == 1 ~ EXDOSE,
-      TRUE ~ NA_real_
+    AMT = if_else(
+      EVID == 1,
+      EXDOSE,
+      NA_real_
     ),
     # Derive DV and AVAL
     DV = PCSTRESN,
     AVAL = DV,
-    DVL = case_when(
-      DV != 0 ~ log(DV),
-      TRUE ~ NA_real_
+    DVL = if_else(
+      DV != 0,
+      log(DV),
+      NA_real_
     ),
     # Derive MDV
     MDV = case_when(
@@ -4073,9 +4251,11 @@ adppk_aval <- adppk_aprlt %>%
       is.na(DV) ~ 1,
       TRUE ~ 0
     ),
-    AVALU = case_when(
-      EVID == 1 ~ NA_character_,
-      TRUE ~ PCSTRESU
+    AVALU = if_else(
+      EVID == 1,
+      NA_character_,
+      PCSTRESU,
+      missing = PCSTRESU
     ),
     UDTC = coalesce(PCDTC, EXSTDTC),
     II = if_else(EVID == 1, 1, 0),
@@ -4154,14 +4334,17 @@ covar <- adsl %>%
     COHORT = ARMN,
     COHORTC = ARM,
     ROUTE = unique(ex$EXROUTE),
-    ROUTEN = case_when(
-      ROUTE == "TRANSDERMAL" ~ 3,
-      TRUE ~ NA_real_
+    ROUTEN = if_else(
+      ROUTE == "TRANSDERMAL",
+      3,
+      NA_real_
     ),
     FORM = unique(ex$EXDOSFRM),
-    FORMN = case_when(
-      FORM == "PATCH" ~ 3,
-      TRUE ~ 4
+    FORMN = if_else(
+      FORM == "PATCH",
+      3,
+      4,
+      missing = 4
     )
   ) %>%
   select(
@@ -4227,6 +4410,18 @@ adppk <- adppk_aseq %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+# ---- Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+adppk <- admiral_df(
+  adppk,
+  dataset_name = "ADPPK",
+  dataset_keys = exprs(STUDYID, USUBJID, AFRLT, EVID, CMT)
+)
+
+summary(adppk, adsl = adsl)
+
 # ---- Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -4532,6 +4727,18 @@ adsl <- adsl %>%
   )
 
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset
+adsl <- admiral_df(
+  adsl,
+  dataset_name = "ADSL",
+  dataset_keys = exprs(STUDYID, USUBJID)
+)
+
+summary(adsl)
+
 # Save output ----
 
 # Change to whichever directory you want to save the dataset in
@@ -4631,7 +4838,8 @@ advs <- advs %>%
   derive_vars_merged_lookup(
     dataset_add = param_lookup,
     new_vars = exprs(PARAMCD),
-    by_vars = exprs(VSTESTCD)
+    by_vars = exprs(VSTESTCD),
+    check_not_mapped_type = "warning"
   ) %>%
   ## Calculate AVAL and AVALC ----
   # AVALC should only be mapped if it contains non-redundant information.
@@ -4840,6 +5048,20 @@ advs <- advs %>%
 # Final Steps, Select final variables and Add labels
 # This process will be based on your metadata, no example given for this reason
 # ...
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+advs <- admiral_df(
+  advs,
+  dataset_name = "ADVS",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, ADT, AVISITN, VISITNUM, ATPTN, DTYPE
+  )
+)
+
+summary(advs, adsl = adsl)
 
 # Save output ----
 

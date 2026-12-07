@@ -35,9 +35,11 @@ No return value, called for side effects
 ## See also
 
 Utilities for printing:
-[`print.adam_templates()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/print.adam_templates.md),
-[`print.duplicates()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/print.duplicates.md),
-[`print_named_list()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/print_named_list.md)
+[`print.adam_templates()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/print.adam_templates.md),
+[`print.admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/print.admiral_df.md),
+[`print.duplicates()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/print.duplicates.md),
+[`print.summary_admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/print.summary_admiral_df.md),
+[`print_named_list()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/print_named_list.md)
 
 ## Examples
 

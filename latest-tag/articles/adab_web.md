@@ -125,7 +125,7 @@ reference dose and time from first dose.
 Common variables as such `AVISIT`, `AVISITN`, `FRLTU` are assigned.
 
 Compute `NFRLT` using
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_nfrlt.md)
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md)
 to add nominal time from first dose. A common source is `IS.VISITDY`.
 `IS.VISIT` information can also be parsed for timing values or to assign
 values for special visits (i.e. “Treatment Discontinuation”,
@@ -133,7 +133,7 @@ values for special visits (i.e. “Treatment Discontinuation”,
 from `IS.VISIT`.
 
 We use
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md)
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md)
 to merge `ADSL.TRTSDT` and compute `ADY`. `ADY` is assumed to be based
 on the `ADSL.TRTSDT` while `ADAB.AFRLT` is based on the matching
 `EX.EXTRT` for the corresponding `IS` analytes.
@@ -141,7 +141,7 @@ on the `ADSL.TRTSDT` while `ADAB.AFRLT` is based on the matching
 If `IS.ISDTC` is missing the time part, “00:00” is used for the
 imputation. Individual companies and studies may have custom imputation
 methods. If this is the case, the function
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
 would be either replaced or post-processed to get the desired imputed
 time part. For example, a method might be to use the time part from
 `EX.EXSTDTC` (matched by the `IS` and `EX` date parts), then the
@@ -191,8 +191,8 @@ is_dates <- is %>%
     AVISITN = VISITNUM
   ) %>%
   # Assign nominal time to NFRLT in DAYS
-  # Special visits can be set to NA then can add more code to assign custom values
-  #   (i.e. UNSCHEDULED to 99999, etc.)
+  # Special visits are assigned custom values (the first matching condition is
+  #   used). The unit variable is not populated for these records.
   derive_var_nfrlt(
     new_var = NFRLT,
     new_var_unit = FRLTU,
@@ -200,14 +200,11 @@ is_dates <- is %>%
     tpt_var = ISTPT,
     visit_day = VISITDY,
     treatment_duration = 0,
-    set_values_to_na = str_detect(toupper(VISIT), "UNSCHED") | str_detect(toupper(VISIT), "TREATMENT DISC")
-  ) %>%
-  mutate(
-    NFRLT = case_when(
-      str_detect(toupper(VISIT), "TREATMENT DISC") ~ 99997,
-      str_detect(toupper(VISIT), "UNSCHED") ~ 99999,
-      TRUE ~ NFRLT
-    )
+    special_values = list(
+      nfrlt_special(condition = str_detect(toupper(VISIT), "TREATMENT DISC"), value = 99997),
+      nfrlt_special(condition = str_detect(toupper(VISIT), "UNSCHED"), value = 99999)
+    ),
+    keep_unit_for_special = FALSE
   ) %>%
   # Join ADSL with is (need TRTSDT for ADY derivation)
   derive_vars_merged(
@@ -237,7 +234,7 @@ At this step, we stage the `EX` data. Filter the data as desired to
 match the `IS` analyte(s). As with the `IS` dataset staging, `DRUG` is
 also assigned as a common merge variable. `NFRLT` is assigned to the
 `EX` data from `EX.VISITDY` using
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_nfrlt.md).
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md).
 Note that `NFRLT` is not needed for this template but added for optional
 usage or data reviews.
 
@@ -245,14 +242,14 @@ Assign `ASTDTM` using `EX.EXSTDTC`. As previously described with
 `IS.ISDTC`, if `EX.EXSTDTC` is missing the time part, “00:00” is used
 for the imputation. Individual companies and studies may have custom
 imputation methods. If this is the case, the function
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
 would be either replaced or post-processed to get the desired imputed
 time part. For example a method might be to use the time part from
 `IS.ISDTC` (matched by the `IS` and `EX` date parts), then the `EX`
 missing time is adjusted for pre-dose sampling planned time. User would
 add custom code for this. `AENDTM` from `EX.EXENDTC` is also computed in
 case needed. Both dates then create date part variables using
-[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm_to_dt.md)
+[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_dt.md)
 
 ``` r
 # ---- Get dosing information ----
@@ -305,7 +302,7 @@ ex_dates <- ex %>%
 ```
 
 At this step, we use
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md)
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md)
 to join our prepared `EX` data into the prepared `IS` data to compute
 `FANLDTM`, `AFRLT` and keep `FANLTMF` from `ASTTMF` in case the first
 dose timepart was imputed.
@@ -746,20 +743,20 @@ by `BASETYPE`, `ADATYPE`, `ADAPARM`.
 
 The key analysis variables computed in this section are:
 
-| Variable   | Meaning                                                                                                                                                                                                                                                                                                             |
-|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `FPPDT`    | Date of first ADA Positive                                                                                                                                                                                                                                                                                          |
-| `LPPDT`    | Date of Last ADA Positive                                                                                                                                                                                                                                                                                           |
-| `ADADUR`   | Duration of ADA (`LPPDT` - `FPPDT`)                                                                                                                                                                                                                                                                                 |
-| `TIMADA`   | Time to ADA Positive (from date of first of dose of corresponding drug)                                                                                                                                                                                                                                             |
-| `INDUCED`  | Negative at Baseline to Positive Post-Baseline                                                                                                                                                                                                                                                                      |
-| `ENHANCED` | Positive at Baseline to Positive Post-Baseline where `CHG` \>= 0.60                                                                                                                                                                                                                                                 |
-| `TRANADA`  | Transient ADA (either of): (1) `INDUCED` and Positive at any post-baseline (other than the last result) or (2) `INDUCED`and multiple post baseline positive (other than the last result) and duration between the first and last positive is \< 16 weeks                                                            |
-| `PERSADA`  | Persistent ADA (either of): (1) `INDUCED` and Positive at the last post-baseline result or (2) `INDUCED` and multiple post-baseline positive (other than the last result) and duration between the first and last positive is \>= 16 weeks                                                                          |
+| Variable | Meaning |
+|----|----|
+| `FPPDT` | Date of first ADA Positive |
+| `LPPDT` | Date of Last ADA Positive |
+| `ADADUR` | Duration of ADA (`LPPDT` - `FPPDT`) |
+| `TIMADA` | Time to ADA Positive (from date of first of dose of corresponding drug) |
+| `INDUCED` | Negative at Baseline to Positive Post-Baseline |
+| `ENHANCED` | Positive at Baseline to Positive Post-Baseline where `CHG` \>= 0.60 |
+| `TRANADA` | Transient ADA (either of): (1) `INDUCED` and Positive at any post-baseline (other than the last result) or (2) `INDUCED`and multiple post baseline positive (other than the last result) and duration between the first and last positive is \< 16 weeks |
+| `PERSADA` | Persistent ADA (either of): (1) `INDUCED` and Positive at the last post-baseline result or (2) `INDUCED` and multiple post-baseline positive (other than the last result) and duration between the first and last positive is \>= 16 weeks |
 | `TRANADAE` | Any Treatment Emergent Transient ADA (either of): (1) `INDUCED` or `ENHANCED` and Positive at any post-baseline (other than the last result) or (2) `INDUCED` or `ENHANCED` and multiple post-baseline positive (other than the last result) and duration between the first and last positive result is \< 16 weeks |
-| `PERSADAE` | Any Treatment Emergent Persistent ADA (either of): (1) `INDUCED` or `ENHANCED` and Positive at the last post-baseline result or (2) `INDUCED` or `ENHANCED` and multiple post-baseline positive (other than the last result) and duration between the first and last positive is \>= 16 weeks                       |
-| `ADABLPFL` | Baseline ADA Evaluable - a baseline record exists (`ABLFL = "Y"`)                                                                                                                                                                                                                                                   |
-| `ADPBFPFL` | Post-Baseline ADA Evaluable - At least one valid (non-missing) post-baseline result                                                                                                                                                                                                                                 |
+| `PERSADAE` | Any Treatment Emergent Persistent ADA (either of): (1) `INDUCED` or `ENHANCED` and Positive at the last post-baseline result or (2) `INDUCED` or `ENHANCED` and multiple post-baseline positive (other than the last result) and duration between the first and last positive is \>= 16 weeks |
+| `ADABLPFL` | Baseline ADA Evaluable - a baseline record exists (`ABLFL = "Y"`) |
+| `ADPBFPFL` | Post-Baseline ADA Evaluable - At least one valid (non-missing) post-baseline result |
 
 ``` r
 # Put TFLAG, BFLAG and PBFLAG and the nabstat_ variables onto the main

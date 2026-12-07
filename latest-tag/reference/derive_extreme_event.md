@@ -4,7 +4,7 @@ Add the first available record from `events` for each by group as new
 records, all variables of the selected observation are kept. It can be
 used for selecting the extreme observation from a series of user-defined
 events. This distinguishes `derive_extreme_event()` from
-[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_records.md),
+[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_records.md),
 where extreme records are derived based on certain order of existing
 variables.
 
@@ -49,7 +49,7 @@ derive_extreme_event(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -61,9 +61,9 @@ derive_extreme_event(
   Conditions and new values defining events
 
   A list of
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
   or
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
   objects is expected. Only observations listed in the `events` are
   considered for deriving extreme event. If multiple records meet the
   filter `condition`, take the first record sorted by `order`. The data
@@ -72,17 +72,17 @@ derive_extreme_event(
   [`any()`](https://rdrr.io/r/base/any.html) can be used in `condition`.
 
   For
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
   events the observations are selected by calling
-  [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/filter_joined.md).
+  [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md).
   The `condition` field is passed to the `filter_join` argument.
 
   Permitted values
 
   :   an
-      [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+      [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
       or
-      [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md)
+      [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
       object
 
   Default value
@@ -119,12 +119,12 @@ derive_extreme_event(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -152,9 +152,9 @@ derive_extreme_event(
   Source datasets
 
   A named list of datasets is expected. The `dataset_name` field of
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
   and
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
   refers to the dataset provided in the list.
 
   Permitted values
@@ -205,7 +205,7 @@ derive_extreme_event(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(AVALC = VSSTRESC, AVAL = yn_to_numeric(AVALC))`
 
   Default value
@@ -225,7 +225,7 @@ derive_extreme_event(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -246,7 +246,7 @@ added as new observations.
         (`mode`) observation per by group (`by_vars`) is selected.
 
         If the event is of class `event_joined`,
-        [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/filter_joined.md)
+        [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md)
         is called to select the observations.
 
     2.  The variables specified by the `set_values_to` field of the
@@ -277,37 +277,37 @@ added as new observations.
 **Note:** This function creates temporary datasets which may be much
 bigger than the input datasets. If this causes memory issues, please try
 setting the admiral option `save_memory` to `TRUE` (see
-[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md)).
+[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md)).
 This reduces the memory consumption but increases the run-time.
 
 ## See also
 
-[`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md),
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md),
-[`derive_vars_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_extreme_event.md)
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
+[`derive_vars_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_extreme_event.md)
 
 BDS-Findings Functions for adding Parameters/Records:
-[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/default_qtc_paramcd.md),
-[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_basetype_records.md),
-[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_expected_records.md),
-[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_records.md),
-[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_locf_records.md),
-[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bmi.md),
-[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bsa.md),
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_computed.md),
-[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_doseint.md),
-[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exist_flag.md),
-[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exposure.md),
-[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_framingham.md),
-[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_map.md),
-[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_qtc.md),
-[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_rr.md),
-[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_wbc_abs.md),
-[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_summary_records.md)
+[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/default_qtc_paramcd.md),
+[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_basetype_records.md),
+[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_expected_records.md),
+[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_records.md),
+[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_locf_records.md),
+[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bmi.md),
+[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bsa.md),
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md),
+[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_doseint.md),
+[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exist_flag.md),
+[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exposure.md),
+[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_framingham.md),
+[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_map.md),
+[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_qtc.md),
+[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_rr.md),
+[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_wbc_abs.md),
+[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_summary_records.md)
 
 ## Examples
 
-### Add a new record for the worst observation using [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md) objects
+### Add a new record for the worst observation using [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md) objects
 
 For each subject, the observation containing the worst sleeping problem
 (if any exist) should be identified and added as a new record, retaining
@@ -321,7 +321,7 @@ observation occurring at the latest day.
 
 - The sets of possible sleeping problems are passed through the `events`
   argument as
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
   objects. Each event contains a `condition` which may or may not be
   satisfied by each record (or possibly a group of records) within the
   input dataset `dataset`. Summary functions such as
@@ -333,9 +333,9 @@ observation occurring at the latest day.
   derived. Note that in this example, as no condition involves analysis
   of **cross-comparison values of within records**, it is sufficient to
   use
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
   objects rather than
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md) -
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md) -
   see the next example for a more complex condition.
 
 - If any subject has one or more records satisfying the conditions from
@@ -410,6 +410,7 @@ observation occurring at the latest day.
       keep_source_vars = exprs(everything())
     ) %>%
     select(-STUDYID)
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID PARAMCD    AVALC                   ADY  AVAL PARAM
     #>   <chr>   <chr>      <chr>                 <dbl> <dbl> <chr>
@@ -423,7 +424,7 @@ observation occurring at the latest day.
     #> 8 2       WSP        Waking up three times     3     2 Worst Sleeping Problem
     #> 9 3       WSP        Missing                   1    99 Worst Sleeping Problem
 
-### Events based on comparison across records ([`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md))
+### Events based on comparison across records ([`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md))
 
 We'll now extend the above example. Specifically, we consider a new
 possible worst sleeping problem, namely if a subject experiences no
@@ -431,7 +432,7 @@ sleep on consecutive days.
 
 - The "consecutive days" portion of the condition requires records to be
   compared with each other. This is done by using an
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
   object, specifically by passing `dataset_name = adqs2` to it so that
   the `adqs2` dataset is joined onto itself. The `condition` now checks
   for two no sleep records, and crucially compares the `ADY` values to
@@ -494,6 +495,7 @@ sleep on consecutive days.
       keep_source_vars = exprs(everything())
     ) %>%
     select(-STUDYID)
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID PARAMCD    AVALC                          ADY  AVAL PARAM
     #>   <chr>   <chr>      <chr>                        <dbl> <dbl> <chr>
@@ -518,11 +520,11 @@ comparison with other records.
 For example, we want to derive a new parameter for each visit indicating
 response at this visit and the next one. For this we need to specify the
 `by_vars` argument in
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md)
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
 which overwrites the value specified in the `derive_extreme_event()`
 call. There `by_vars = exprs(USUBJID, AVISITN)` is used because we want
 to add new records for each subject and visit. In
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
 `by_vars = exprs(USUBJID)` is used because we want to join the records
 by subject only.
 
@@ -569,6 +571,7 @@ are handled correctly.
       ),
       set_values_to = exprs(PARAMCD = "CONFRESP")
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 4
     #>    USUBJID AVISITN AVALC PARAMCD
     #>    <chr>     <dbl> <chr> <chr>
@@ -634,6 +637,7 @@ results should be ignored for the confirmation.
         PARAMCD = "CONFRESP"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 16 × 4
     #>    USUBJID AVISITN AVALC PARAMCD
     #>    <chr>     <dbl> <chr> <chr>
@@ -657,7 +661,7 @@ results should be ignored for the confirmation.
 Note that for subject `2` the results at visit `1` is considered as
 confirmed because the missing result at visit `2` is ignored.
 
-### Specifying different arguments across [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md) objects
+### Specifying different arguments across [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md) objects
 
 Here we consider a Hy's Law use case. We are interested in knowing
 whether a subject's Alkaline Phosphatase has ever been above twice the
@@ -665,21 +669,21 @@ upper limit of normal range. If so, i.e. if `CRIT1FL` is `Y`, we are
 interested in the record for the first time this occurs, and if not, we
 wish to retain the last record. As such, for this case now we need to
 vary our usage of the `mode` argument dependent on the
-[`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md).
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md).
 
 - In the first
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md),
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
   since we simply seek the first time that `CRIT1FL` is `"Y"`, it's
   enough to specify the `condition`, because we inherit `order` and
   `mode` from the main `derive_extreme_event()` call here which will
   automatically select the first occurrence by `AVISITN`.
 
 - In the second
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md),
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
   we select the last record among the full set of records where
   `CRIT1FL` are all `"N"` by additionally specifying `mode = "last"`
   within the
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md).
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md).
 
 - Note now the usage of `keep_source_vars = exprs(AVISITN)` rather than
   [`everything()`](https://tidyselect.r-lib.org/reference/everything.html)
@@ -725,6 +729,7 @@ vary our usage of the `mode` argument dependent on the
       )
     ) %>%
       select(-STUDYID)
+    #> # An admiral dataset
     #> # A tibble: 8 × 7
     #>   USUBJID AVISITN CRIT1             CRIT1FL PARAMCD PARAM             AVALC
     #>   <chr>     <dbl> <chr>             <chr>   <chr>   <chr>             <chr>
@@ -817,7 +822,7 @@ object to describe what condition is being checked.
   are limited to this group. In particular, within `condition` we use
   [`all()`](https://rdrr.io/r/base/all.html) to check that all
   observations are either `"CR"` or `"NE"`, and
-  [`count_vals()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/count_vals.md)
+  [`count_vals()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/count_vals.md)
   to ensure at most one is `"NE"`.
 
   Note that the selection of `join_type = "after"` is critical here, due
@@ -840,11 +845,11 @@ object to describe what condition is being checked.
 
 - The Stable Disease (SD), Progressive Disease (PD) and Not Evaluable
   (NE) events are simpler and just require
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
   calls.
 
 - Finally, we use a catch-all
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
   with `condition = TRUE` and `dataset_name = "adsl"` to identify those
   subjects who do not appear in `ADRS` and list their CBOR as
   `"MISSING"`. Note here the fact that `dataset_name` is set to
@@ -917,6 +922,7 @@ object to describe what condition is being checked.
     ) %>%
       filter(PARAMCD == "CBOR") %>%
       select(-STUDYID, -ADTC)
+    #> # An admiral dataset
     #> # A tibble: 8 × 6
     #>   USUBJID AVALC   ADT        PARAMCD PARAM                            TRTSDT
     #>   <chr>   <chr>   <date>     <chr>   <chr>                            <date>
@@ -932,4 +938,4 @@ object to describe what condition is being checked.
 ### Further examples
 
 Equivalent examples for using the`check_type` argument can be found in
-[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_records.md).
+[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_records.md).

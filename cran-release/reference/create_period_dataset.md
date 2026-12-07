@@ -59,7 +59,7 @@ create_period_dataset(
   Variables to uniquely identify a subject
 
   A list of expressions where the expressions are symbols as returned by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   is expected.
 
   Default value
@@ -86,12 +86,12 @@ side).
 
 ## See also
 
-[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_period.md)
+[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_period.md)
 
 Creating auxiliary datasets:
-[`consolidate_metadata()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/consolidate_metadata.md),
-[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_query_data.md),
-[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_single_dose_dataset.md)
+[`consolidate_metadata()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/consolidate_metadata.md),
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md),
+[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_single_dose_dataset.md)
 
 ## Examples
 
@@ -117,6 +117,7 @@ create_period_dataset(
   adsl,
   new_vars = exprs(APERSDT = APxxSDT, APEREDT = APxxEDT, TRTA = TRTxxA)
 )
+#> # An admiral dataset
 #> # A tibble: 4 × 6
 #>   STUDYID USUBJID APERIOD APERSDT    APEREDT    TRTA 
 #>   <chr>   <chr>     <int> <date>     <date>     <chr>
@@ -142,6 +143,7 @@ create_period_dataset(
   adsl,
   new_vars = exprs(PHSDT = PHwSDT, PHEDT = PHwEDT, APHASE = APHASEw)
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   STUDYID USUBJID APHASEN PHSDT      PHEDT      APHASE   
 #>   <chr>   <chr>     <int> <date>     <date>     <chr>    
@@ -166,6 +168,7 @@ create_period_dataset(
   adsl,
   new_vars = exprs(ASPRSDT = PxxSwSDT, ASPREDT = PxxSwEDT)
 )
+#> # An admiral dataset
 #> # A tibble: 5 × 6
 #>   STUDYID USUBJID APERIOD ASPER ASPRSDT    ASPREDT   
 #>   <chr>   <chr>     <int> <int> <date>     <date>    

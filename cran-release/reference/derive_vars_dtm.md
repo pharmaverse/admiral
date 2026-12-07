@@ -17,9 +17,12 @@ derive_vars_dtm(
   time_imputation = "first",
   flag_imputation = "auto",
   min_dates = NULL,
+  min_dates_strict = NULL,
   max_dates = NULL,
+  max_dates_strict = NULL,
   preserve = FALSE,
-  ignore_seconds_flag = TRUE
+  ignore_seconds_flag = TRUE,
+  check_datetime_type = "error"
 )
 ```
 
@@ -207,6 +210,7 @@ derive_vars_dtm(
   parts of the `dtc` date are not changed. A date or date-time object is
   expected. For example
 
+      library(lubridate)
       impute_dtc_dtm(
         "2020-11",
         min_dates = list(
@@ -215,8 +219,9 @@ derive_vars_dtm(
         ),
         highest_imputation = "M"
       )
+      #> [1] "2020-11-11T11:11:00"
 
-  returns `"2020-11-11T11:11:11"` because the possible dates for
+  returns `"2020-11-11T11:11:00"` because the possible dates for
   `"2020-11"` range from `"2020-11-01T00:00:00"` to
   `"2020-11-30T23:59:59"`. Therefore `"2020-12-06T12:12:12"` is ignored.
   Returning `"2020-12-06T12:12:12"` would have changed the month
@@ -226,6 +231,62 @@ derive_vars_dtm(
   `"00:00:00"`. Specifying date variables makes sense only if the date
   is imputed. If only time is imputed, date variables do not affect the
   result.
+
+  Permitted values
+
+  :   a list of dates, e.g.
+      `list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))`
+
+  Default value
+
+  :   `NULL`
+
+- min_dates_strict:
+
+  Minimum dates (strict)
+
+  The argument works like the `min_dates` argument but it affects the
+  behavior of the `min_dates` and `max_dates` arguments. The range that
+  is used to determine which of the `min_dates` and `max_dates` are
+  considered is restricted by the dates specified for `min_dates_strict`
+  (see example below and the example in the "Avoid Imputed Dates Before
+  a Particular Date" section in
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+
+  This argument is useful if the `max_dates` argument is used and there
+  are strict restrictions on the imputed date, like the event start date
+  when the event end date is imputed.
+
+  For example
+
+      library(lubridate)
+      impute_dtc_dtm(
+        c("2020-11", "2020-11"),
+        min_dates_strict = list(
+         c(ymd_hm("2020-11-24T00:00"), ymd_hm("2020-11-11T11:11"))
+        ),
+        max_dates = list(
+          c(ymd_hm("2020-11-22T12:12"), ymd_hm("2020-11-22T12:12"))
+        ),
+        highest_imputation = "M",
+        date_imputation = "last",
+        time_imputation = "last"
+      )
+      #> [1] "2020-11-30T23:59:59" "2020-11-22T12:12:00"
+
+  returns (`"2020-11-30T23:59:59"`, `"2020-11-22T12:12:00"`). The
+  possible dates for `"2020-11"` range from `"2020-11-01T00:00:00"` to
+  `"2020-11-30T23:59:59"`.
+
+  For the first element, the `min_dates_strict` argument restricts this
+  range to `"2020-11-24T00:00:00"` to `"2020-11-30T23:59:59"`. Therefore
+  `"2020-11-22T12:12:00"` (from the `max_dates` argument) is ignored as
+  it is not within the restricted range.
+
+  For the second element, the `min_dates_strict` argument restricts this
+  range to `"2020-11-11T11:11:00"` to `"2020-11-30T23:59:59"`. In this
+  case `"2020-11-22T12:12:00"` (from the `max_dates` argument) is within
+  the restricted range and is considered.
 
   Permitted values
 
@@ -249,6 +310,60 @@ derive_vars_dtm(
   `"23:59:59"`. Specifying date variables makes sense only if the date
   is imputed. If only time is imputed, date variables do not affect the
   result.
+
+  Permitted values
+
+  :   a list of dates, e.g.
+      `list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))`
+
+  Default value
+
+  :   `NULL`
+
+- max_dates_strict:
+
+  Maximum dates (strict)
+
+  The argument works like the `max_dates` argument but it affects the
+  behavior of the `min_dates` and `max_dates` arguments. The range that
+  is used to determine which of the `min_dates` and `max_dates` are
+  considered is restricted by the dates specified for `max_dates_strict`
+  (see example below).
+
+  This argument is useful if the `min_dates` argument is used and there
+  are strict restrictions on the imputed date, like date of death or the
+  event end date when the event start date is imputed.
+
+  For example
+
+      library(lubridate)
+      impute_dtc_dtm(
+        c("2020-11", "2020-11"),
+        max_dates_strict = list(
+         c(ymd_hm("2020-11-24T00:00"), ymd_hm("2020-11-11T11:11"))
+        ),
+        min_dates = list(
+          c(ymd_hm("2020-11-22T12:12"), ymd_hm("2020-11-22T12:12"))
+        ),
+        highest_imputation = "M",
+        date_imputation = "first",
+        time_imputation = "first"
+      )
+      #> [1] "2020-11-22T12:12:00" "2020-11-01T00:00:00"
+
+  returns (`"2020-11-22T12:12:00"`, `"2020-11-01T00:00:00"`). The
+  possible dates for `"2020-11"` range from `"2020-11-01T00:00:00"` to
+  `"2020-11-30T23:59:59"`.
+
+  For the first element, the `max_dates_strict` argument restricts this
+  range to `"2020-11-01T00:00:00"` to `"2020-11-24T00:00:00"`. The date
+  `"2020-11-22T12:12:00"` (from the `min_dates` argument) is within the
+  restricted range and is therefore considered.
+
+  For the second element, the `max_dates_strict` argument restricts this
+  range to `"2020-11-01T00:00:00"` to `"2020-11-11T11:11:00"`. In this
+  case `"2020-11-22T12:12:00"` (from the `max_dates` argument) is
+  outside the restricted range and thus it is ignored.
 
   Permitted values
 
@@ -297,6 +412,23 @@ derive_vars_dtm(
 
   :   `TRUE`
 
+- check_datetime_type:
+
+  Check if any invalid datetimes are detected?
+
+  If `"warning"`, `"message"`, or `"error"` is specified, the specified
+  message is issued if any invalid datetimes are detected, either due to
+  a data issue or as a result of incorrect imputation. In that case, if
+  `check_datetime_type` is not `"error"`, the function returns `NA`.
+
+  Permitted values
+
+  :   `"none"`, `"message"`, `"warning"`, `"error"`
+
+  Default value
+
+  :   `"error"`
+
 ## Value
 
 The input dataset with the datetime `*DTM` (and the date/time imputation
@@ -313,22 +445,28 @@ derived if it already exists in the input dataset. However, if `*TMF`
 already exists in the input dataset, a warning is issued and `*TMF` will
 be overwritten.
 
-Additionally, the function will throw an error if imputation rules cause
-an invalid datetime (e.g. "2020-02-01T25:00:00") to be generated. In
-this case, the user should adjust the imputation rules.
+Additionally, the function can output a message, throw an error or issue
+a warning (depending on the `check_datetime_type` argument) if a data
+issue or imputation rules cause an invalid datetime (e.g.
+`"2020-01-28T25:00:00"`) to be generated. In this case, the user should
+fix the data issue or adjust the imputation rules. It is also possible
+to specify `check_datetime_type = "none"` to silently ignore any issues.
+Note that any invalid datetimes will be always returned as `NA`.
+
+The datetime is created in UTC.
 
 ## See also
 
-[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/imputation.md)
+[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)
 
 Date/Time Derivation Functions that returns variable appended to
 dataset:
-[`derive_var_trtdurd()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_trtdurd.md),
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md),
-[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm_to_dt.md),
-[`derive_vars_dtm_to_tm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm_to_tm.md),
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md),
-[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dy.md)
+[`derive_var_trtdurd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_trtdurd.md),
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md),
+[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_dt.md),
+[`derive_vars_dtm_to_tm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_tm.md),
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md),
+[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dy.md)
 
 ## Examples
 
@@ -357,6 +495,7 @@ flag (`ASTTMF`).
       new_vars_prefix = "AST",
       dtc = MHSTDTC
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 3
     #>   MHSTDTC            ASTDTM              ASTTMF
     #>   <chr>              <dttm>              <chr>
@@ -386,6 +525,7 @@ Set `ignore_seconds_flag = FALSE` to have the `"S"` flag for `ASTTMF`.
      time_imputation = "last",
      highest_imputation = "M"
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 4
     #>   MHSTDTC            ASTDTM              ASTDTF ASTTMF
     #>   <chr>              <dttm>              <chr>  <chr>
@@ -410,6 +550,7 @@ selected if the imputed variable is not part of the final ADaM dataset.
       dtc = MHSTDTC,
       flag_imputation = "none"
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 2
     #>   MHSTDTC            ASTDTM
     #>   <chr>              <dttm>
@@ -446,6 +587,7 @@ to be imputed from `max_dates = exprs(DTHDT, DCUTDT)`.
       time_imputation = "last",
       max_dates = exprs(DTHDT, DCUTDT)
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
     #>   AEENDTC      DTHDT      DCUTDT     AENDTM              AENDTF AENTMF
     #>   <chr>        <date>     <date>     <dttm>              <chr>  <chr>
@@ -480,6 +622,7 @@ then it is not necessary to set (`*TMF`) to `"S"`.
       highest_imputation = "M",
       ignore_seconds_flag = FALSE
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 4
     #>   MHSTDTC            ASTDTM              ASTDTF ASTTMF
     #>   <chr>              <dttm>              <chr>  <chr>
@@ -519,6 +662,7 @@ partial dates. For example, `"2019---18T15:-:05"`, will be displayed as
       preserve = TRUE,
       ignore_seconds_flag = FALSE
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 4
     #>   MHSTDTC             ASTDTM              ASTDTF ASTTMF
     #>   <chr>               <dttm>              <chr>  <chr>
@@ -530,7 +674,51 @@ partial dates. For example, `"2019---18T15:-:05"`, will be displayed as
     #> 6 "2019---07"         2019-06-07 23:59:59 M      H
     #> 7 ""                  NA                  <NA>   <NA>  
 
+### Handle invalid datetimes with a warning (`check_datetime_type`)
+
+By default, if imputation causes an invalid datetime (e.g. day 30 in
+February), an error is thrown. Setting
+`check_datetime_type = "warning"`, `"message"` or `"none"` issues a
+warning, message or nothing at all instead, and returns `NA` for the
+invalid datetime(s), allowing execution to continue. This can be useful
+for exploratory work or if a temporary data issue needs to be ignored
+during development.
+
+    aedt <- tribble(
+      ~AEENDTC,
+      "2020-07",
+      "2020-02",
+      "2020-07-14",
+      "2020-13-01"
+    )
+
+    derive_vars_dtm(
+      aedt,
+      new_vars_prefix = "AEN",
+      dtc = AEENDTC,
+      highest_imputation = "D",
+      date_imputation = "30",
+      check_datetime_type = "warning"
+    )
+    #> # An admiral dataset
+    #> # A tibble: 4 × 4
+    #>   AEENDTC    AENDTM              AENDTF AENTMF
+    #>   <chr>      <dttm>              <chr>  <chr>
+    #> 1 2020-07    2020-07-30 00:00:00 D      H
+    #> 2 2020-02    NA                  <NA>   <NA>
+    #> 3 2020-07-14 2020-07-14 00:00:00 <NA>   H
+    #> 4 2020-13-01 NA                  <NA>   <NA>
+    #> Warning: 2 datetimes are invalid, possibly due to a data issue or as a result of
+    #> imputation. Please review the function arguments and/or your data and correct
+    #> your selection. See the problematic datetimes below, where the raw datetime is
+    #> what is passed to the function and the final datetime is the result of any
+    #> imputation:
+    #> • Raw datetime 2020-02, final datetime 2020-02-30T00:00:00.
+    #> • Raw datetime 2020-13-01, final datetime 2020-13-01T00:00:00.
+    #> i You can control whether this is a message/warning/error, or switch it off
+    #>   entirely, through the `check_datetime_type` argument.
+
 ### Further examples
 
 Further example usages of this function can be found in the
-[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/imputation.md).
+[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md).

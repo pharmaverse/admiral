@@ -77,14 +77,14 @@ derive_summary_records(
 
   Variables to consider for generation of groupwise summary records.
   Providing the names of variables in
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   will create a groupwise summary and generate summary records for the
   specified groups.
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -105,6 +105,12 @@ derive_summary_records(
 
   - `filter_add = (dplyr::n() > 2)` will filter n count of `by_vars`
     greater than 2.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -132,7 +138,7 @@ derive_summary_records(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(CUMDOSA = sum(AVAL, na.rm = TRUE), AVALU = "ml")`
 
   Default value
@@ -166,7 +172,7 @@ derive_summary_records(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(CUMDOSA = sum(AVAL, na.rm = TRUE), AVALU = "ml")`
 
   Default value
@@ -185,7 +191,7 @@ derive_summary_records(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(CUMDOSA = sum(AVAL, na.rm = TRUE), AVALU = "ml")`
 
   Default value
@@ -204,26 +210,26 @@ or `set_values_to` will be populated. All other variables will be set to
 
 ## See also
 
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md)
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md)
 
 BDS-Findings Functions for adding Parameters/Records:
-[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/default_qtc_paramcd.md),
-[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_basetype_records.md),
-[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_expected_records.md),
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_event.md),
-[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_records.md),
-[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_locf_records.md),
-[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bmi.md),
-[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bsa.md),
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_computed.md),
-[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_doseint.md),
-[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exist_flag.md),
-[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exposure.md),
-[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_framingham.md),
-[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_map.md),
-[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_qtc.md),
-[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_rr.md),
-[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_wbc_abs.md)
+[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/default_qtc_paramcd.md),
+[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_basetype_records.md),
+[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_expected_records.md),
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md),
+[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_records.md),
+[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_locf_records.md),
+[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bmi.md),
+[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bsa.md),
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md),
+[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_doseint.md),
+[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exist_flag.md),
+[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exposure.md),
+[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_framingham.md),
+[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_map.md),
+[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_qtc.md),
+[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_rr.md),
+[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_wbc_abs.md)
 
 ## Examples
 
@@ -269,6 +275,7 @@ argument.
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 17 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -310,6 +317,7 @@ from the summary record rather than the source records.
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 17 × 8
     #>    USUBJID  PARAM          AVISIT EGDTC  AVAL ADTM                OUTLIEFL DTYPE
     #>    <chr>    <chr>          <chr>  <chr> <dbl> <dttm>              <chr>    <chr>
@@ -349,6 +357,7 @@ computed only for the baseline records by passing
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 14 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -384,6 +393,7 @@ only for by groups which do indeed contain three records by passing
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 14 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -440,6 +450,7 @@ of the analysis variables to be populated should be specified within the
       )
     ) %>%
       arrange(USUBJID, AVISIT)
+    #> # An admiral dataset
     #> # A tibble: 18 × 7
     #>    USUBJID  PARAM            AVISIT   EGDTC       AVAL ADTM                DTYPE
     #>    <chr>    <chr>            <chr>    <chr>      <dbl> <dttm>              <chr>
@@ -496,6 +507,7 @@ of data. Using the example above, the data can be filtered to include
     ) %>%
       arrange(USUBJID, AVISIT) %>%
       filter(DTYPE == "PHANTOM")
+    #> # An admiral dataset
     #> # A tibble: 1 × 7
     #>   USUBJID  PARAM            AVISIT  EGDTC  AVAL ADTM   DTYPE
     #>   <chr>    <chr>            <chr>   <chr> <dbl> <dttm> <chr>
@@ -551,6 +563,7 @@ when no adverse events are found.
         AVAL = 0
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 6
     #>   USUBJID  AVAL SRCDOM PARAMCD PARAM                    PARCAT1
     #>   <chr>   <dbl> <chr>  <chr>   <chr>                    <chr>

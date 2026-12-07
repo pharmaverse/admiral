@@ -10,9 +10,9 @@ examples to explore the imputation rules. These **vector-based**
 functions form the backbone of
 [admiral](https://pharmaverse.github.io/admiral/)’s more powerful
 functions
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
 and
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
 for building ADaM dataset. The final section moves into more detailed
 examples that a user might face while working on ADaMs in need of `*DT`
 and `*DTM` variables.
@@ -47,9 +47,9 @@ will always be included in the time stamp of a `*DTM` variable.
 
 In [admiral](https://pharmaverse.github.io/admiral/) users will
 primarily use two functions
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
 and
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
 for date and datetime imputations respectively. In all other functions
 where dates can be passed as an argument, we expect full dates or
 datetimes (unless otherwise specified), so if any possibility of
@@ -64,12 +64,12 @@ this rule allows a user to control which components of the `--DTC` value
 are imputed if they are missing.
 
 The default imputation for `_dtm()` functions,
-e.g. [`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dtm.md),
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md),
+e.g. [`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md),
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md),
 is “h” (hours). A user can specify that that no imputation is to be done
 by setting `highest_imputation = n`. However, for for `_dt()` functions,
-e.g. [`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dt.md),
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+e.g. [`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dt.md),
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
 the default imputation is already set as `highest_imputation = "n"`.
 
 Care must be taken when deciding on level of imputation. If a component
@@ -84,7 +84,7 @@ the examples below.
 ### Imputation on a Vector
 
 In our first example, we will make use of
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dtm.md)
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md)
 on `2019-10` setting `highest_imputation = "M"`. The argument
 `date_imputation` and `time_imputation` are given expressed inputs of
 the imputation we would like to see done.
@@ -110,11 +110,23 @@ impute_dtc_dtm(
   time_imputation = "00:00:00"
 )
 #> Error in `impute_dtc_dtm()`:
-#> ! Some imputed dates are invalid.
-#> ℹ `date_imputation` is set to "12-31". Are you sure that with this value you
-#>   are generating all valid dates? E.g. `date_imputation = 31` would impute
-#>   "2020-02" to "2020-02-31", which is invalid.
+#> ! 1 datetime is invalid, possibly due to a data issue or as a result of
+#>   imputation. Please review the function arguments and/or your data and correct
+#>   your selection. See the problematic datetime below, where the raw datetime is
+#>   what is passed to the function and the final datetime is the result of any
+#>   imputation:
+#> • Raw datetime 2019-02, final datetime 2019-02-31T00:00:00.
+#> ℹ You can control whether this is a message/warning/error, or switch it off
+#>   entirely, through the `check_datetime_type` argument.
 ```
+
+Note the text in the error message, which reminds you that if you wish
+to allow the function to continue executing and just throw a warning
+(for instance if the source of the problem is a temporary data issue
+rather than the imputation itself, e.g. a source value of `2019-13`),
+you can set the `check_datetime_type` argument to `"warning"`, which
+will turn any invalid datetime strings to `NA` rather than stop
+execution entirely.
 
 Therefore the keywords `"first"` or `"last"` can be specified in
 `date_imputation` to request that missing parts are replaced by the
@@ -295,6 +307,13 @@ impute_dtc_dtm(
 #> [1] "2019-02-25T23:59:59" "2020-01-01T23:59:59"
 ```
 
+See the
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
+and
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
+function documentation for more details and examples on minimum and
+maximum dates.
+
 ## Imputation Flags
 
 ADaM requires that date or datetime variables for which imputation was
@@ -318,29 +337,29 @@ only hours and minutes are ever collected, and seconds are imputed in
 [admiral](https://pharmaverse.github.io/admiral/) provides the following
 functions for imputation:
 
-- [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md):
+- [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md):
   Adds a date variable and a date imputation flag variable (optional)
   based on a –DTC variable and imputation rules.
-- [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md):
+- [`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md):
   Adds a datetime variable, a date imputation flag variable, and a time
   imputation flag variable (both optional) based on a –DTC variable and
   imputation rules.
-- [`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dtm.md):
+- [`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md):
   Returns a complete ISO 8601 datetime or `NA` based on a partial ISO
   8601 datetime and imputation rules.
-- [`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dt.md):
+- [`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dt.md):
   Returns a complete ISO 8601 date (without time) or `NA` based on a
   partial ISO 8601 date(time) and imputation rules.
-- [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md):
+- [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md):
   Returns a date if the input ISO 8601 date is complete. Otherwise, `NA`
   is returned.
-- [`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dtm.md):
+- [`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dtm.md):
   Returns a datetime if the input ISO 8601 date is complete (with
   missing time replaced by `"00:00:00"` as default). Otherwise, NA is
   returned.
-- [`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_dtf.md):
+- [`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_dtf.md):
   Returns the date imputation flag.
-- [`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_tmf.md):
+- [`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_tmf.md):
   Returns the time imputation flag.
 
 ## Examples
@@ -348,11 +367,11 @@ functions for imputation:
 ### Create an Imputed Datetime and Date Variable and Imputation Flag Variables
 
 The
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
 function derives an imputed datetime variable and the corresponding date
 and time imputation flags. The imputed date variable can be derived by
 using the
-[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dtm_to_dt.md)
+[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_dt.md)
 function. It is not necessary and advisable to perform the imputation
 for the date variable if it was already done for the datetime variable.
 CDISC considers the datetime and the date variable as two
@@ -382,7 +401,7 @@ ae <- tribble(
 
 If an imputed date variable without a corresponding datetime variable is
 required, it can be derived by the
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
 function.
 
 ``` r
@@ -440,11 +459,11 @@ imputation.
 
 ``` r
 ae <- tribble(
-  ~AESTDTC, ~TRTSDTM,
+  ~AESTDTC,           ~TRTSDTM,
   "2019-08-09T12:34", ymd_hm("2019-11-11T12:34"),
-  "2019-10", ymd_hm("2019-11-11T12:34"),
-  "2019-11", ymd_hm("2019-11-11T12:34"),
-  "2019-12-04", ymd_hm("2019-11-11T12:34")
+  "2019-10",          ymd_hm("2019-11-11T12:34"),
+  "2019-11",          ymd_hm("2019-11-11T12:34"),
+  "2019-12-04",       ymd_hm("2019-11-11T12:34")
 ) %>%
   derive_vars_dtm(
     dtc = AESTDTC,
@@ -453,6 +472,38 @@ ae <- tribble(
     date_imputation = "first",
     time_imputation = "first",
     min_dates = exprs(TRTSDTM)
+  )
+```
+
+The previous example may result in imputed event start dates after event
+end dates. For example, if the event end date (`AEENDTC`) of the third
+event in the example is `2019-11-10`, it would be before the imputed
+event start date of `2019-11-11`. This can be avoided by specifying the
+`max_dates_strict` argument.
+
+``` r
+ae <- tribble(
+  ~AESTDTC,           ~AEENDTC,     ~TRTSDTM,
+  "2019-08-09T12:34", "2019-08-10", ymd_hm("2019-11-11T12:34"),
+  "2019-10",          "2019-10-22", ymd_hm("2019-11-11T12:34"),
+  "2019-11",          "2019-11-10", ymd_hm("2019-11-11T12:34"),
+  "2019-12-04",       "2019-12-06", ymd_hm("2019-11-11T12:34")
+) %>%
+  derive_vars_dtm(
+    dtc = AEENDTC,
+    new_vars_prefix = "AEN",
+    highest_imputation = "M",
+    date_imputation = "last",
+    time_imputation = "last"
+  ) %>%
+  derive_vars_dtm(
+    dtc = AESTDTC,
+    new_vars_prefix = "AST",
+    highest_imputation = "M",
+    date_imputation = "first",
+    time_imputation = "first",
+    min_dates = exprs(TRTSDTM),
+    max_dates_strict = exprs(AENDTM)
   )
 ```
 
@@ -471,11 +522,11 @@ separate data cleaning or data cut off step.
 
 ``` r
 ae <- tribble(
-  ~AEENDTC, ~DTHDT, ~DCUTDT,
+  ~AEENDTC,           ~DTHDT,            ~DCUTDT,
   "2019-08-09T12:34", ymd("2019-11-11"), ymd("2019-12-02"),
-  "2019-11", ymd("2019-11-11"), ymd("2019-12-02"),
-  "2019-12", NA, ymd("2019-12-02"),
-  "2019-12-04", NA, ymd("2019-12-02")
+  "2019-11",          ymd("2019-11-11"), ymd("2019-12-02"),
+  "2019-12",          NA,                ymd("2019-12-02"),
+  "2019-12-04",       NA,                ymd("2019-12-02")
 ) %>%
   derive_vars_dtm(
     dtc = AEENDTC,
@@ -490,7 +541,7 @@ ae <- tribble(
 ### Imputation Without Creating a New Variable
 
 If imputation is required without creating a new variable the
-[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md)
+[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md)
 function can be called to obtain a vector of imputed dates. It can be
 used for example in conditions:
 
@@ -515,7 +566,7 @@ mh <- tribble(
 
 Using different imputation rules depending on the observation can be
 done by using
-[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/slice_derivation.md).
+[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/slice_derivation.md).
 
 ``` r
 vs <- tribble(

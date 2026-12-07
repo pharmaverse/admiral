@@ -67,7 +67,7 @@ derive_var_joined_exist_flag(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -84,12 +84,12 @@ derive_var_joined_exist_flag(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -151,7 +151,7 @@ derive_var_joined_exist_flag(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -200,6 +200,12 @@ derive_var_joined_exist_flag(
   certain observation before the current observation up to the current
   observation. For an example see the last example below.
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Permitted values
 
   :   an unquoted condition, e.g., `AVISIT == "BASELINE"`
@@ -222,6 +228,12 @@ derive_var_joined_exist_flag(
   functions which should not apply to all observations but only up to
   the confirmation assessment. For an example see the third example
   below.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -247,6 +259,12 @@ derive_var_joined_exist_flag(
   [`any()`](https://rdrr.io/r/base/any.html). The additional dataset is
   grouped by the by variables (`by_vars`).
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Permitted values
 
   :   an unquoted condition, e.g., `AVISIT == "BASELINE"`
@@ -270,6 +288,12 @@ derive_var_joined_exist_flag(
   selects observations with response "CR" and for all observations up to
   the confirmation observation the response is "CR" or "NE" and there is
   at most one "NE".
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -421,29 +445,29 @@ previous step. For the other observations it is set to `false_value`.
 **Note:** This function creates temporary datasets which may be much
 bigger than the input datasets. If this causes memory issues, please try
 setting the admiral option `save_memory` to `TRUE` (see
-[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md)).
+[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md)).
 This reduces the memory consumption but increases the run-time.
 
 ## See also
 
-[`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/filter_joined.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md)
+[`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md)
 
 General Derivation Functions for all ADaMs that returns variable
 appended to dataset:
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_flag.md),
-[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_ef_msrc.md),
-[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_exist_flag.md),
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md),
-[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_relative_flag.md),
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_cat.md),
-[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_computed.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined_summary.md),
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md),
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_lookup.md),
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md),
-[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_transposed.md)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md),
+[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_ef_msrc.md),
+[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_exist_flag.md),
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md),
+[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_relative_flag.md),
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_cat.md),
+[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_computed.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined_summary.md),
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md),
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_lookup.md),
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md),
+[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_transposed.md)
 
 ## Examples
 
@@ -483,6 +507,7 @@ before *and* after the current record should be considered,
       join_type = "all",
       filter_join = ADURN > 30 & ACOVFL.join == "Y" & ADY.join <= ADY + 7
     )
+    #> # An admiral dataset
     #> # A tibble: 10 × 5
     #>    USUBJID   ADY ACOVFL ADURN ALCOVFL
     #>    <chr>   <dbl> <chr>  <dbl> <chr>
@@ -533,6 +558,7 @@ Please note that a numeric flag is created here by specifying the
       true_value = 1,
       false_value = 0
     )
+    #> # An admiral dataset
     #> # A tibble: 9 × 4
     #>   USUBJID AVISITN AVALC CONFFLN
     #>   <chr>     <dbl> <chr>   <dbl>
@@ -581,6 +607,7 @@ up to the `"0"` (excluding the `"0"`) are `"+"` or `"++"` the
       first_cond_lower = val.join == "++",
       filter_join = val == "0" & all(val.join %in% c("+", "++"))
     )
+    #> # An admiral dataset
     #> # A tibble: 12 × 4
     #>    subj    day val   flag
     #>    <chr> <dbl> <chr> <chr>
@@ -612,6 +639,7 @@ to the first `"++"` after the `"0"` are `"+"` or `"++"` the
       first_cond_upper = val.join == "++",
       filter_join = val == "0" & all(val.join %in% c("+", "++"))
     )
+    #> # An admiral dataset
     #> # A tibble: 12 × 4
     #>    subj    day val   flag
     #>    <chr> <dbl> <chr> <chr>
@@ -644,7 +672,7 @@ records with
 should be flagged. The other records to be considered are restricted to
 those up to the first occurrence of `"CR"` by specifying the
 `first_cond_upper` argument. The
-[`count_vals()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/count_vals.md)
+[`count_vals()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/count_vals.md)
 function is used to count the `"NE"`s for the last condition.
 
     data <- tribble(
@@ -677,6 +705,7 @@ function is used to count the `"NE"`s for the last condition.
       filter_join = AVALC == "CR" & all(AVALC.join %in% c("CR", "NE")) &
         count_vals(var = AVALC.join, val = "NE") <= 1
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 4
     #>    USUBJID AVISITN AVALC CONFFL
     #>    <chr>     <dbl> <chr> <chr>
@@ -695,7 +724,7 @@ function is used to count the `"NE"`s for the last condition.
     #> 13 4             4 CR    <NA>
     #> 14 4             5 PR    <NA>  
 
-### Considering order of values ([`min_cond()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/min_cond.md), [`max_cond()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/max_cond.md))
+### Considering order of values ([`min_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/min_cond.md), [`max_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/max_cond.md))
 
 In this example from deriving confirmed response in oncology, records
 with
@@ -712,14 +741,14 @@ with
 - `"CR"` is not followed by `"PR"`
 
 should be flagged. The last condition is realized by using
-[`min_cond()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/min_cond.md)
+[`min_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/min_cond.md)
 and
-[`max_cond()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/max_cond.md),
+[`max_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/max_cond.md),
 ensuring that the first occurrence of `"CR"` is after the last
 occurrence of `"PR"`. The second call to
-[`count_vals()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/count_vals.md)
+[`count_vals()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/count_vals.md)
 in the condition is required to cover the case of no `"CR"`s (the
-[`min_cond()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/min_cond.md)
+[`min_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/min_cond.md)
 call returns `NA` then).
 
     data <- tribble(
@@ -758,6 +787,7 @@ call returns `NA` then).
             count_vals(var = AVALC.join, val = "CR") == 0
         )
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 4
     #>    USUBJID   ADY AVALC CONFFL
     #>    <chr>   <dbl> <chr> <chr>
@@ -810,6 +840,7 @@ specified for `join_vars`.
       filter_join = CRIT1FL == "Y" & CRIT1FL.join == "Y" &
         (tmp_obs_nr + 1 == tmp_obs_nr.join | tmp_obs_nr == max(tmp_obs_nr.join))
     )
+    #> # An admiral dataset
     #> # A tibble: 10 × 4
     #>    USUBJID AVISITN CRIT1FL CONFFL
     #>    <chr>     <dbl> <chr>   <chr>
@@ -852,6 +883,7 @@ specified for `join_vars`.
         & EXDOSE < EXDOSE.join # Dose is lower than previous
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 4
     #>   USUBJID EXSTDTM          EXDOSE DOSREDFL
     #>   <chr>   <chr>             <dbl> <chr>
@@ -890,6 +922,7 @@ used here, as otherwise the last record wouldn't be flagged.
       join_type = "all",
       filter_join = all(CHGCAT1.join == "Worsened" | ADY > ADY.join)
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 5
     #>   USUBJID PARAMCD   ADY CHGCAT1  DDETERFL
     #>   <chr>   <chr>   <dbl> <chr>    <chr>
@@ -929,6 +962,7 @@ confirmed at a subsequent visit.
       order = exprs(AVISITN),
       filter_join = AVALC == "Y" & AVALC.join == "Y"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 5
     #>   USUBJID AVISITN   ADY AVALC CONFFL
     #>   <chr>     <dbl> <dbl> <chr> <chr>
@@ -949,10 +983,11 @@ confirmed at a subsequent visit.
 The records for `USUBJID == "2"` are not unique with respect to
 `USUBJID` and `AVISITN`. Thus a warning is issued. The duplicates can be
 accessed by calling
-[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_duplicates_dataset.md):
+[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_duplicates_dataset.md):
 
     get_duplicates_dataset()
     #> Duplicate records with respect to `USUBJID` and `AVISITN`.
+    #> # An admiral dataset
     #> # A tibble: 2 × 4
     #>   USUBJID AVISITN   ADY AVALC
     #> * <chr>     <dbl> <dbl> <chr>
@@ -975,6 +1010,7 @@ flagged. Thus the warning can be suppressed by specifying
       filter_join = AVALC == "Y" & AVALC.join == "Y",
       check_type = "none"
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 5
     #>   USUBJID AVISITN   ADY AVALC CONFFL
     #>   <chr>     <dbl> <dbl> <chr> <chr>

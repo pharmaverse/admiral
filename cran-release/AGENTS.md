@@ -59,7 +59,8 @@ derivations of ADaM datasets.
   programming workflow. It could be an
   [admiral](https://pharmaverse.github.io/admiral/) function or a
   company specific function.
-- Admiral functions can be re-used for company specific functions.
+- [admiral](https://pharmaverse.github.io/admiral/) functions can be
+  re-used for company specific functions.
 - Each function belongs to one category defined in keywords/family.
 - Each function that is used to derive one or multiple variable(s) is
   required to be unit tested.
@@ -93,8 +94,9 @@ corresponding imputation flag) then a single function would provide both
 variables.
 
 If something needed for ADaM could be achieved simply via an existing
-tidyverse function, then we do not wrap this into an admiral function,
-as that would add an unnecessary extra layer for users.
+tidyverse function, then we do not wrap this into an
+[admiral](https://pharmaverse.github.io/admiral/) function, as that
+would add an unnecessary extra layer for users.
 
 The following principles are key when designing a new function:
 
@@ -164,10 +166,11 @@ The following principles are key when designing a new function:
 
 ## Admiral Options
 
-- An exception is made for admiral options, see
-  [`get_admiral_option()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_admiral_option.md)
+- An exception is made for
+  [admiral](https://pharmaverse.github.io/admiral/) options, see
+  [`get_admiral_option()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_admiral_option.md)
   and
-  [`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md),
+  [`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md),
   where we have certain pre-defined defaults with added flexibility to
   allow for user-defined defaults on *commonly used* function arguments
   e.g. `subject_keys` currently pre-defined as
@@ -179,37 +182,39 @@ The following principles are key when designing a new function:
   functions.
 - If this additional flexibility needs to be added for another *commonly
   used* function argument e.g. `future_input` to be set as `exprs(...)`
-  it can be added as an admiral option. In the function formals define
+  it can be added as an
+  [admiral](https://pharmaverse.github.io/admiral/) option. In the
+  function formals define
   `future_input = get_admiral_option("future_input")` then proceed to
   modify the body and roxygen documentation of
-  [`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md).
+  [`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md).
 
 ## Function Names
 
 Function names should start with a verb and use snake case, e.g.,
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_base.md).
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_base.md).
 
-| Function name prefix                                | Description                                                                                         |
-|-----------------------------------------------------|-----------------------------------------------------------------------------------------------------|
-| `assert_` / `warn_` / `is_`                         | Functions that check other functions’ inputs                                                        |
-| `derive_`                                           | Functions that take a dataset as input and return a new dataset with additional rows and/or columns |
-| `derive_var_` (e.g. `derive_var_trtdurd`)           | Functions which add a single variable                                                               |
-| `derive_vars_` (e.g. `derive_vars_dt`)              | Functions which add multiple variables                                                              |
-| `derive_param_` (e.g. `derive_param_os`)            | Functions which add a single parameter                                                              |
-| `derive_*_records` (e.g., `derive_summary_records`) | Functions that add records to the input dataset                                                     |
-| `compute_` / `convert_` / `impute_` / `transform_`  | Functions that take vectors as input and return a vector                                            |
-| `create_` / `consolidate_`                          | Functions that create datasets without keeping the original observations                            |
-| `get_`                                              | Usually utility functions that return very specific objects that get passed through other functions |
-| `filter_`                                           | Functions that filter observations based on conditions associated with common clinical trial syntax |
+| Function name prefix | Description |
+|----|----|
+| `assert_` / `warn_` / `is_` | Functions that check other functions’ inputs |
+| `derive_` | Functions that take a dataset as input and return a new dataset with additional rows and/or columns |
+| `derive_var_` (e.g. `derive_var_trtdurd`) | Functions which add a single variable |
+| `derive_vars_` (e.g. `derive_vars_dt`) | Functions which add multiple variables |
+| `derive_param_` (e.g. `derive_param_os`) | Functions which add a single parameter |
+| `derive_*_records` (e.g., `derive_summary_records`) | Functions that add records to the input dataset |
+| `compute_` / `convert_` / `impute_` / `transform_` | Functions that take vectors as input and return a vector |
+| `create_` / `consolidate_` | Functions that create datasets without keeping the original observations |
+| `get_` | Usually utility functions that return very specific objects that get passed through other functions |
+| `filter_` | Functions that filter observations based on conditions associated with common clinical trial syntax |
 
-| Function Name Suffix                        | Description                                                                                          |
-|---------------------------------------------|------------------------------------------------------------------------------------------------------|
-| `_derivation` (suffix)                      | High order functions that call a user specified derivation                                           |
-| `_date` / `_time` / `_dt` / `_dtc` / `_dtm` | Functions associated with dates, times, datetimes, and their character equivalents.                  |
-| `_source`                                   | Functions that create source datasets that usually will be passed through other `derive_` functions. |
+| Function Name Suffix | Description |
+|----|----|
+| `_derivation` (suffix) | High order functions that call a user specified derivation |
+| `_date` / `_time` / `_dt` / `_dtc` / `_dtm` | Functions associated with dates, times, datetimes, and their character equivalents. |
+| `_source` | Functions that create source datasets that usually will be passed through other `derive_` functions. |
 
-| Other Common Function Name Terms      | Description                                                                                                                       |
-|---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| Other Common Function Name Terms | Description |
+|----|----|
 | `_merged_` / `_joined_` / `_extreme_` | Functions that follow the [generic function user-guide](https://pharmaverse.github.io/admiral/cran-release/articles/generic.html) |
 
 Please note that the appropriate *var*/*vars* prefix should be used for
@@ -224,14 +229,14 @@ portion is contained in one step as part of the overall `derive_`
 function, reducing clutter in the main function body and assisting in
 debugging. In addition, a `compute_` function should be implemented if
 the calculation could be used for more than one derivation. For example
-[`compute_bmi()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_bmi.md)
+[`compute_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_bmi.md)
 could be used to derive a baseline BMI variable in ADSL (based on
 baseline weight and baseline height variables) and could also be used to
 derive a BMI parameter in ADVS (based on weight and height parameters).
 Please see
-[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_age_years.md)
+[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_age_years.md)
 and
-[`derive_var_age_years()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_age_years.md)
+[`derive_var_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_age_years.md)
 as another example.
 
 ## Function Arguments
@@ -254,7 +259,7 @@ Names of variables inside a dataset should be passed as symbols rather
 than strings, i.e. `AVAL` rather than `"AVAL"`. If an argument accepts
 one or more variables or expressions as input then the variables and
 expressions should be wrapped inside
-[`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md).
+[`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md).
 
 For example:
 
@@ -299,37 +304,37 @@ expressions, etc.) must be a plural version of the word(s), e.g.,
 
 ## List of Common Arguments
 
-| Argument Name      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `dataset`          | The input dataset. Expects a data.frame or a tibble.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `dataset_ref`      | The reference dataset, e.g. ADSL. Typically includes just one observation per subject.                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `dataset_add`      | An additional dataset. Used in some `derive_xx` and `filter_xx` functions to access variables from an additional dataset.                                                                                                                                                                                                                                                                                                                                                                                        |
-| `by_vars`          | Variables to group by.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `order`            | List of expressions for sorting a dataset, e.g., `exprs(PARAMCD, AVISITN, desc(AVAL))`.                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `new_var`          | Name of a single variable to be added to the dataset.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `new_vars`         | List of variables to be added to the dataset.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `new_var_unit`     | Name of the unit variable to be added. It should be the unit of the variable specified for the `new_var` argument.                                                                                                                                                                                                                                                                                                                                                                                               |
-| `filter`           | Expression to filter a dataset, e.g., `PARAMCD == "TEMP"`.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `start_date`       | The start date of an event/interval. Expects a date object.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `end_date`         | The end date of an event/interval. Expects a date object.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `start_dtc`        | (Partial) start date/datetime in ISO 8601 format.                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `dtc`              | (Partial) date/datetime in ISO 8601 format.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `date`             | Date of an event / interval. Expects a date object.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `subject_keys`     | Variables to uniquely identify a subject, defaults to `exprs(STUDYID, USUBJID)`. In function formals, use `subject_keys = get_admiral_option("subject_keys")`                                                                                                                                                                                                                                                                                                                                                    |
-| `set_values_to`    | List of variable name-value pairs. Use `process_set_values_to()` for processing the value and providing user friendly error messages.                                                                                                                                                                                                                                                                                                                                                                            |
+| Argument Name | Description |
+|----|----|
+| `dataset` | The input dataset. Expects a data.frame or a tibble. |
+| `dataset_ref` | The reference dataset, e.g. ADSL. Typically includes just one observation per subject. |
+| `dataset_add` | An additional dataset. Used in some `derive_xx` and `filter_xx` functions to access variables from an additional dataset. |
+| `by_vars` | Variables to group by. |
+| `order` | List of expressions for sorting a dataset, e.g., `exprs(PARAMCD, AVISITN, desc(AVAL))`. |
+| `new_var` | Name of a single variable to be added to the dataset. |
+| `new_vars` | List of variables to be added to the dataset. |
+| `new_var_unit` | Name of the unit variable to be added. It should be the unit of the variable specified for the `new_var` argument. |
+| `filter` | Expression to filter a dataset, e.g., `PARAMCD == "TEMP"`. |
+| `start_date` | The start date of an event/interval. Expects a date object. |
+| `end_date` | The end date of an event/interval. Expects a date object. |
+| `start_dtc` | (Partial) start date/datetime in ISO 8601 format. |
+| `dtc` | (Partial) date/datetime in ISO 8601 format. |
+| `date` | Date of an event / interval. Expects a date object. |
+| `subject_keys` | Variables to uniquely identify a subject, defaults to `exprs(STUDYID, USUBJID)`. In function formals, use `subject_keys = get_admiral_option("subject_keys")` |
+| `set_values_to` | List of variable name-value pairs. Use `process_set_values_to()` for processing the value and providing user friendly error messages. |
 | `keep_source_vars` | Specifies which variables from the selected observations should be kept. The default of the argument should be `exprs(everything())`. The primary difference between `set_values_to` and `keep_source_vars` is that `keep_source_vars` only selects and retains the variables from a source dataset, so e.g. `keep_source_vars = exprs(DOMAIN)` would join + keep the `DOMAIN` variable, whereas `set_values_to` can make renaming and inline function changes such as `set_values_to = exprs(LALVDOM = DOMAIN)` |
-| `missing_value`    | A singular value to be entered if the data is missing.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `missing_values`   | A named list of expressions where the names are variables in the dataset and the values are a value to be entered if the data is missing, e.g., `exprs(BASEC = "MISSING", BASE = -1)`.                                                                                                                                                                                                                                                                                                                           |
+| `missing_value` | A singular value to be entered if the data is missing. |
+| `missing_values` | A named list of expressions where the names are variables in the dataset and the values are a value to be entered if the data is missing, e.g., `exprs(BASEC = "MISSING", BASE = -1)`. |
 
 ## Source Code Formatting
 
 All source code should be formatted according to the
 [tidyverse](https://style.tidyverse.org/) style guide. The
-[lintr](https://github.com/jimhester/lintr) and
+[lintr](https://github.com/r-lib/lintr) and
 [styler](https://github.com/r-lib/styler) packages are used to check and
 enforce this.
 
-With regards to [lintr](https://github.com/jimhester/lintr),
+With regards to [lintr](https://github.com/r-lib/lintr),
 [admiral](https://pharmaverse.github.io/admiral/) and all related
 packages should maintain consistent linting standards by ensuring that
 their `.lintr.R` configuration files use the `admiral_linters()`
@@ -574,60 +579,60 @@ called BDS-Specific.
 The families allow for similar functions to be displayed in the **See
 Also** section of a function’s documentation. For example, a user
 looking at
-[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dy.md)
+[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dy.md)
 function documentation might be interested in other Date/Time functions.
 Using the `@family` tag `der_date_time` will display all the Date/Time
-functions available in admiral to the user in the **See Also** section
-of
-[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dy.md)
+functions available in [admiral](https://pharmaverse.github.io/admiral/)
+to the user in the **See Also** section of
+[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dy.md)
 function documentation. Please take a look at the function documentation
 for
-[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dy.md)
+[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dy.md)
 to see the family tag in action.
 
 Below are the list of available keyword/family tags to be used in
 `admiral` functions. If you think an additional keyword/family tag
 should be added, then please add an issue in GitHub for discussion.
 
-| Keyword/Family          | Description                                                                                                  |
-|-------------------------|--------------------------------------------------------------------------------------------------------------|
-| `com_date_time`         | Date/Time Computation Functions that returns a vector                                                        |
-| `com_bds_findings`      | BDS-Findings Functions that returns a vector                                                                 |
-| `create_aux`            | Functions for Creating Auxiliary Datasets                                                                    |
-| `datasets`              | Example datasets used within admiral                                                                         |
-| `der_gen`               | General Derivation Functions that can be used for any ADaM.                                                  |
-| `der_date_time`         | Date/Time Derivation Function                                                                                |
-| `der_bds_gen`           | Basic Data Structure (BDS) Functions that can be used across different BDS ADaM (adex, advs, adlb, etc)      |
-| `der_bds_findings`      | Basic Data Structure (BDS) Functions specific to the BDS-Findings ADaMs                                      |
-| `der_prm_bds_findings`  | BDS-Findings Functions for adding Parameters                                                                 |
-| `der_adsl`              | Functions that can only be used for creating ADSL.                                                           |
-| `der_tte`               | Function used only for creating a Time to Event (TTE) Dataset                                                |
-| `der_occds`             | OCCDS specific derivation of helper Functions                                                                |
-| `der_prm_tte`           | TTE Functions for adding Parameters to TTE Dataset                                                           |
-| `deprecated`            | Function which will be removed from admiral after next release. See [Deprecation Guidance](#deprecation).    |
-| `metadata`              | Auxiliary datasets providing definitions as input for derivations, e.g. grading criteria or dose frequencies |
-| `utils_ds_chk`          | Utilities for Dataset Checking                                                                               |
-| `utils_fil`             | Utilities for Filtering Observations                                                                         |
-| `utils_fmt`             | Utilities for Formatting Observations                                                                        |
-| `utils_print`           | Utilities for Printing Objects in the Console                                                                |
-| `utils_help`            | Utilities used within Derivation functions                                                                   |
-| `utils_examples`        | Utilities used for examples and template scripts                                                             |
-| `source_specifications` | Source Objects                                                                                               |
-| `other_advanced`        | Other Advanced Functions                                                                                     |
-| `high_order_function`   | Higher Order Functions                                                                                       |
-| `internal`              | Internal functions only available to admiral developers                                                      |
-|                         |                                                                                                              |
-| `assertion`\*           | Asserts a certain type and gives warning, error to user                                                      |
-| `warning`               | Provides custom warnings to user                                                                             |
-| `what`                  | A function that …                                                                                            |
-| `is`                    | A function that …                                                                                            |
-| `get`                   | A function that …                                                                                            |
+| Keyword/Family | Description |
+|----|----|
+| `com_date_time` | Date/Time Computation Functions that returns a vector |
+| `com_bds_findings` | BDS-Findings Functions that returns a vector |
+| `create_aux` | Functions for Creating Auxiliary Datasets |
+| `datasets` | Example datasets used within [admiral](https://pharmaverse.github.io/admiral/) |
+| `der_gen` | General Derivation Functions that can be used for any ADaM. |
+| `der_date_time` | Date/Time Derivation Function |
+| `der_bds_gen` | Basic Data Structure (BDS) Functions that can be used across different BDS ADaM (adex, advs, adlb, etc) |
+| `der_bds_findings` | Basic Data Structure (BDS) Functions specific to the BDS-Findings ADaMs |
+| `der_prm_bds_findings` | BDS-Findings Functions for adding Parameters |
+| `der_adsl` | Functions that can only be used for creating ADSL. |
+| `der_tte` | Function used only for creating a Time to Event (TTE) Dataset |
+| `der_occds` | OCCDS specific derivation of helper Functions |
+| `der_prm_tte` | TTE Functions for adding Parameters to TTE Dataset |
+| `deprecated` | Function which will be removed from [admiral](https://pharmaverse.github.io/admiral/) after next release. See [Deprecation Guidance](#deprecation). |
+| `metadata` | Auxiliary datasets providing definitions as input for derivations, e.g. grading criteria or dose frequencies |
+| `utils_ds_chk` | Utilities for Dataset Checking |
+| `utils_fil` | Utilities for Filtering Observations |
+| `utils_fmt` | Utilities for Formatting Observations |
+| `utils_print` | Utilities for Printing Objects in the Console |
+| `utils_help` | Utilities used within Derivation functions |
+| `utils_examples` | Utilities used for examples and template scripts |
+| `source_specifications` | Source Objects |
+| `other_advanced` | Other Advanced Functions |
+| `high_order_function` | Higher Order Functions |
+| `internal` | Internal functions only available to [admiral](https://pharmaverse.github.io/admiral/) developers |
+|  |  |
+| `assertion`\* | Asserts a certain type and gives warning, error to user |
+| `warning` | Provides custom warnings to user |
+| `what` | A function that … |
+| `is` | A function that … |
+| `get` | A function that … |
 
 **NOTE:** It is strongly encouraged that each `@keyword` and `@family`
 are to be identical. This eases the burden of development and
-maintenance for admiral functions. If you need to use multiple keywords
-or families, please reach out to the core development team for
-discussion.
+maintenance for [admiral](https://pharmaverse.github.io/admiral/)
+functions. If you need to use multiple keywords or families, please
+reach out to the core development team for discussion.
 
 # Missing values
 
@@ -645,18 +650,18 @@ The table below describes the key directories and files in the
 repository. Understanding this layout helps contributors know where to
 find and where to place code.
 
-| Directory or File | Purpose                                                                                                                           |
-|:------------------|:----------------------------------------------------------------------------------------------------------------------------------|
-| `R/`              | R source files containing package functions. File names reflect their contents (see [File Structuring](#file-structuring) below). |
-| `man/`            | Auto-generated Rd documentation files. **Do not edit manually.** Run `devtools::document()` to regenerate.                        |
-| `tests/testthat/` | Unit test scripts. Each file follows the naming convention `test-<source_file>.R`.                                                |
-| `vignettes/`      | Developer-facing guidance vignettes (and any user-facing articles).                                                               |
-| `inst/lintr/`     | Linting helpers/configuration used by `.lintr.R` (e.g., sourced via `system.file(...)`).                                          |
-| `inst/templates/` | ADaM R script templates made available to users.                                                                                  |
-| `NAMESPACE`       | Auto-generated export/import declarations. **Do not edit manually.** Run `devtools::document()`.                                  |
-| `NEWS.md`         | Package changelog. Updated with every user-facing change per PR.                                                                  |
-| `DESCRIPTION`     | Package metadata and dependency declarations (`Imports`, `Suggests`).                                                             |
-| `_pkgdown.yml`    | Configuration for the package website built by [pkgdown](https://pkgdown.r-lib.org/).                                             |
+| Directory or File | Purpose |
+|:---|:---|
+| `R/` | R source files containing package functions. File names reflect their contents (see [File Structuring](#file-structuring) below). |
+| `man/` | Auto-generated Rd documentation files. **Do not edit manually.** Run `devtools::document()` to regenerate. |
+| `tests/testthat/` | Unit test scripts. Each file follows the naming convention `test-<source_file>.R`. |
+| `vignettes/` | Developer-facing guidance vignettes (and any user-facing articles). |
+| `inst/lintr/` | Linting helpers/configuration used by `.lintr.R` (e.g., sourced via `system.file(...)`). |
+| `inst/templates/` | ADaM R script templates made available to users. |
+| `NAMESPACE` | Auto-generated export/import declarations. **Do not edit manually.** Run `devtools::document()`. |
+| `NEWS.md` | Package changelog. Updated with every user-facing change per PR. |
+| `DESCRIPTION` | Package metadata and dependency declarations (`Imports`, `Suggests`). |
+| `_pkgdown.yml` | Configuration for the package website built by [pkgdown](https://pkgdown.r-lib.org/). |
 
 # File Structuring
 
@@ -697,10 +702,11 @@ would have to be included in that file:
 it is easier to track all of our dependencies in one place and improves
 code readability.
 
-Some of these functions become critically important while using admiral
-and should be included as an export. This applies to functions which are
-frequently called within
-[admiral](https://pharmaverse.github.io/admiral/) function calls like
+Some of these functions become critically important while using
+[admiral](https://pharmaverse.github.io/admiral/) and should be included
+as an export. This applies to functions which are frequently called
+within [admiral](https://pharmaverse.github.io/admiral/) function calls
+like
 [`rlang::exprs()`](https://rlang.r-lib.org/reference/defusing-advanced.html),
 [`dplyr::desc()`](https://dplyr.tidyverse.org/reference/desc.html) or
 the pipe operator `dplyr::%>%`. To export these functions, the following
@@ -724,8 +730,8 @@ for details.
 # Deprecation
 
 The below deprecation strategy provides stability to users while
-allowing admiral developers the ability to remove and update the code
-base in the coming days.
+allowing [admiral](https://pharmaverse.github.io/admiral/) developers
+the ability to remove and update the code base in the coming days.
 
 - **Phase 1:** In the release where the identified function or argument
   is to be deprecated, there will be a message issued when using the
@@ -879,7 +885,7 @@ fun_xxx <- function(dataset, some_param, other_param) {
 **Phase 1:** If the argument is renamed or replaced, a **message** must
 be issued and the new argument takes the value of the old argument until
 the next phase. Note: arguments which are not passed as
-[`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+[`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
 argument (e.g. `new_var = VAR1` or `filter = AVAL > 10`) will need to be
 quoted.
 
@@ -894,7 +900,7 @@ quoted.
 **Phase 2:** If the argument is renamed or replaced, a **warning** must
 be issued and the new argument takes the value of the old argument until
 the next phase Note: arguments which are not passed as
-[`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+[`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
 argument (e.g. `new_var = VAR1` or `filter = AVAL > 10`) will need to be
 quoted.
 
@@ -919,8 +925,8 @@ admiral.
 ## Unit Testing
 
 Unit tests for deprecated functions and arguments must be added to the
-test file [¹](#fn1) of the function to ensure that a message, warning,
-or error is issued.
+test file [^1] of the function to ensure that a message, warning, or
+error is issued.
 
 The unit-test should follow the corresponding format, per the [unit test
 guidance](https://pharmaverse.github.io/admiraldev/articles/unit_test_guidance.html#writing-unit-tests-in-admiral).
@@ -977,17 +983,13 @@ Other unit tests of the deprecated function must be removed.
 
 # Experimental Functions
 
-admiral is stable with its core functions. New functions added to
-admiral must be labelled with the lifecycle badge **experimental**.
-
-`` {r, eval=FALSE} #' Title of the function #' #' @description #' `r lifecycle::badge("experimental")` #' ``
-
-Experimental functions will be given two release before we remove the
-badge. No deprecation messages will be given to the user if breaking
-changes are implemented within the two releases cycle. However, admiral
-will document the breaking change in the `News.md`. Once the two release
-cycles is reached, admiral will remove the **experimental** badge and we
-will proceed with the normal deprecation cycle if needed.
+[admiral](https://pharmaverse.github.io/admiral/) is stable with its
+core functions. In the rare case that new functions are added, the dev
+team may choose to label them with the “Experimental” lifecycle badge.
+While a function has this badge, no deprecation messages will be given
+to the user if a change is introduced, although these will be documented
+in the “Changelog”. Experimental functions will have the “Experimental”
+badge removed once the dev team feels the function is stable.
 
 This experimental time period allows for us to test out the function and
 receive feedback but doesn’t burden us with a deprecation cycle.
@@ -1006,24 +1008,25 @@ its rules if possible.
 
 ## How Quoting is used
 
-- Some admiral arguments require selecting one particular option like
-  `mode`, e.g. `mode = "last"`. Use quotation marks to capture these.
-  The expected assertion function corresponding to these arguments is
+- Some [admiral](https://pharmaverse.github.io/admiral/) arguments
+  require selecting one particular option like `mode`,
+  e.g. `mode = "last"`. Use quotation marks to capture these. The
+  expected assertion function corresponding to these arguments is
   `assert_character_scalar()/assert_character_vector()`.
-- Many admiral arguments require capturing an expression, typically
-  encased in a
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+- Many [admiral](https://pharmaverse.github.io/admiral/) arguments
+  require capturing an expression, typically encased in a
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   statement, which are to be evaluated *later* inside the function body,
   see arguments like `new_vars`,
   e.g. `new_vars = exprs(TRTSDTM = EXSTDTM)`. Oftentimes, the assertion
   function corresponding to these are
   `assert_expr()/assert_expr_list()`. These arguments are unquoted by
   using `!!!`.
-- Some admiral arguments like `new_var` or `filter` which expect a
-  *single* variable or expression are not quoted in the call. In the
-  function body, it has to be quoted by using `enexpr().` Usually this
-  is combined with the assertion, e.g.,
-  `new_var <- assert_symbol(enexpr(new_var))`. These arguments are
+- Some [admiral](https://pharmaverse.github.io/admiral/) arguments like
+  `new_var` or `filter` which expect a *single* variable or expression
+  are not quoted in the call. In the function body, it has to be quoted
+  by using `enexpr().` Usually this is combined with the assertion,
+  e.g., `new_var <- assert_symbol(enexpr(new_var))`. These arguments are
   unquoted by using `!!`.
 - Keep in mind `!!` is a one-to-one replacement and `!!!` is a
   one-to-many replacement. Please see [this
@@ -1165,8 +1168,9 @@ the use of AI from contributors. However, contributors still need to
 follow all [contributor
 guidelines](https://pharmaverse.github.io/admiral/cran-release/CONTRIBUTING.html)
 as well as ensuring their contributions do not violate copyright,
-regardless of whether AI tools were used in their creation. The admiral
-core team has created the
+regardless of whether AI tools were used in their creation. The
+[admiral](https://pharmaverse.github.io/admiral/) core team has created
+the
 [`AGENTS.md`](https://github.com/pharmaverse/admiral/blob/main/AGENTS.md)
 file to provide the AI with guidance on admiral’s particular needs, as
 well as the contribution guidelines that should be followed. The
@@ -1607,8 +1611,6 @@ been run.
 
 *Auto-generated by `pharmaverse/admiralci` – `create-agents-md.yml`*
 
-------------------------------------------------------------------------
-
-1.  For example, if `derive_var_example()` is going to be deprecated and
-    it is defined in `examples.R`, the unit tests are in
+[^1]: For example, if `derive_var_example()` is going to be deprecated
+    and it is defined in `examples.R`, the unit tests are in
     `tests/testthat/test-examples.R`.

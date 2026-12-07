@@ -5,7 +5,7 @@ The new observations can be selected from the additional dataset. This
 function can be used for adding the maximum or minimum value as a
 separate visit. All variables of the selected observation are kept. This
 distinguishes `derive_extreme_records()` from
-[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_summary_records.md),
+[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_summary_records.md),
 where only the by variables are populated for the new records.
 
 ## Usage
@@ -98,7 +98,7 @@ derive_extreme_records(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -115,7 +115,7 @@ derive_extreme_records(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -144,6 +144,12 @@ derive_extreme_records(
 
   Only observations in `dataset_add` fulfilling the specified condition
   are considered.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -225,7 +231,7 @@ derive_extreme_records(
   Variables to be kept in the new records
 
   A named list or tidyselect expressions created by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   defining the variables to be kept for the new records. The variables
   specified for `by_vars` and `set_values_to` need not be specified here
   as they are kept automatically.
@@ -233,7 +239,7 @@ derive_extreme_records(
   Permitted values
 
   :   list of variables or tidyselect expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(DTHDT, starts_with("AST"))` or `exprs(everything)`
 
   Default value
@@ -264,7 +270,7 @@ derive_extreme_records(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(AVALC = VSSTRESC, AVAL = yn_to_numeric(AVALC))`
 
   Default value
@@ -283,7 +289,7 @@ derive_extreme_records(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(CUMDOSA = sum(AVAL, na.rm = TRUE), AVALU = "ml")`
 
   Default value
@@ -324,26 +330,26 @@ added as new observations.
 
 ## See also
 
-[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_summary_records.md)
+[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_summary_records.md)
 
 BDS-Findings Functions for adding Parameters/Records:
-[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/default_qtc_paramcd.md),
-[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_basetype_records.md),
-[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_expected_records.md),
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_event.md),
-[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_locf_records.md),
-[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bmi.md),
-[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bsa.md),
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_computed.md),
-[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_doseint.md),
-[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exist_flag.md),
-[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exposure.md),
-[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_framingham.md),
-[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_map.md),
-[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_qtc.md),
-[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_rr.md),
-[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_wbc_abs.md),
-[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_summary_records.md)
+[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/default_qtc_paramcd.md),
+[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_basetype_records.md),
+[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_expected_records.md),
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md),
+[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_locf_records.md),
+[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bmi.md),
+[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bsa.md),
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md),
+[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_doseint.md),
+[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exist_flag.md),
+[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exposure.md),
+[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_framingham.md),
+[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_map.md),
+[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_qtc.md),
+[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_rr.md),
+[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_wbc_abs.md),
+[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_summary_records.md)
 
 ## Examples
 
@@ -391,6 +397,7 @@ For each subject the last record should be added as a new visit.
         AVISITN = 99
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 3
     #>   USUBJID AVISITN  AVAL
     #>   <chr>     <dbl> <dbl>
@@ -420,6 +427,7 @@ last visit record:
         AVISITN = 99
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 7 × 3
     #>   USUBJID AVISITN  AVAL
     #>   <chr>     <dbl> <dbl>
@@ -455,6 +463,7 @@ valid analysis value:
         AVISITN = 99
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 3
     #>   USUBJID AVISITN  AVAL
     #>   <chr>     <dbl> <dbl>
@@ -494,6 +503,7 @@ analysis value across all records.
         DTYPE = "MOV"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 8 × 4
     #>   USUBJID AVISITN  AVAL DTYPE
     #>   <chr>     <dbl> <dbl> <chr>
@@ -533,6 +543,7 @@ be specified by the `keep_source_vars` argument. Variables specified by
         AVISIT = "MINIMUM"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID AVISIT   AVAL
     #>   <chr>   <chr>   <dbl>
@@ -564,6 +575,7 @@ are found.
         AVISIT = "MINIMUM"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID AVISIT   AVAL
     #>   <chr>   <chr>   <dbl>
@@ -574,10 +586,11 @@ are found.
 
 For investigating the issue, the dataset of the duplicate source records
 can be obtained by calling
-[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_duplicates_dataset.md):
+[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_duplicates_dataset.md):
 
     get_duplicates_dataset()
     #> Duplicate records with respect to `USUBJID` and `AVAL`.
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID  AVAL AVISIT
     #> * <chr>   <dbl> <chr>
@@ -608,6 +621,7 @@ third option is used:
         AVISIT = "MINIMUM"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 3
     #>   USUBJID AVISIT   AVAL
     #>   <chr>   <chr>   <dbl>
@@ -644,6 +658,7 @@ records originate from `dataset_add`, i.e., `exist_flag` would be set to
         ADT = DTHDT
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 5
     #>   USUBJID PARAMCD ADT        DTHDT      AVALC
     #>   <chr>   <chr>   <date>     <date>     <chr>
@@ -688,6 +703,7 @@ to the input dataset. For the new records set `AVISIT = "PBL LAST"`,
         DTYPE = "LOV"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT   AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>      <dbl> <chr>   <dbl> <dbl> <chr>
@@ -729,6 +745,7 @@ set `AVISIT = "PBL MIN"`, `AVISITN = 97`, and `DTYPE = "MINIMUM"`.
         DTYPE = "MINIMUM"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT   AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>      <dbl> <chr>   <dbl> <dbl> <chr>
@@ -770,6 +787,7 @@ set `AVISIT = "PBL MAX"`, `AVISITN = 98`, and `DTYPE = "MAXIMUM"`.
         DTYPE = "MAXIMUM"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT   AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>      <dbl> <chr>   <dbl> <dbl> <chr>
@@ -819,6 +837,7 @@ minimum for `PARAMCD = "DEF"`.
         DTYPE = "WOC"
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 16 × 8
     #>    STUDYID USUBJID AVISIT    AVISITN PARAMCD  AVAL LBSEQ DTYPE
     #>    <chr>   <chr>   <chr>       <dbl> <chr>   <dbl> <dbl> <chr>
@@ -891,6 +910,7 @@ occurred (set `AVALC = "Y"`, `AVAL = 1`) or not (set `AVALC = "N"`,
         AVAL = yn_to_numeric(AVALC),
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 9 × 8
     #>   STUDYID USUBJID RSDTC      ADT        PARAMCD PARAM               AVALC  AVAL
     #>   <chr>   <chr>   <chr>      <date>     <chr>   <chr>               <chr> <dbl>
@@ -928,6 +948,7 @@ or not (set `AVALC = "N"`, `AVAL = 0`). For the new parameter set
         ADT = DTHDT
       )
     )
+    #> # An admiral dataset (class: BDS (inferred))
     #> # A tibble: 3 × 6
     #>   STUDYID USUBJID PARAMCD PARAM ADT        AVALC
     #>   <chr>   <chr>   <chr>   <chr> <date>     <chr>

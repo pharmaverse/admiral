@@ -1,11 +1,11 @@
 # Create a `censor_source` Object
 
 `censor_source` objects are used to define censorings as input for the
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
 function.
 
 **Note:** This is a wrapper function for the more generic
-[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md).
+[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md).
 
 ## Usage
 
@@ -29,7 +29,7 @@ censor_source(
 
   The name refers to the dataset provided by the `source_datasets`
   parameter of
-  [`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md).
+  [`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md).
 
   Default value
 
@@ -39,6 +39,12 @@ censor_source(
 
   An unquoted condition for selecting the observations from `dataset`
   which are events or possible censoring time points.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Default value
 
@@ -51,9 +57,9 @@ censor_source(
   expression is expected.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   or
-  [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md)
+  [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -75,7 +81,7 @@ censor_source(
 - set_values_to:
 
   A named list returned by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   defining the variables to be set for the event or censoring, e.g.
   `exprs(EVENTDESC = "DEATH", SRCDOM = "ADSL", SRCVAR = "DTHDT")`. The
   values must be a symbol, a character string, a numeric value, an
@@ -90,14 +96,14 @@ censor_source(
   Sort order
 
   An optional named list returned by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   defining additional variables that the source dataset is sorted on
   after `date`.
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
       e.g. `exprs(ASEQ)`.
 
   Default value
@@ -126,19 +132,19 @@ An object of class `censor_source`, inheriting from class `tte_source`
 
 ## See also
 
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md),
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md),
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)
 
 Source Objects:
-[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/basket_select.md),
-[`death_event`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source_objects.md),
-[`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md),
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_joined.md),
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event_source.md),
-[`flag_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/flag_event.md),
-[`query()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/query.md),
-[`records_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/records_source.md),
-[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md)
+[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/basket_select.md),
+[`death_event`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source_objects.md),
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md),
+[`flag_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/flag_event.md),
+[`nfrlt_special()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/nfrlt_special.md),
+[`query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/query.md),
+[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
 
 ## Examples
 

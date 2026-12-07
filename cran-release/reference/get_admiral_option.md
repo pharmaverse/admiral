@@ -17,7 +17,7 @@ get_admiral_option(option)
 
   As of now, support only available for "subject_keys", "signif_digits",
   and "save_memory". See
-  [`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md)
+  [`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md)
   for a description of the options.
 
   Default value
@@ -35,16 +35,16 @@ repeated multiple times in a script, such as `subject_keys`.
 
 ## See also
 
-[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md),
-[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exist_flag.md),
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_tte.md)
-[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_dthcaus.md),
-[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_dtm.md),
-[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_period.md),
-[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_period_dataset.md)
+[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md),
+[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exist_flag.md),
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_dthcaus.md),
+[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dtm.md),
+[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_period.md),
+[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_period_dataset.md)
 
 Other admiral_options:
-[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md)
+[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md)
 
 ## Examples
 
@@ -74,6 +74,7 @@ derive_vars_merged(
   dataset_add = select(dm, -DOMAIN),
   by_vars = get_admiral_option("subject_keys")
 )
+#> # An admiral dataset
 #> # A tibble: 8 × 9
 #>   STUDYID DOMAIN USUBJID VSTESTCD VISIT    VSTPT    VSSTRESN   AGE AGEU 
 #>   <chr>   <chr>  <chr>   <chr>    <chr>    <chr>       <dbl> <dbl> <chr>

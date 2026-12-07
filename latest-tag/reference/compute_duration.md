@@ -24,15 +24,17 @@ compute_duration(
 
   The start date
 
-  A date or date-time object is expected.
+  A date or datetime object is expected. Datetimes must have a time
+  zone, and the timezone of the start date must match that of the end
+  date. Dates are treated as UTC.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
   Refer to
-  [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md)
+  [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md)
   to obtain a vector of imputed dates.
 
   Default value
@@ -43,15 +45,17 @@ compute_duration(
 
   The end date
 
-  A date or date-time object is expected.
+  A date or datetime object is expected. Datetimes must have a time
+  zone, and the timezone of the start date must match that of the end
+  date. Dates are treated as UTC.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
   Refer to
-  [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md)
+  [`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md)
   to obtain a vector of imputed dates.
 
   Default value
@@ -177,6 +181,14 @@ The output is a numeric vector providing the duration as time from start
 to end date in the specified unit. If the end date is before the start
 date, the duration is negative.
 
+## Time Zones
+
+Datetimes must have a time zone, and `start_date` and `end_date` must
+have the same time zone. Otherwise an error is issued. Dates are treated
+as UTC. If needed, use
+[`lubridate::force_tz()`](https://lubridate.tidyverse.org/reference/force_tz.html)
+to set the time zone.
+
 ## Duration Type
 
 The [lubridate](https://lubridate.tidyverse.org/) package calculates two
@@ -203,18 +215,18 @@ data frame with `%>%`.
 
 ## See also
 
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
 
 Date/Time Computation Functions that returns a vector:
-[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_age_years.md),
-[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_dtf.md),
-[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_tmf.md),
-[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_date_to_dtm.md),
-[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md),
-[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dtm.md),
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md),
-[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dt.md),
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dtm.md)
+[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_age_years.md),
+[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_dtf.md),
+[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_tmf.md),
+[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_date_to_dtm.md),
+[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md),
+[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dtm.md),
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
+[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dt.md),
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md)
 
 ## Examples
 

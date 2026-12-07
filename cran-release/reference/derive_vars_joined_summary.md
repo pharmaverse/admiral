@@ -72,7 +72,7 @@ derive_vars_joined_summary(
   Permitted values
 
   :   list of (optionally named) variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, ADY = ASTDY)`
 
   Default value
@@ -96,12 +96,12 @@ derive_vars_joined_summary(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.5.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
 
   Permitted values
 
   :   list of expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(ADT, desc(AVAL))` or `NULL`
 
   Default value
@@ -122,7 +122,7 @@ derive_vars_joined_summary(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(CUMDOSA = sum(AVAL, na.rm = TRUE), AVALU = "ml")`
 
   Default value
@@ -173,7 +173,7 @@ derive_vars_joined_summary(
   Permitted values
 
   :   list of variables or named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(EXSTDY, EXSTDTM = convert_dtc_to_dtm(EXSTDTC))`
 
   Default value
@@ -213,6 +213,12 @@ derive_vars_joined_summary(
   [`any()`](https://rdrr.io/r/base/any.html). The additional dataset is
   grouped by the by variables (`by_vars`).
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Permitted values
 
   :   an unquoted condition, e.g., `AVISIT == "BASELINE"`
@@ -236,6 +242,12 @@ derive_vars_joined_summary(
   certain observation before the current observation up to the current
   observation. For an example see the last example below.
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Permitted values
 
   :   an unquoted condition, e.g., `AVISIT == "BASELINE"`
@@ -257,6 +269,12 @@ derive_vars_joined_summary(
   functions which should not apply to all observations but only up to
   the confirmation assessment. For an example see the last example
   below.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -281,6 +299,12 @@ derive_vars_joined_summary(
   [`any()`](https://rdrr.io/r/base/any.html). The joined dataset is
   grouped by the original observations.
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Permitted values
 
   :   an unquoted condition, e.g., `AVISIT == "BASELINE"`
@@ -302,7 +326,7 @@ derive_vars_joined_summary(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(AVALC = VSSTRESC, AVAL = yn_to_numeric(AVALC))`
 
   Default value
@@ -381,38 +405,38 @@ from the additional dataset (`dataset_add`).
 **Note:** This function creates temporary datasets which may be much
 bigger than the input datasets. If this causes memory issues, please try
 setting the admiral option `save_memory` to `TRUE` (see
-[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/set_admiral_options.md)).
+[`set_admiral_options()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/set_admiral_options.md)).
 This reduces the memory consumption but increases the run-time.
 
 ## See also
 
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md),
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_joined_exist_flag.md),
-[`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/filter_joined.md)
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md),
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md),
+[`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md)
 
 General Derivation Functions for all ADaMs that returns variable
 appended to dataset:
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_flag.md),
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_joined_exist_flag.md),
-[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_ef_msrc.md),
-[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_exist_flag.md),
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md),
-[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_relative_flag.md),
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_cat.md),
-[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_computed.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md),
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_lookup.md),
-[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_summary.md),
-[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_transposed.md)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md),
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md),
+[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_ef_msrc.md),
+[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_exist_flag.md),
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md),
+[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_relative_flag.md),
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_cat.md),
+[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_computed.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md),
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_lookup.md),
+[`derive_vars_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_summary.md),
+[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_transposed.md)
 
 ## Examples
 
 The examples focus on the functionality specific to this function. For
 examples of functionality common to all "joined" functions like
 `filter_join`, `filter_add`, `join_vars`, ... please see the examples of
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md).
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md).
 
 ### Derive cumulative dose before event (`CUMDOSA`)
 
@@ -465,6 +489,7 @@ in the `ADAE` dataset.
       join_vars = exprs(ADY),
       new_vars = exprs(CUMDOSA = sum(AVAL, na.rm = TRUE))
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 4
     #>   USUBJID   ADY AEDECOD    CUMDOSA
     #>   <chr>   <dbl> <chr>        <dbl>
@@ -491,6 +516,7 @@ changed by specifying the `missing_values` argument.
       new_vars = exprs(CUMDOSE = sum(AVAL, na.rm = TRUE)),
       missing_values = exprs(CUMDOSE = 0)
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 4
     #>   USUBJID   ADY AEDECOD    CUMDOSE
     #>   <chr>   <dbl> <chr>        <dbl>
@@ -528,6 +554,7 @@ contains the selected days.
       join_type = "before",
       new_vars = exprs(SELECTED_DAYS = paste(DAY, collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 2
     #>     DAY SELECTED_DAYS
     #>   <dbl> <chr>
@@ -544,6 +571,7 @@ contains the selected days.
       join_type = "after",
       new_vars = exprs(SELECTED_DAYS = paste(DAY, collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 2
     #>     DAY SELECTED_DAYS
     #>   <dbl> <chr>
@@ -583,6 +611,7 @@ contains the selected days.
       first_cond_lower = DAY.join == 2,
       new_vars = exprs(SELECTED_DAYS = paste(sort(DAY), collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 2
     #>     DAY SELECTED_DAYS
     #>   <dbl> <chr>
@@ -600,6 +629,7 @@ contains the selected days.
       first_cond_upper = DAY.join == 4,
       new_vars = exprs(SELECTED_DAYS = paste(DAY, collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 2
     #>     DAY SELECTED_DAYS
     #>   <dbl> <chr>
@@ -618,6 +648,7 @@ contains the selected days.
       first_cond_upper = DAY.join == 4,
       new_vars = exprs(SELECTED_DAYS = paste(sort(DAY), collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 2
     #>     DAY SELECTED_DAYS
     #>   <dbl> <chr>
@@ -670,6 +701,7 @@ but not the number of assessments available for the subject.
       join_vars = exprs(ADY),
       new_vars = exprs(AVAL = if_else(n() >= 3, mean(AVAL, na.rm = TRUE), NA))
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 4
     #>   USUBJID AVISIT   ADY  AVAL
     #>   <chr>   <chr>  <dbl> <dbl>

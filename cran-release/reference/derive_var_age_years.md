@@ -72,12 +72,12 @@ assume an equal number of days in each year (365.25).
 
 ## See also
 
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
 
 ADSL Functions that returns variable appended to dataset:
-[`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_aage.md),
-[`derive_vars_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_extreme_event.md),
-[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_period.md)
+[`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_aage.md),
+[`derive_vars_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_extreme_event.md),
+[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_period.md)
 
 ## Examples
 
@@ -95,6 +95,7 @@ data <- tribble(
 )
 
 derive_var_age_years(data, AGE, new_var = AAGE)
+#> # An admiral dataset
 #> # A tibble: 5 × 3
 #>     AGE AGEU     AAGE
 #>   <dbl> <chr>   <dbl>
@@ -113,6 +114,7 @@ data <- tribble(
   48
 )
 derive_var_age_years(data, AGE, age_unit = "months", new_var = AAGE)
+#> # An admiral dataset
 #> # A tibble: 4 × 2
 #>     AGE  AAGE
 #>   <dbl> <dbl>

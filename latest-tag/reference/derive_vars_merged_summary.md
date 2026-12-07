@@ -58,7 +58,7 @@ derive_vars_merged_summary(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -90,7 +90,7 @@ derive_vars_merged_summary(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -104,6 +104,12 @@ derive_vars_merged_summary(
   Only observations fulfilling the specified condition are taken into
   account for summarizing. If the argument is not specified, all
   observations are considered.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -126,7 +132,7 @@ derive_vars_merged_summary(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(AVALC = VSSTRESC, AVAL = yn_to_numeric(AVALC))`
 
   Default value
@@ -156,24 +162,23 @@ dataset and additionally the variables specified for `new_vars`.
 
 ## See also
 
-[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_summary_records.md),
-[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_summary_records.md)
+[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_summary_records.md)
 
 General Derivation Functions for all ADaMs that returns variable
 appended to dataset:
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_flag.md),
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_joined_exist_flag.md),
-[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_ef_msrc.md),
-[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_exist_flag.md),
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_obs_number.md),
-[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_relative_flag.md),
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_cat.md),
-[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_computed.md),
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined.md),
-[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_joined_summary.md),
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged.md),
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_merged_lookup.md),
-[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_transposed.md)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md),
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md),
+[`derive_var_merged_ef_msrc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_ef_msrc.md),
+[`derive_var_merged_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_exist_flag.md),
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md),
+[`derive_var_relative_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_relative_flag.md),
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_cat.md),
+[`derive_vars_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_computed.md),
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md),
+[`derive_vars_joined_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined_summary.md),
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md),
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged_lookup.md),
+[`derive_vars_transposed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_transposed.md)
 
 ## Examples
 
@@ -219,6 +224,7 @@ visit are derived and merged back onto the input dataset:
         SUMVIS = sum(AVAL, na.rm = TRUE)
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID AVISIT  ASEQ  AVAL MEANVIS SUMVIS
     #>   <chr>   <chr>  <dbl> <dbl>   <dbl>  <dbl>
@@ -236,7 +242,7 @@ In the example above, subject `"1"` at `"WEEK 2"` has only missing
 `AVAL` values, so `MEANVIS` is `NaN` (the result of
 `mean(NA, na.rm = TRUE)`) and `SUMVIS` is `0`. Note that
 `missing_values` cannot be used here because the by group *exists* in
-`dataset_add` — it merely produces `NaN`. To coerce `NaN` to `NA`, apply
+`dataset_add` - it merely produces `NaN`. To coerce `NaN` to `NA`, apply
 a follow-up
 [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) step:
 
@@ -250,6 +256,7 @@ a follow-up
       )
     ) %>%
       mutate(MEANVIS = ifelse(is.nan(MEANVIS), NA_real_, MEANVIS))
+    #> # An admiral dataset
     #> # A tibble: 9 × 6
     #>   USUBJID AVISIT  ASEQ  AVAL MEANVIS SUMVIS
     #>   <chr>   <chr>  <dbl> <dbl>   <dbl>  <dbl>
@@ -300,6 +307,7 @@ onto the `ADSL`-like dataset. Subject `"2"` has no records with
       new_vars = exprs(MEANPBL = mean(AVAL, na.rm = TRUE)),
       filter_add = ADY > 0
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 2
     #>   USUBJID MEANPBL
     #>   <chr>     <dbl>
@@ -329,6 +337,7 @@ meaningful for all subjects:
       new_vars = exprs(NVIS = n_distinct(AVISIT)),
       missing_values = exprs(NVIS = 0)
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 2
     #>   USUBJID  NVIS
     #>   <chr>   <dbl>
@@ -356,6 +365,7 @@ argument maps them together so the merge can proceed correctly:
       by_vars = exprs(USUBJID, AVISIT = VISIT),
       new_vars = exprs(MEANVIS = mean(AVAL, na.rm = TRUE))
     )
+    #> # An admiral dataset
     #> # A tibble: 9 × 5
     #>   USUBJID AVISIT  ASEQ  AVAL MEANVIS
     #>   <chr>   <chr>  <dbl> <dbl>   <dbl>
@@ -403,6 +413,7 @@ merged onto the `ADSL` dataset:
       filter_add = AVISIT == "BASELINE",
       new_vars = exprs(LESIONSBL = paste(LESIONID, collapse = ", "))
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 2
     #>   USUBJID LESIONSBL
     #>   <chr>   <chr>

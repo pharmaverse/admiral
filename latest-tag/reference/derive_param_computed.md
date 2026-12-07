@@ -80,7 +80,7 @@ derive_param_computed(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -145,7 +145,7 @@ derive_param_computed(
   Permitted values
 
   :   list of named expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(AVALC = VSSTRESC, AVAL = yn_to_numeric(AVALC))`
 
   Default value
@@ -159,6 +159,12 @@ derive_param_computed(
   The specified condition is applied to the input dataset before
   deriving the new parameter, i.e., only observations fulfilling the
   condition are taken into account.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -179,7 +185,7 @@ derive_param_computed(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -235,7 +241,7 @@ derive_param_computed(
   Permitted values
 
   :   `TRUE`, `FALSE`, or a list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
       e.g. `exprs(ADTF, ATMF)`
 
   Default value
@@ -265,29 +271,29 @@ input dataset are set to `NA`.
 ## See also
 
 BDS-Findings Functions for adding Parameters/Records:
-[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/default_qtc_paramcd.md),
-[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_basetype_records.md),
-[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_expected_records.md),
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_event.md),
-[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_extreme_records.md),
-[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_locf_records.md),
-[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bmi.md),
-[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_bsa.md),
-[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_doseint.md),
-[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exist_flag.md),
-[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_exposure.md),
-[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_framingham.md),
-[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_map.md),
-[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_qtc.md),
-[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_rr.md),
-[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_wbc_abs.md),
-[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_summary_records.md)
+[`default_qtc_paramcd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/default_qtc_paramcd.md),
+[`derive_basetype_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_basetype_records.md),
+[`derive_expected_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_expected_records.md),
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md),
+[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_records.md),
+[`derive_locf_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_locf_records.md),
+[`derive_param_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bmi.md),
+[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bsa.md),
+[`derive_param_doseint()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_doseint.md),
+[`derive_param_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exist_flag.md),
+[`derive_param_exposure()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_exposure.md),
+[`derive_param_framingham()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_framingham.md),
+[`derive_param_map()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_map.md),
+[`derive_param_qtc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_qtc.md),
+[`derive_param_rr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_rr.md),
+[`derive_param_wbc_abs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_wbc_abs.md),
+[`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_summary_records.md)
 
 ## Examples
 
 ### Example 1 - Data setup
 
-Examples 1a, 1b, and 1c use the following `ADVS` data.
+Examples 1a, 1b, 1c, and 1d use the following `ADVS` data.
 
     ADVS <- tribble(
       ~USUBJID,      ~PARAMCD, ~PARAM,                            ~AVAL, ~VISIT,
@@ -335,6 +341,7 @@ blood pressure (DIABP).
       )
     ) %>%
     select(-PARAM)
+    #> # An admiral dataset
     #> # A tibble: 11 × 7
     #>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF
     #>    <chr>       <chr>   <dbl> <chr>    <chr> <date>     <chr>
@@ -375,6 +382,7 @@ values of a variable used in the computation are missing.
       keep_nas = TRUE
     )%>%
     select(-PARAM)
+    #> # An admiral dataset
     #> # A tibble: 12 × 7
     #>    USUBJID     PARAMCD  AVAL VISIT    AVALU ADT        ADTF
     #>    <chr>       <chr>   <dbl> <chr>    <chr> <date>     <chr>
@@ -426,6 +434,7 @@ keeping `NA` values of `ADTF`.
       ),
       keep_nas = exprs(ADTF)
     )
+    #> # An admiral dataset
     #> # A tibble: 11 × 8
     #>    USUBJID     PARAMCD PARAM                   AVAL VISIT AVALU ADT        ADTF
     #>    <chr>       <chr>   <chr>                  <dbl> <chr> <chr> <date>     <chr>
@@ -440,6 +449,49 @@ keeping `NA` values of `ADTF`.
     #>  9 01-701-1015 MAP     Mean Arterial Pressur…  74.3 BASE… mmHg  2024-01-10 <NA>
     #> 10 01-701-1015 MAP     Mean Arterial Pressur…  73.7 WEEK… mmHg  2024-01-24 <NA>
     #> 11 01-701-1028 MAP     Mean Arterial Pressur…  96   BASE… mmHg  2024-01-10 <NA> 
+
+### Example 1d - Checking the result with [`summary()`](https://rdrr.io/r/base/summary.html)
+
+`{admiral}` functions return an `admiral_df` dataset, so calling
+[`summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+on the result shows per parameter how many records and subjects there
+are.
+
+- Here the `ADVS` data is tagged with its class and keys first, so that
+  the summary also checks for one record per key.
+
+- `MAP` has 3 records rather than 4, as the `"WEEK 2"` systolic blood
+  pressure of `01-701-1028` is missing (see Example 1a).
+
+    advs_map <- ADVS %>%
+      admiral_df(
+        dataset_class = "BDS",
+        dataset_keys = exprs(USUBJID, PARAMCD, VISIT)
+      ) %>%
+      derive_param_computed(
+        by_vars = exprs(USUBJID, VISIT),
+        parameters = c("SYSBP", "DIABP"),
+        set_values_to = exprs(
+          AVAL = (AVAL.SYSBP + 2 * AVAL.DIABP) / 3,
+          PARAMCD = "MAP",
+          PARAM = "Mean Arterial Pressure (mmHg)",
+          AVALU = "mmHg",
+          ADT = ADT.SYSBP
+        )
+      )
+
+    summary(advs_map)
+    #> -- advs_map: BDS summary -------------------------------------------------------
+    #> Subjects (USUBJID): 2
+    #> Observations: 11 | Variables: 8
+    #> v Structure: one record per USUBJID, PARAMCD, VISIT
+    #> 3 numeric parameters (AVAL):
+    #>   PARAMCD  records  subjects  missing    min  median  max
+    #>   DIABP          4         2        0     50      65   80
+    #>   MAP            3         2        0  73.67   74.33   96
+    #>   SYSBP          4         2        1    121     121  130
+    #> v Checks passed: every parameter has AVAL or AVALC populated
+    #> 
 
 ### Example 2 - Derivations using parameters measured only once (`constant_parameters` and `constant_by_vars`)
 
@@ -484,6 +536,7 @@ Derive BMI where `HEIGHT` is measured only once.
       constant_parameters = c("HEIGHT"),
       constant_by_vars = exprs(USUBJID)
     )
+    #> # An admiral dataset
     #> # A tibble: 14 × 6
     #>    USUBJID     PARAMCD PARAM                     AVAL AVALU  VISIT
     #>    <chr>       <chr>   <chr>                    <dbl> <chr>  <chr>
@@ -515,7 +568,7 @@ Use data from an additional dataset and other variables than `AVAL`.
 - Then, `set_values_to` is used to specify the values for the new
   observations of each variable, and variable-value pairs from both
   datasets are referenced via
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md).
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md).
 
     QS <- tribble(
       ~USUBJID, ~AVISIT,   ~QSTESTCD, ~QSORRES, ~QSSTRESN,
@@ -554,6 +607,7 @@ Use data from an additional dataset and other variables than `AVAL`.
         PARAMCD = "CHSF13"
       )
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 6
     #>   USUBJID AVISIT PARAMCD QSSTRESN  AVAL QSORRES
     #>   <chr>   <chr>  <chr>      <dbl> <dbl> <chr>
@@ -598,6 +652,7 @@ Specify more than one variable-value pair via `set_values_to`.
       ),
       keep_nas = TRUE
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 6
     #>   USUBJID AVALC ADTM       ADTF  PARAMCD PARAM
     #>   <chr>   <chr> <date>     <chr> <chr>   <chr>

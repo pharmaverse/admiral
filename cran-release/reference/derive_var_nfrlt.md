@@ -5,7 +5,7 @@
 Derives nominal/planned time from first dose in hours by combining visit
 day information with timepoint descriptions. The function converts
 timepoint strings to hours using
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md)
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md)
 and adds them to the day-based offset. Optionally creates a
 corresponding unit variable.
 
@@ -22,7 +22,8 @@ derive_var_nfrlt(
   first_dose_day = 1,
   treatment_duration = 0,
   range_method = "midpoint",
-  set_values_to_na = NULL
+  special_values = NULL,
+  keep_unit_for_special = TRUE
 )
 ```
 
@@ -145,7 +146,7 @@ derive_var_nfrlt(
     each record can have a different treatment duration
 
   Passed to
-  [`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md).
+  [`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md).
   Must be non-negative. Default is 0 hours (for instantaneous treatments
   like oral medications).
 
@@ -161,7 +162,7 @@ derive_var_nfrlt(
 
   Method for converting time ranges to single values. Options are
   "midpoint" (default), "start", or "end". Passed to
-  [`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md).
+  [`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md).
   For example, "0-6h" with midpoint returns 3, with start returns 0,
   with end returns 6.
 
@@ -173,21 +174,47 @@ derive_var_nfrlt(
 
   :   `"midpoint"`
 
-- set_values_to_na:
+- special_values:
 
-  An optional condition that marks derived NFRLT values as `NA`. For
-  example, `set_values_to_na = VISIT == "UNSCHEDULED"` will set NFRLT to
-  `NA` for all unscheduled visits. Can use any variables in the dataset.
-  When `new_var_unit` is specified, the unit variable will also be set
-  to `NA` for these records.
+  Special values to assign
+
+  A list of
+  [`nfrlt_special()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/nfrlt_special.md)
+  objects. For records where the `condition` of an object is `TRUE`, the
+  new variable is set to the `value` of the object instead of the
+  derived nominal time, e.g., `99998` for unscheduled visits. No visit
+  day, timepoint, treatment duration, or unit conversion is applied to
+  these values. If a record fulfills the conditions of more than one
+  object, the first object in the list is used. To set the new variable
+  to `NA` for certain records, use `value = NA_real_`.
 
   Permitted values
 
-  :   Condition (optional)
+  :   a list of
+      [`nfrlt_special()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/nfrlt_special.md)
+      objects
 
   Default value
 
   :   `NULL`
+
+- keep_unit_for_special:
+
+  Populate the unit variable for special values?
+
+  If set to `TRUE`, the unit variable (`new_var_unit`) is set to
+  `out_unit` for records which got a special value (see
+  `special_values`). If set to `FALSE`, it is set to `NA` for these
+  records. The argument is ignored if `new_var_unit` or `special_values`
+  is not specified.
+
+  Permitted values
+
+  :   `TRUE`, `FALSE`
+
+  Default value
+
+  :   `TRUE`
 
 ## Value
 
@@ -206,7 +233,7 @@ Where:
   accounting for the absence of Day 0 in clinical trial convention
 
 - `timepoint_hours` is derived from the timepoint description using
-  [`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md),
+  [`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
   or 0 if `tpt_var` is not provided
 
 - `conversion_factor` is:
@@ -232,7 +259,7 @@ example:
 - `NA` when the corresponding time value is `NA`
 
 This matches the behavior of
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
 and allows consistency when deriving multiple time variables.
 
 **Handling "No Day 0":**
@@ -291,8 +318,8 @@ With `first_dose_day = 7`:
 - **Exposure records (EX)**: Can be called without `tpt_var` to derive
   NFRLT based only on visit day
 
-- **Unscheduled visits**: Use `set_values_to_na` to set NFRLT to `NA`
-  for unscheduled or early discontinuation visits
+- **Unscheduled visits**: Use `special_values` to set NFRLT to `NA` or
+  to a special value for unscheduled or early discontinuation visits
 
 - **Variable treatment durations**: Use a variable name (e.g., `EXDUR`)
   when different subjects or visits have different treatment durations
@@ -313,7 +340,7 @@ With `first_dose_day = 7`:
   relative time or `new_var_unit = RRLTU` for reference relative time
 
 - **Consistency with duration**: Use the same case for `out_unit` across
-  [`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+  [`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
   and `derive_var_nfrlt()` to ensure unit variables match
 
 **Important Notes:**
@@ -331,17 +358,19 @@ With `first_dose_day = 7`:
 - For crossover studies, consider deriving NFRLT separately per period
 
 - `NA` values in `visit_day` will automatically result in `NA` for NFRLT
-  (no need to use `set_values_to_na` for this case)
+  (no need to use `special_values` for this case)
 
 - `NA` values in `tpt_var` will result in `NA` for NFRLT
 
 - `NA` values in the `treatment_duration` variable (if using a variable)
   will result in `NA` for NFRLT for those records
 
-- Use `set_values_to_na` when you need to set NFRLT to `NA` based on
-  other variables (e.g., `VISIT == "UNSCHEDULED"`), especially when
-  `visit_day` is populated but should not be used for the NFRLT
-  calculation
+- Use `special_values` with `value = NA_real_` when you need to set
+  NFRLT to `NA` based on other variables (e.g.,
+  `VISIT == "UNSCHEDULED"`), especially when `visit_day` is populated
+  but should not be used for the NFRLT calculation. Set
+  `keep_unit_for_special = FALSE` to also set the unit variable to `NA`
+  for these records.
 
 - If `tpt_var` is not provided or doesn't exist in the dataset,
   timepoint contribution is assumed to be 0 hours
@@ -356,34 +385,38 @@ With `first_dose_day = 7`:
 **Setting Special Values:**
 
 If you need to set NFRLT to a specific value (e.g., 99999) for certain
-visits instead of `NA`, use `set_values_to_na` first to set them to
-`NA`, then use a subsequent
-[`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) call to
-replace those `NA` values:
+visits instead of the derived nominal time, use `special_values`:
 
     dataset %>%
       derive_var_nfrlt(
         ...,
-        set_values_to_na = VISIT == "UNSCHEDULED"
-      ) %>%
-      mutate(NFRLT = if_else(is.na(NFRLT) & VISIT == "UNSCHEDULED", 99999, NFRLT))
+        special_values = list(
+          nfrlt_special(condition = VISIT == "UNSCHEDULED", value = 99998),
+          nfrlt_special(condition = VISIT == "END OF STUDY", value = 99999)
+        )
+      )
+
+The special values are used as provided, i.e., they are not converted to
+`out_unit`. Whether the unit variable is populated for these records is
+controlled by `keep_unit_for_special`.
 
 ## See also
 
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md),
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_duration.md)
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md),
+[`nfrlt_special()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/nfrlt_special.md)
 
 BDS-Findings Functions that returns variable appended to dataset:
-[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_analysis_ratio.md),
-[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_anrind.md),
-[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr.md),
-[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr_dir.md),
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_base.md),
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_chg.md),
-[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_ontrtfl.md),
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_pchg.md),
-[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_shift.md),
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_crit_flag.md)
+[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_analysis_ratio.md),
+[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_anrind.md),
+[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr.md),
+[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr_dir.md),
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_base.md),
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_chg.md),
+[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_ontrtfl.md),
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_pchg.md),
+[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_shift.md),
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_crit_flag.md)
 
 ## Examples
 
@@ -409,6 +442,7 @@ Day 1 only with oral medication
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   USUBJID VISITDY PCTPT         NFRLT
     #>   <chr>     <dbl> <chr>         <dbl>
@@ -429,6 +463,7 @@ Creating NFRLT with FRLTU unit variable
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>
@@ -457,6 +492,7 @@ Deriving NFRLT in different time units with unit variables
         tpt_var = PCTPT,
         visit_day = VISITDY
       )
+    #> # An admiral dataset
     #> # A tibble: 5 × 7
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU NFRLTDY FRLTDYU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>   <dbl> <chr>
@@ -486,6 +522,7 @@ Handling negative visit days (no Day 0 in clinical trials)
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>        <dbl> <chr>
@@ -516,6 +553,7 @@ Dosing on Days 1, 8, and 15
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 5
     #>   USUBJID VISITDY PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>        <dbl> <chr>
@@ -544,6 +582,7 @@ Deriving both NFRLT (hours) and NFRLTDY (days) with unit variables
         tpt_var = PCTPT,
         visit_day = VISITDY
       )
+    #> # An admiral dataset
     #> # A tibble: 6 × 7
     #>   USUBJID VISITDY PCTPT        NFRLT FRLTU NFRLTDY FRLTDYU
     #>   <chr>     <dbl> <chr>        <dbl> <chr>   <dbl> <chr>
@@ -575,6 +614,7 @@ Long-term study with weekly dosing, using weeks output
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT    NFRLTWK FRLTU
     #>   <chr>     <dbl> <chr>      <dbl> <chr>
@@ -605,6 +645,7 @@ Very short timepoints requiring minute precision
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT       NFRLTMIN FRLTU
     #>   <chr>     <dbl> <chr>          <dbl> <chr>
@@ -635,6 +676,7 @@ First dose on Day 7 instead of Day 1
       visit_day = VISITDY,
       first_dose_day = 7
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT    NFRLT FRLTU
     #>   <chr>     <dbl> <chr>    <dbl> <chr>
@@ -664,6 +706,7 @@ First dose on Day 7 instead of Day 1
       visit_day = VISITDY,
       treatment_duration = 2
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 5
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>
@@ -694,6 +737,7 @@ Different treatment durations per subject using a variable
       visit_day = VISITDY,
       treatment_duration = EXDUR
     )
+    #> # An admiral dataset
     #> # A tibble: 6 × 6
     #>   USUBJID VISITDY PCTPT       EXDUR NFRLT FRLTU
     #>   <chr>     <dbl> <chr>       <dbl> <dbl> <chr>
@@ -721,6 +765,7 @@ Deriving NFRLT based only on visit day
       new_var_unit = FRLTU,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 4
     #>   USUBJID VISITDY NFRLT FRLTU
     #>   <chr>     <dbl> <dbl> <chr>
@@ -750,6 +795,7 @@ Deriving NFRLT in hours, days, and weeks for exposure records
         out_unit = "weeks",
         visit_day = VISITDY
       )
+    #> # An admiral dataset
     #> # A tibble: 3 × 8
     #>   USUBJID VISITDY NFRLT FRLTU NFRLTDY FRLTDYU NFRLTWK FRLTWKU
     #>   <chr>     <dbl> <dbl> <chr>   <dbl> <chr>     <dbl> <chr>
@@ -757,16 +803,17 @@ Deriving NFRLT in hours, days, and weeks for exposure records
     #> 2 001           8   168 HOURS       7 days          1 weeks
     #> 3 001          15   336 HOURS      14 days          2 weeks  
 
-### Unscheduled visits
+### Unscheduled and early discontinuation visits
 
-Setting NFRLT to NA for unscheduled visits
+Setting NFRLT and the unit variable to NA for unscheduled and study drug
+early discontinuation visits
 
     adpc_unsched <- tribble(
-      ~USUBJID, ~VISITDY, ~VISIT,        ~PCTPT,
-      "001",    1,        "VISIT 1",     "Pre-dose",
-      "001",    1,        "VISIT 1",     "2H Post-dose",
-      "001",    NA_real_, "UNSCHEDULED", "Pre-dose",
-      "001",    NA_real_, "UNSCHEDULED", "2H Post-dose"
+      ~USUBJID, ~VISITDY, ~VISIT,                             ~PCTPT,
+      "001",    1,        "VISIT 1",                          "Pre-dose",
+      "001",    1,        "VISIT 1",                          "2H Post-dose",
+      "001",    999,      "UNSCHEDULED",                      "Pre-dose",
+      "001",    998,      "STUDY DRUG EARLY DISCONTINUATION", "Pre-dose"
     )
 
     derive_var_nfrlt(
@@ -775,102 +822,81 @@ Setting NFRLT to NA for unscheduled visits
       new_var_unit = FRLTU,
       tpt_var = PCTPT,
       visit_day = VISITDY,
-      set_values_to_na = VISIT == "UNSCHEDULED"
+      special_values = list(
+        nfrlt_special(
+          condition = VISIT %in% c("UNSCHEDULED", "STUDY DRUG EARLY DISCONTINUATION"),
+          value = NA_real_
+        )
+      ),
+      keep_unit_for_special = FALSE
     )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
-    #>   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU
-    #>   <chr>     <dbl> <chr>       <chr>        <dbl> <chr>
-    #> 1 001           1 VISIT 1     Pre-dose         0 HOURS
-    #> 2 001           1 VISIT 1     2H Post-dose     2 HOURS
-    #> 3 001          NA UNSCHEDULED Pre-dose        NA <NA>
-    #> 4 001          NA UNSCHEDULED 2H Post-dose    NA <NA> 
-
-### Early discontinuation visits
-
-Handling study drug early discontinuation
-
-    adpc_disc <- tribble(
-      ~USUBJID, ~VISITDY, ~VISIT,                              ~PCTPT,
-      "001",    1,        "VISIT 1",                           "Pre-dose",
-      "001",    1,        "VISIT 1",                           "2H Post-dose",
-      "001",    NA_real_, "STUDY DRUG EARLY DISCONTINUATION",  "Pre-dose"
-    )
-
-    derive_var_nfrlt(
-      adpc_disc,
-      new_var = NFRLT,
-      new_var_unit = FRLTU,
-      tpt_var = PCTPT,
-      visit_day = VISITDY,
-      set_values_to_na = VISIT == "STUDY DRUG EARLY DISCONTINUATION"
-    )
-    #> # A tibble: 3 × 6
     #>   USUBJID VISITDY VISIT                            PCTPT        NFRLT FRLTU
     #>   <chr>     <dbl> <chr>                            <chr>        <dbl> <chr>
     #> 1 001           1 VISIT 1                          Pre-dose         0 HOURS
     #> 2 001           1 VISIT 1                          2H Post-dose     2 HOURS
-    #> 3 001          NA STUDY DRUG EARLY DISCONTINUATION Pre-dose        NA <NA> 
+    #> 3 001         999 UNSCHEDULED                      Pre-dose        NA <NA>
+    #> 4 001         998 STUDY DRUG EARLY DISCONTINUATION Pre-dose        NA <NA> 
 
-### Multiple exclusion criteria
+### Setting special values
 
-Excluding multiple visit types
+Using `special_values` to set NFRLT to 99998 for unscheduled visits and
+to 99999 for end of study visits. The timepoint is not considered for
+these records.
 
-    adpc_multi <- tribble(
-      ~USUBJID, ~VISITDY, ~VISIT,                              ~PCTPT,
-      "001",    1,        "VISIT 1",                           "Pre-dose",
-      "001",    NA_real_, "UNSCHEDULED",                       "Pre-dose",
-      "001",    NA_real_, "STUDY DRUG EARLY DISCONTINUATION",  "Pre-dose"
+    adpc_special <- tribble(
+      ~USUBJID, ~VISITDY, ~VISIT,          ~PCTPT,
+      "001",    1,        "CYCLE 1 DAY 1", "Pre-dose",
+      "001",    1,        "CYCLE 1 DAY 1", "2H Post-dose",
+      "001",    999,      "UNSCHEDULED",   "Post-dose",
+      "001",    998,      "END OF STUDY",  "Post-dose"
     )
 
     derive_var_nfrlt(
-      adpc_multi,
+      adpc_special,
       new_var = NFRLT,
       new_var_unit = FRLTU,
       tpt_var = PCTPT,
       visit_day = VISITDY,
-      set_values_to_na = VISIT %in% c(
-        "UNSCHEDULED",
-        "STUDY DRUG EARLY DISCONTINUATION"
+      special_values = list(
+        nfrlt_special(condition = VISIT == "UNSCHEDULED", value = 99998),
+        nfrlt_special(condition = VISIT == "END OF STUDY", value = 99999)
       )
     )
-    #> # A tibble: 3 × 6
-    #>   USUBJID VISITDY VISIT                            PCTPT    NFRLT FRLTU
-    #>   <chr>     <dbl> <chr>                            <chr>    <dbl> <chr>
-    #> 1 001           1 VISIT 1                          Pre-dose     0 HOURS
-    #> 2 001          NA UNSCHEDULED                      Pre-dose    NA <NA>
-    #> 3 001          NA STUDY DRUG EARLY DISCONTINUATION Pre-dose    NA <NA> 
-
-### Setting special values instead of NA
-
-Using mutate to set NFRLT to 99999 for unscheduled visits
-
-    adpc_unsched_value <- tribble(
-      ~USUBJID, ~VISITDY, ~VISIT,        ~PCTPT,
-      "001",    1,        "VISIT 1",     "Pre-dose",
-      "001",    1,        "VISIT 1",     "2H Post-dose",
-      "001",    NA_real_, "UNSCHEDULED", "Pre-dose",
-      "001",    NA_real_, "UNSCHEDULED", "2H Post-dose"
-    )
-
-    adpc_unsched_value %>%
-      derive_var_nfrlt(
-        new_var = NFRLT,
-        new_var_unit = FRLTU,
-        tpt_var = PCTPT,
-        visit_day = VISITDY,
-        set_values_to_na = VISIT == "UNSCHEDULED"
-      ) %>%
-      mutate(
-        NFRLT = if_else(is.na(NFRLT) & VISIT == "UNSCHEDULED", 99999, NFRLT),
-        FRLTU = if_else(is.na(FRLTU) & VISIT == "UNSCHEDULED", NA_character_, FRLTU)
-      )
+    #> # An admiral dataset
     #> # A tibble: 4 × 6
-    #>   USUBJID VISITDY VISIT       PCTPT        NFRLT FRLTU
-    #>   <chr>     <dbl> <chr>       <chr>        <dbl> <chr>
-    #> 1 001           1 VISIT 1     Pre-dose         0 HOURS
-    #> 2 001           1 VISIT 1     2H Post-dose     2 HOURS
-    #> 3 001          NA UNSCHEDULED Pre-dose     99999 <NA>
-    #> 4 001          NA UNSCHEDULED 2H Post-dose 99999 <NA> 
+    #>   USUBJID VISITDY VISIT         PCTPT        NFRLT FRLTU
+    #>   <chr>     <dbl> <chr>         <chr>        <dbl> <chr>
+    #> 1 001           1 CYCLE 1 DAY 1 Pre-dose         0 HOURS
+    #> 2 001           1 CYCLE 1 DAY 1 2H Post-dose     2 HOURS
+    #> 3 001         999 UNSCHEDULED   Post-dose    99998 HOURS
+    #> 4 001         998 END OF STUDY  Post-dose    99999 HOURS
+
+### Special values without unit
+
+Setting the unit variable to `NA` for special values
+
+    derive_var_nfrlt(
+      adpc_special,
+      new_var = NFRLT,
+      new_var_unit = FRLTU,
+      tpt_var = PCTPT,
+      visit_day = VISITDY,
+      special_values = list(
+        nfrlt_special(condition = VISIT == "UNSCHEDULED", value = 99998),
+        nfrlt_special(condition = VISIT == "END OF STUDY", value = 99999)
+      ),
+      keep_unit_for_special = FALSE
+    )
+    #> # An admiral dataset
+    #> # A tibble: 4 × 6
+    #>   USUBJID VISITDY VISIT         PCTPT        NFRLT FRLTU
+    #>   <chr>     <dbl> <chr>         <chr>        <dbl> <chr>
+    #> 1 001           1 CYCLE 1 DAY 1 Pre-dose         0 HOURS
+    #> 2 001           1 CYCLE 1 DAY 1 2H Post-dose     2 HOURS
+    #> 3 001         999 UNSCHEDULED   Post-dose    99998 <NA>
+    #> 4 001         998 END OF STUDY  Post-dose    99999 <NA> 
 
 ### Custom range method
 
@@ -890,6 +916,7 @@ Using end of range instead of midpoint
       visit_day = VISITDY,
       range_method = "end"
     )
+    #> # An admiral dataset
     #> # A tibble: 2 × 5
     #>   USUBJID VISITDY PCTPT          NFRLT FRLTU
     #>   <chr>     <dbl> <chr>          <dbl> <chr>
@@ -914,6 +941,7 @@ Using "Before" and "After" terminology
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 3 × 5
     #>   USUBJID VISITDY PCTPT    NFRLT FRLTU
     #>   <chr>     <dbl> <chr>    <dbl> <chr>
@@ -933,6 +961,7 @@ Using RRLTU for reference relative time instead of first dose
       visit_day = VISITDY,
       first_dose_day = 8
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT         NRRLT RRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>
@@ -954,6 +983,7 @@ Unit variable preserves the case provided in out_unit
       tpt_var = PCTPT,
       visit_day = VISITDY
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   USUBJID VISITDY PCTPT         NFRLT FRLTU
     #>   <chr>     <dbl> <chr>         <dbl> <chr>

@@ -27,18 +27,18 @@ To see the entire table in the console, run
 
 ## See also
 
-[dose_freq_lookup](https:/pharmaverse.github.io/admiral/v1.5.0/reference/dose_freq_lookup.md)
+[dose_freq_lookup](https:/pharmaverse.github.io/admiral/v1.6.0/reference/dose_freq_lookup.md)
 
 Other metadata:
-[`atoxgr_criteria_ctcv4`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_ctcv4.md),
-[`atoxgr_criteria_ctcv4_uscv`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_ctcv4_uscv.md),
-[`atoxgr_criteria_ctcv5`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_ctcv5.md),
-[`atoxgr_criteria_ctcv5_uscv`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_ctcv5_uscv.md),
-[`atoxgr_criteria_ctcv6`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_ctcv6.md),
-[`atoxgr_criteria_ctcv6_uscv`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_ctcv6_uscv.md),
-[`atoxgr_criteria_daids`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_daids.md),
-[`atoxgr_criteria_daids_uscv`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/atoxgr_criteria_daids_uscv.md),
-[`dose_freq_lookup`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/dose_freq_lookup.md)
+[`atoxgr_criteria_ctcv4`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_ctcv4.md),
+[`atoxgr_criteria_ctcv4_uscv`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_ctcv4_uscv.md),
+[`atoxgr_criteria_ctcv5`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_ctcv5.md),
+[`atoxgr_criteria_ctcv5_uscv`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_ctcv5_uscv.md),
+[`atoxgr_criteria_ctcv6`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_ctcv6.md),
+[`atoxgr_criteria_ctcv6_uscv`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_ctcv6_uscv.md),
+[`atoxgr_criteria_daids`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_daids.md),
+[`atoxgr_criteria_daids_uscv`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/atoxgr_criteria_daids_uscv.md),
+[`dose_freq_lookup`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/dose_freq_lookup.md)
 
 ## Examples
 
@@ -64,6 +64,7 @@ adsl %>%
     new_vars = exprs(COUNTRYN = country_number, COUNTRYL = country_name),
     by_vars = exprs(COUNTRY = country_code)
   )
+#> # An admiral dataset
 #> # A tibble: 7 × 5
 #>   USUBJID SEX   COUNTRY COUNTRYN COUNTRYL                                       
 #>   <chr>   <chr> <chr>      <dbl> <chr>                                          

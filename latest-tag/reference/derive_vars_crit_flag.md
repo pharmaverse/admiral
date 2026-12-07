@@ -67,6 +67,12 @@ derive_vars_crit_flag(
   See description of the `values_yn` argument for details on how the
   `CRITyFL` variable is populated.
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Permitted values
 
   :   an unquoted condition, e.g., `AVISIT == "BASELINE"`
@@ -137,16 +143,16 @@ The input dataset with the variables `CRITy`, `CRITyFL`, and optionally
 ## See also
 
 BDS-Findings Functions that returns variable appended to dataset:
-[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_analysis_ratio.md),
-[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_anrind.md),
-[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr.md),
-[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr_dir.md),
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_base.md),
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_chg.md),
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_nfrlt.md),
-[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_ontrtfl.md),
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_pchg.md),
-[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_shift.md)
+[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_analysis_ratio.md),
+[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_anrind.md),
+[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr.md),
+[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr_dir.md),
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_base.md),
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_chg.md),
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md),
+[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_ontrtfl.md),
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_pchg.md),
+[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_shift.md)
 
 ## Examples
 
@@ -186,6 +192,7 @@ to derive a criterion flag/variable pair in a BDS dataset.
       condition = AVAL > 50,
       description = "Absolute value > 50"
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   PARAMCD  AVAL CRIT1FL CRIT1
     #>   <chr>   <dbl> <chr>   <chr>
@@ -206,6 +213,7 @@ for multiple parameters.
       condition = AVAL > 50,
       description = paste(PARAMCD, "> 50"),
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   PARAMCD  AVAL CRIT1FL CRIT1
     #>   <chr>   <dbl> <chr>   <chr>
@@ -236,6 +244,7 @@ where it is not evaluable at all.
       description = paste(PARAMCD, "> 50"),
       values_yn = TRUE
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   PARAMCD  AVAL CRIT1FL CRIT1
     #>   <chr>   <dbl> <chr>   <chr>
@@ -256,6 +265,7 @@ the condition is not evaluable.
       description = paste(PARAMCD, "> 50"),
       values_yn = TRUE
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 4
     #>   PARAMCD  AVAL CRIT1FL CRIT1
     #>   <chr>   <dbl> <chr>   <chr>
@@ -283,6 +293,7 @@ flag `CRITyFN` by setting `create_numeric_flag` to `TRUE`.
       crit_nr = 2,
       create_numeric_flag = TRUE
     )
+    #> # An admiral dataset
     #> # A tibble: 5 × 5
     #>   PARAMCD  AVAL CRIT2FL CRIT2    CRIT2FN
     #>   <chr>   <dbl> <chr>   <chr>      <int>

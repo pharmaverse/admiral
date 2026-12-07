@@ -1,9 +1,9 @@
 # Get Imputation Targets
 
 Determines the imputation targets for date (see
-[`get_imputation_target_date()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_imputation_target_date.md)
+[`get_imputation_target_date()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_imputation_target_date.md)
 and time (see
-[`get_imputation_target_time()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_imputation_target_time.md))
+[`get_imputation_target_time()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_imputation_target_time.md))
 components.
 
 ## Usage

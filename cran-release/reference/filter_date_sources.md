@@ -26,7 +26,7 @@ filter_date_sources(
   Sources
 
   A list of
-  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md)
+  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
   objects is expected.
 
   Default value
@@ -38,7 +38,7 @@ filter_date_sources(
   Source datasets
 
   A named list of datasets is expected. The `dataset_name` field of
-  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md)
+  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
   refers to the dataset provided in the list.
 
   Default value
@@ -72,7 +72,7 @@ filter_date_sources(
   Variables to uniquely identify a subject
 
   A list of symbols created using
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   is expected.
 
   Default value
@@ -103,7 +103,7 @@ filter_date_sources(
   message is issued if the observations of the source datasets are not
   unique with respect to the by variables and the date and order
   specified in the
-  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/tte_source.md)
+  [`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
   objects.
 
   Permitted values
@@ -186,6 +186,7 @@ admiral:::filter_date_sources(
   mode = "first",
   check_type = "none"
 )
+#> # An admiral dataset (class: OCCDS (inferred))
 #> # A tibble: 2 × 9
 #>   USUBJID AEDECOD STUDYID EVNTDESC SRCDOM SRCVAR  SRCSEQ  CNSR ADT       
 #>   <chr>   <chr>   <chr>   <chr>    <chr>  <chr>    <dbl> <int> <date>    

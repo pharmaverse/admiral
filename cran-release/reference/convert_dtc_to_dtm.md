@@ -12,8 +12,11 @@ convert_dtc_to_dtm(
   date_imputation = "first",
   time_imputation = "first",
   min_dates = NULL,
+  min_dates_strict = NULL,
   max_dates = NULL,
-  preserve = FALSE
+  max_dates_strict = NULL,
+  preserve = FALSE,
+  check_datetime_type = "error"
 )
 ```
 
@@ -136,6 +139,7 @@ convert_dtc_to_dtm(
   parts of the `dtc` date are not changed. A date or date-time object is
   expected. For example
 
+      library(lubridate)
       impute_dtc_dtm(
         "2020-11",
         min_dates = list(
@@ -144,8 +148,9 @@ convert_dtc_to_dtm(
         ),
         highest_imputation = "M"
       )
+      #> [1] "2020-11-11T11:11:00"
 
-  returns `"2020-11-11T11:11:11"` because the possible dates for
+  returns `"2020-11-11T11:11:00"` because the possible dates for
   `"2020-11"` range from `"2020-11-01T00:00:00"` to
   `"2020-11-30T23:59:59"`. Therefore `"2020-12-06T12:12:12"` is ignored.
   Returning `"2020-12-06T12:12:12"` would have changed the month
@@ -155,6 +160,62 @@ convert_dtc_to_dtm(
   `"00:00:00"`. Specifying date variables makes sense only if the date
   is imputed. If only time is imputed, date variables do not affect the
   result.
+
+  Permitted values
+
+  :   a list of dates, e.g.
+      `list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))`
+
+  Default value
+
+  :   `NULL`
+
+- min_dates_strict:
+
+  Minimum dates (strict)
+
+  The argument works like the `min_dates` argument but it affects the
+  behavior of the `min_dates` and `max_dates` arguments. The range that
+  is used to determine which of the `min_dates` and `max_dates` are
+  considered is restricted by the dates specified for `min_dates_strict`
+  (see example below and the example in the "Avoid Imputed Dates Before
+  a Particular Date" section in
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+
+  This argument is useful if the `max_dates` argument is used and there
+  are strict restrictions on the imputed date, like the event start date
+  when the event end date is imputed.
+
+  For example
+
+      library(lubridate)
+      impute_dtc_dtm(
+        c("2020-11", "2020-11"),
+        min_dates_strict = list(
+         c(ymd_hm("2020-11-24T00:00"), ymd_hm("2020-11-11T11:11"))
+        ),
+        max_dates = list(
+          c(ymd_hm("2020-11-22T12:12"), ymd_hm("2020-11-22T12:12"))
+        ),
+        highest_imputation = "M",
+        date_imputation = "last",
+        time_imputation = "last"
+      )
+      #> [1] "2020-11-30T23:59:59" "2020-11-22T12:12:00"
+
+  returns (`"2020-11-30T23:59:59"`, `"2020-11-22T12:12:00"`). The
+  possible dates for `"2020-11"` range from `"2020-11-01T00:00:00"` to
+  `"2020-11-30T23:59:59"`.
+
+  For the first element, the `min_dates_strict` argument restricts this
+  range to `"2020-11-24T00:00:00"` to `"2020-11-30T23:59:59"`. Therefore
+  `"2020-11-22T12:12:00"` (from the `max_dates` argument) is ignored as
+  it is not within the restricted range.
+
+  For the second element, the `min_dates_strict` argument restricts this
+  range to `"2020-11-11T11:11:00"` to `"2020-11-30T23:59:59"`. In this
+  case `"2020-11-22T12:12:00"` (from the `max_dates` argument) is within
+  the restricted range and is considered.
 
   Permitted values
 
@@ -188,6 +249,60 @@ convert_dtc_to_dtm(
 
   :   `NULL`
 
+- max_dates_strict:
+
+  Maximum dates (strict)
+
+  The argument works like the `max_dates` argument but it affects the
+  behavior of the `min_dates` and `max_dates` arguments. The range that
+  is used to determine which of the `min_dates` and `max_dates` are
+  considered is restricted by the dates specified for `max_dates_strict`
+  (see example below).
+
+  This argument is useful if the `min_dates` argument is used and there
+  are strict restrictions on the imputed date, like date of death or the
+  event end date when the event start date is imputed.
+
+  For example
+
+      library(lubridate)
+      impute_dtc_dtm(
+        c("2020-11", "2020-11"),
+        max_dates_strict = list(
+         c(ymd_hm("2020-11-24T00:00"), ymd_hm("2020-11-11T11:11"))
+        ),
+        min_dates = list(
+          c(ymd_hm("2020-11-22T12:12"), ymd_hm("2020-11-22T12:12"))
+        ),
+        highest_imputation = "M",
+        date_imputation = "first",
+        time_imputation = "first"
+      )
+      #> [1] "2020-11-22T12:12:00" "2020-11-01T00:00:00"
+
+  returns (`"2020-11-22T12:12:00"`, `"2020-11-01T00:00:00"`). The
+  possible dates for `"2020-11"` range from `"2020-11-01T00:00:00"` to
+  `"2020-11-30T23:59:59"`.
+
+  For the first element, the `max_dates_strict` argument restricts this
+  range to `"2020-11-01T00:00:00"` to `"2020-11-24T00:00:00"`. The date
+  `"2020-11-22T12:12:00"` (from the `min_dates` argument) is within the
+  restricted range and is therefore considered.
+
+  For the second element, the `max_dates_strict` argument restricts this
+  range to `"2020-11-01T00:00:00"` to `"2020-11-11T11:11:00"`. In this
+  case `"2020-11-22T12:12:00"` (from the `max_dates` argument) is
+  outside the restricted range and thus it is ignored.
+
+  Permitted values
+
+  :   a list of dates, e.g.
+      `list(ymd_hms("2021-07-01T04:03:01"), ymd_hms("2022-05-12T13:57:23"))`
+
+  Default value
+
+  :   `NULL`
+
 - preserve:
 
   Preserve lower level date/time part when higher order part is missing,
@@ -205,27 +320,52 @@ convert_dtc_to_dtm(
 
   :   `FALSE`
 
+- check_datetime_type:
+
+  Check if any invalid datetimes are detected?
+
+  If `"warning"`, `"message"`, or `"error"` is specified, the specified
+  message is issued if any invalid datetimes are detected, either due to
+  a data issue or as a result of incorrect imputation. In that case, if
+  `check_datetime_type` is not `"error"`, the function returns `NA`.
+
+  Permitted values
+
+  :   `"none"`, `"message"`, `"warning"`, `"error"`
+
+  Default value
+
+  :   `"error"`
+
 ## Value
 
-A datetime object
+A datetime object in UTC
 
 ## Details
 
 This is a vector-oriented helper and is not usually called directly on a
 data frame with `%>%`.
 
+Additionally, the function can output a message, throw an error or issue
+a warning (depending on the `check_datetime_type` argument) if a data
+issue or imputation rules cause an invalid datetime (e.g.
+`"2020-01-28T25:00:00"`) to be generated. In this case, the user should
+fix the data issue or adjust the imputation rules. It is also possible
+to specify `check_datetime_type = "none"` to silently ignore any issues.
+Note that any invalid datetimes will be always returned as `NA`.
+
 ## See also
 
 Date/Time Computation Functions that returns a vector:
-[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_age_years.md),
-[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_dtf.md),
-[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_duration.md),
-[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/compute_tmf.md),
-[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_date_to_dtm.md),
-[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_dtc_to_dt.md),
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/convert_xxtpt_to_hours.md),
-[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dt.md),
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/impute_dtc_dtm.md)
+[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_age_years.md),
+[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_dtf.md),
+[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_duration.md),
+[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_tmf.md),
+[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_date_to_dtm.md),
+[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md),
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
+[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dt.md),
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md)
 
 ## Examples
 

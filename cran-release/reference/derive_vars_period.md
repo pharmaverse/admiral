@@ -72,7 +72,7 @@ derive_vars_period(
   Variables to uniquely identify a subject
 
   A list of expressions where the expressions are symbols as returned by
-  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md)
+  [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md)
   is expected.
 
   Default value
@@ -93,12 +93,12 @@ value of `new_vars`.
 
 ## See also
 
-[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/create_period_dataset.md)
+[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_period_dataset.md)
 
 ADSL Functions that returns variable appended to dataset:
-[`derive_var_age_years()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_age_years.md),
-[`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_aage.md),
-[`derive_vars_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_extreme_event.md)
+[`derive_var_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_age_years.md),
+[`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_aage.md),
+[`derive_vars_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_extreme_event.md)
 
 ## Examples
 
@@ -129,6 +129,7 @@ derive_vars_period(
   new_vars = exprs(APxxSDT = APERSDT, APxxEDT = APEREDT)
 ) %>%
   select(STUDYID, USUBJID, AP01SDT, AP01EDT, AP02SDT, AP02EDT)
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 2 × 6
 #>   STUDYID USUBJID AP01SDT    AP01EDT    AP02SDT    AP02EDT   
 #>   <chr>   <chr>   <date>     <date>     <date>     <date>    
@@ -154,6 +155,7 @@ derive_vars_period(
   new_vars = exprs(PHwSDT = PHSDT, PHwEDT = PHEDT, APHASEw = APHASE)
 ) %>%
   select(STUDYID, USUBJID, PH1SDT, PH1EDT, PH2SDT, PH2EDT, APHASE1, APHASE2)
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 2 × 8
 #>   STUDYID USUBJID PH1SDT     PH1EDT     PH2SDT     PH2EDT     APHASE1   APHASE2
 #>   <chr>   <chr>   <date>     <date>     <date>     <date>     <chr>     <chr>  
@@ -182,6 +184,7 @@ derive_vars_period(
   new_vars = exprs(PxxSwSDT = ASPRSDT, PxxSwEDT = ASPREDT)
 ) %>%
   select(STUDYID, USUBJID, P01S1SDT, P01S1EDT, P01S2SDT, P01S2EDT, P02S1SDT, P02S1EDT)
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 2 × 8
 #>   STUDYID USUBJID P01S1SDT   P01S1EDT   P01S2SDT   P01S2EDT   P02S1SDT  
 #>   <chr>   <chr>   <date>     <date>     <date>     <date>     <date>    

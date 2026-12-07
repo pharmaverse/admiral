@@ -2,7 +2,7 @@
 
 **\[deprecated\]** The `dthcaus_source()` function and
 `dthcaus_source()` have been deprecated in favor of
-[`event()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/event.md).
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md).
 
 ## Usage
 
@@ -33,6 +33,12 @@ dthcaus_source(
 
   An expression used for filtering `dataset`.
 
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+
   Default value
 
   :   none
@@ -57,7 +63,7 @@ dthcaus_source(
   Permitted values
 
   :   list of expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
       e.g., `exprs(ADT, desc(AVAL))` or `NULL`
 
   Default value
@@ -103,36 +109,13 @@ An object of class "dthcaus_source".
 
 ## See also
 
-[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_dthcaus.md)
+[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_dthcaus.md)
 
 Other deprecated:
-[`call_user_fun()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/call_user_fun.md),
-[`date_source()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/date_source.md),
-[`derive_param_extreme_record()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_param_extreme_record.md),
-[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_dthcaus.md),
-[`derive_var_extreme_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_dt.md),
-[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_extreme_dtm.md),
-[`derive_var_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_merged_summary.md),
-[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/get_summary_records.md)
-
-## Examples
-
-``` r
-# Deaths sourced from AE
-src_ae <- dthcaus_source(
-  dataset_name = "ae",
-  filter = AEOUT == "FATAL",
-  date = AEDTHDT,
-  mode = "first",
-  dthcaus = AEDECOD
-)
-
-# Deaths sourced from DS
-src_ds <- dthcaus_source(
-  dataset_name = "ds",
-  filter = DSDECOD == "DEATH",
-  date = convert_dtc_to_dt(DSSTDTC),
-  mode = "first",
-  dthcaus = DSTERM
-)
-```
+[`date_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/date_source.md),
+[`derive_param_extreme_record()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_extreme_record.md),
+[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_dthcaus.md),
+[`derive_var_extreme_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dt.md),
+[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dtm.md),
+[`derive_var_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_summary.md),
+[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_summary_records.md)

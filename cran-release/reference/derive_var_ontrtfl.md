@@ -48,7 +48,7 @@ derive_var_ontrtfl(
   Required; A date or date-time object column is expected.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -62,7 +62,7 @@ derive_var_ontrtfl(
   object column is expected.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -80,7 +80,7 @@ derive_var_ontrtfl(
   date-time object column is expected.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -94,7 +94,7 @@ derive_var_ontrtfl(
   column is expected.
 
   Refer to
-  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_dt.md)
+  [`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
   to impute and derive a date from a date character vector to a date
   object.
 
@@ -135,6 +135,12 @@ derive_var_ontrtfl(
   should not be considered on-treatment when `date = ref_start_date`,
   `filter_pre_timepoint` should be used to denote when the on-treatment
   flag should be set to null. Optional; default is `NULL`.
+
+  Comparing derived numeric variables to fixed values, e.g.,
+  `PCHG <= -90`, may give unexpected results due to floating point
+  representation. For details and solutions see the "Floating Point
+  Comparisons" section in
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
 
   Default value
 
@@ -192,16 +198,16 @@ function.
 ## See also
 
 BDS-Findings Functions that returns variable appended to dataset:
-[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_analysis_ratio.md),
-[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_anrind.md),
-[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr.md),
-[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_atoxgr_dir.md),
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_base.md),
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_chg.md),
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_nfrlt.md),
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_pchg.md),
-[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_var_shift.md),
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/reference/derive_vars_crit_flag.md)
+[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_analysis_ratio.md),
+[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_anrind.md),
+[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr.md),
+[`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr_dir.md),
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_base.md),
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_chg.md),
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md),
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_pchg.md),
+[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_shift.md),
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_crit_flag.md)
 
 ## Examples
 
@@ -222,6 +228,7 @@ derive_var_ontrtfl(
   ref_start_date = TRTSDT,
   ref_end_date = TRTEDT
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -242,6 +249,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDT,
   ref_end_window = 60
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 5
 #>   USUBJID ADT        TRTSDT     TRTEDT     ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <chr>  
@@ -263,6 +271,7 @@ derive_var_ontrtfl(
   ref_end_date = TRTEDTM,
   filter_pre_timepoint = TPT == "PRE"
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   USUBJID ADTM                TRTSDTM             TRTEDTM             TPT  
 #>   <chr>   <dttm>              <dttm>              <dttm>              <chr>
@@ -286,6 +295,7 @@ derive_var_ontrtfl(
   ref_end_window = 60,
   span_period = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   USUBJID ASTDT      TRTSDT     TRTEDT     AENDT      ONTRTFL
 #>   <chr>   <date>     <date>     <date>     <date>     <chr>  
@@ -308,6 +318,7 @@ derive_var_ontrtfl(
   ref_end_date = AP01EDT,
   span_period = TRUE
 )
+#> # An admiral dataset
 #> # A tibble: 3 × 6
 #>   USUBJID ASTDT      AP01SDT    AP01EDT    AENDT      ONTR01FL
 #>   <chr>   <date>     <date>     <date>     <date>     <chr>   
