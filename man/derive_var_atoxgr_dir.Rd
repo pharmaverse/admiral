@@ -50,7 +50,7 @@ criteria. For example: "Anemia" or "INR Increased".
 \item \code{atoxgr_criteria_ctcv5} implements \href{https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events#ctep-ctcae}{Common Terminology Criteria for Adverse Events (CTCAE) v5.0}
 \item \code{atoxgr_criteria_ctcv6} implements \href{https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events#ctep-ctcae}{Common Terminology Criteria for Adverse Events (CTCAE) v6.0}
 \item \code{atoxgr_criteria_daids} implements
-\href{https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf}{Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events}
+\href{https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables}{Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events}
 }
 
 The metadata should have the following variables:
