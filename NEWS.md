@@ -1,10 +1,3 @@
-# admiral 1.6.1
-
-## Documentation
-
-- Updated a dead hyperlink to DAIDS referencing the source used for the
-DAIDS metadata. (#3238)
-
 # admiral 1.6.0
 
 ## New Features
@@ -1198,7 +1191,7 @@ argument in `derive_extreme_event()`. This allows to define events based on more
 than one observation, e.g., events which need to be confirmed by a second
 assessment. (#1960)
 
-- `atoxgr_criteria_daids.rda` added, which holds metadata for [Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables). You can find additional documentation here `atoxgr_criteria_daids()`
+- `atoxgr_criteria_daids.rda` added, which holds metadata for [Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf). You can find additional documentation here `atoxgr_criteria_daids()`
 
 ## Updates of Existing Functions
 
@@ -1251,7 +1244,7 @@ variables to the `set_values_to`argument. Similarly, the `dthcaus_source` create
     
 - `derive_var_atoxgr_dir()` was enhanced (#1859):
   
-  - Can now select `atoxgr_criteria_daids` in argument `meta_criteria` to create `ATOXGRL` and `ATOXGRH` based on [Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
+  - Can now select `atoxgr_criteria_daids` in argument `meta_criteria` to create `ATOXGRL` and `ATOXGRH` based on [Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf)
   
   - New argument `signif_dig` added to control the number of significant digits to use when comparing 2 numeric values.
   (https://github.com/pharmaverse/admiral/pull/2060)
