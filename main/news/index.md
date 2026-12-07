@@ -1,13 +1,5 @@
 # Changelog
 
-## admiral 1.6.1
-
-### Documentation
-
-- Updated a dead hyperlink to DAIDS referencing the source used for the
-  DAIDS metadata.
-  ([\#3238](https://github.com/pharmaverse/admiral/issues/3238))
-
 ## admiral 1.6.0
 
 ### New Features
@@ -2196,7 +2188,7 @@ CRAN release: 2023-09-12
 - `atoxgr_criteria_daids.rda` added, which holds metadata for [Division
   of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric
   Adverse
-  Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables).
+  Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf).
   You can find additional documentation here
   [`atoxgr_criteria_daids()`](https:/pharmaverse.github.io/admiral/main/reference/atoxgr_criteria_daids.md)
 
@@ -2319,7 +2311,7 @@ CRAN release: 2023-09-12
   - Can now select `atoxgr_criteria_daids` in argument `meta_criteria`
     to create `ATOXGRL` and `ATOXGRH` based on [Division of AIDS (DAIDS)
     Table for Grading the Severity of Adult and Pediatric Adverse
-    Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
+    Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf)
 
   - New argument `signif_dig` added to control the number of significant
     digits to use when comparing 2 numeric values.

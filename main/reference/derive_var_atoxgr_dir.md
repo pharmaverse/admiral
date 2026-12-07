@@ -73,7 +73,7 @@ derive_var_atoxgr_dir(
 
       - `atoxgr_criteria_daids` implements [Division of AIDS (DAIDS)
         Table for Grading the Severity of Adult and Pediatric Adverse
-        Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
+        Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf)
 
       The metadata should have the following variables:
 
