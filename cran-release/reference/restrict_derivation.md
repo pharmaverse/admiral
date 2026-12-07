@@ -27,7 +27,7 @@ restrict_derivation(dataset, derivation, args = NULL, filter)
   argument of a derivation must expect a dataset and the derivation must
   return a dataset. All expected arguments for the derivation function
   must be provided through the
-  [`params()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/params.md)
+  [`params()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/params.md)
   objects passed to the `args` argument.
 
   Default value
@@ -39,7 +39,7 @@ restrict_derivation(dataset, derivation, args = NULL, filter)
   Arguments of the derivation
 
   A
-  [`params()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/params.md)
+  [`params()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/params.md)
   object is expected.
 
   Default value
@@ -54,7 +54,7 @@ restrict_derivation(dataset, derivation, args = NULL, filter)
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Default value
 
@@ -71,14 +71,14 @@ it must take a dataset as its first argument and return a dataset.
 
 ## See also
 
-[`params()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/params.md)
-[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/slice_derivation.md)
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/call_derivation.md)
+[`params()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/params.md)
+[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/slice_derivation.md)
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/call_derivation.md)
 
 Higher Order Functions:
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/call_derivation.md),
-[`derivation_slice()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derivation_slice.md),
-[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/slice_derivation.md)
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/call_derivation.md),
+[`derivation_slice()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derivation_slice.md),
+[`slice_derivation()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/slice_derivation.md)
 
 ## Examples
 

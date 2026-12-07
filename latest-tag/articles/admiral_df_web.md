@@ -4,7 +4,7 @@
 
 While an ADaM dataset is being derived it is easy to lose track of what
 it contains: did
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md)
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_computed.md)
 add the parameter you expected, is the correct number of flags present
 in the dataset, is there still only one baseline record per subject and
 parameter?
@@ -13,7 +13,7 @@ parameter?
 questions with the `admiral_df` class. A dataset of this class can carry
 a little metadata about itself – its name, its ADaM class, and its key
 variables – and calling
-[`summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+[`summary()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/summary.admiral_df.md)
 on it prints a short report tailored to the kind of dataset it is,
 including some sanity checks.
 
@@ -22,7 +22,7 @@ This article shows how to:
 - Use [`summary()`](https://rdrr.io/r/base/summary.html) to inspect a
   dataset *in flight*, i.e. at any point of a derivation pipeline,
 - Tag a dataset with
-  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
   and read its metadata back,
 - Keep the class and metadata when using
   [dplyr](https://dplyr.tidyverse.org) and
@@ -250,7 +250,7 @@ the same date.
 
 The fix is to compute the ratio from the observed records only. The
 `filter` argument of
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md)
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_computed.md)
 does this without dropping the derived records from the dataset, as
 filtering the dataset beforehand would:
 
@@ -343,9 +343,9 @@ In addition, a dataset can store three pieces of metadata:
 
 | Metadata | Example | Read back with |
 |----|----|----|
-| Name | `"ADLB"` | [`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_name.md) |
-| ADaM class | `"BDS"` | [`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_class.md) |
-| Key variables | `exprs(USUBJID, PARAMCD, AVISIT)` | [`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_keys.md) |
+| Name | `"ADLB"` | [`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_name.md) |
+| ADaM class | `"BDS"` | [`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_class.md) |
+| Key variables | `exprs(USUBJID, PARAMCD, AVISIT)` | [`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_keys.md) |
 
 The key variables are the variables which together should uniquely
 identify each record of the dataset. They are what
@@ -355,7 +355,7 @@ structure against.
 ## Tagging a Dataset
 
 The metadata is set with
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md).
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md).
 Any data frame can be passed to it, whether or not it has the
 `admiral_df` class yet.
 
@@ -386,7 +386,7 @@ adlb %>%
 
 and it can be read back with the `get_*()` functions listed in the table
 above.
-[`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_keys.md)
+[`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_keys.md)
 returns a list of symbols, so the keys can be passed straight to a
 `by_vars` argument of another function:
 
@@ -408,7 +408,7 @@ get_dataset_keys(adlb)
 ### Updating the Metadata
 
 Calling
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
 again on a dataset which already has metadata updates only the items
 which are supplied. Anything left as `NULL` is kept:
 
@@ -446,7 +446,7 @@ adlb_typo <- admiral_df(adlb, dataset_keys = exprs(USUBJID, PARAMDC))
 
 To record that a dataset has no key variables at all, pass an empty
 list,
-[`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md).
+[`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md).
 This is different from never setting the keys.
 
 ### Where do the Keys Come From?
@@ -456,7 +456,7 @@ of a dataset. They can come from your dataset specification, from the
 `by_vars` of the derivation which created the dataset, or simply be
 written by hand. A specification usually provides them as a character
 vector, which
-[`chr2vars()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/chr2vars.md)
+[`chr2vars()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/chr2vars.md)
 converts. For example, with a
 [metacore](https://atorus-research.github.io/metacore/) specification:
 
@@ -497,7 +497,7 @@ When printed, an inferred class is marked as such. If the inferred class
 is wrong for your dataset – for example an ADAE which has been
 restricted to device related events may be taken for device data – set
 it with
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md).
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md).
 A class that has been set always takes precedence.
 
 ## What Happens to the Class and Metadata?
@@ -509,7 +509,7 @@ common operations do to an `admiral_df` with metadata set.
 
 | Operation | Class | Metadata |
 |:---|:---|:---|
-| [admiral](https://pharmaverse.github.io/admiral/) functions, e.g. [`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md) | kept | kept |
+| [admiral](https://pharmaverse.github.io/admiral/) functions, e.g. [`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_flag.md) | kept | kept |
 | [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html), [`filter()`](https://dplyr.tidyverse.org/reference/filter.html), [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html), [`slice()`](https://dplyr.tidyverse.org/reference/slice.html), [`relocate()`](https://dplyr.tidyverse.org/reference/relocate.html), [`head()`](https://rdrr.io/r/utils/head.html) | kept | kept |
 | `mutate(.by = )`, `filter(.by = )` | kept | kept |
 | [`left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html) etc. and [`semi_join()`](https://dplyr.tidyverse.org/reference/filter-joins.html)/[`anti_join()`](https://dplyr.tidyverse.org/reference/filter-joins.html), dataset as `x` | kept | kept |
@@ -534,7 +534,7 @@ even for functions which use
 [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) and
 [`ungroup()`](https://dplyr.tidyverse.org/reference/group_by.html)
 internally, such as
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md):
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_flag.md):
 
 ``` r
 adlb %>%
@@ -550,9 +550,9 @@ adlb %>%
 ```
 
 Functions which build a new dataset from other inputs, such as
-[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_period_dataset.md)
+[`create_period_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_period_dataset.md)
 or
-[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md),
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_query_data.md),
 return an `admiral_df` without metadata, as the metadata of their input
 does not describe their output.
 
@@ -642,7 +642,7 @@ return a plain one. They keep the metadata, but not the `admiral_df`
 class, so [`print()`](https://rdrr.io/r/base/print.html) and
 [`summary()`](https://rdrr.io/r/base/summary.html) fall back to their
 usual behavior. The metadata is still there, so calling
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
 without any other arguments restores the class together with it:
 
 ``` r
@@ -690,7 +690,7 @@ adlb %>%
 ```
 
 Otherwise, call
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
 again with the metadata after the operation.
 
 ## Recommendations
@@ -698,17 +698,17 @@ again with the metadata after the operation.
 - **Tag the dataset late.** As some [dplyr](https://dplyr.tidyverse.org)
   and [tidyr](https://tidyr.tidyverse.org) operations drop the metadata,
   call
-  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
   once the dataset is (nearly) finished, or just before you want to
   summarize it, rather than at the start of the script.
 - **Re-tag after operations which drop it.** If you need the summary in
   the middle of a pipeline, call
-  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
   again with the metadata. Keeping the keys in a variable,
   e.g. `adlb_keys <- exprs(STUDYID, USUBJID, PARAMCD, AVISIT)`, makes
   this easy.
 - **Remove grouping first.**
-  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
   does not accept grouped datasets, so call
   [`ungroup()`](https://dplyr.tidyverse.org/reference/group_by.html)
   before it.

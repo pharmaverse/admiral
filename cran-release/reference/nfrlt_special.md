@@ -4,7 +4,7 @@
 
 The `nfrlt_special` object is used to define special values as input for
 the `special_values` argument of
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md),
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_nfrlt.md),
 e.g., to set the nominal relative time to `99998` for unscheduled
 visits.
 
@@ -21,7 +21,7 @@ nfrlt_special(condition, value)
   Condition
 
   The condition is evaluated at the input dataset of
-  [`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md).
+  [`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_nfrlt.md).
   For all records where it evaluates to `TRUE`, the new variable is set
   to `value`.
 
@@ -39,7 +39,7 @@ nfrlt_special(condition, value)
 
   The value is assigned as provided, i.e., it is not converted to the
   `out_unit` of
-  [`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md).
+  [`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_nfrlt.md).
 
   Permitted values
 
@@ -55,18 +55,18 @@ An object of class `nfrlt_special`
 
 ## See also
 
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md)
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_nfrlt.md)
 
 Source Objects:
-[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/basket_select.md),
-[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/censor_source.md),
-[`death_event`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source_objects.md),
-[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md),
-[`flag_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/flag_event.md),
-[`query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/query.md),
-[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/tte_source.md)
+[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/basket_select.md),
+[`censor_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/censor_source.md),
+[`death_event`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/tte_source_objects.md),
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md),
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_source.md),
+[`flag_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/flag_event.md),
+[`query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/query.md),
+[`tte_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/tte_source.md)
 
 ## Examples
 

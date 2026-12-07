@@ -3,7 +3,7 @@
 **\[experimental\]**
 
 Returns the key variables stored for a dataset with
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md).
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md).
 
 ## Usage
 
@@ -29,17 +29,17 @@ get_dataset_keys(dataset)
 
 The key variables as a list of symbols, in key order, so that they can
 be passed to a `by_vars` argument or back to
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md);
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md);
 an empty list if the dataset has been declared to have no key variables;
 or `NULL` if its keys have not been set. The keys are never inferred.
 
 ## See also
 
 The admiral_df Class:
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md),
-[`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_class.md),
-[`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_name.md),
-[`summary.admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md),
+[`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_class.md),
+[`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_name.md),
+[`summary.admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/summary.admiral_df.md)
 
 ## Examples
 

@@ -251,7 +251,7 @@ derive_vars_dtm(
   considered is restricted by the dates specified for `min_dates_strict`
   (see example below and the example in the "Avoid Imputed Dates Before
   a Particular Date" section in
-  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md)).
 
   This argument is useful if the `max_dates` argument is used and there
   are strict restrictions on the imputed date, like the event start date
@@ -457,16 +457,16 @@ The datetime is created in UTC.
 
 ## See also
 
-[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)
+[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md)
 
 Date/Time Derivation Functions that returns variable appended to
 dataset:
-[`derive_var_trtdurd()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_trtdurd.md),
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md),
-[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_dt.md),
-[`derive_vars_dtm_to_tm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_tm.md),
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md),
-[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dy.md)
+[`derive_var_trtdurd()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_trtdurd.md),
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dt.md),
+[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dtm_to_dt.md),
+[`derive_vars_dtm_to_tm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dtm_to_tm.md),
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_duration.md),
+[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dy.md)
 
 ## Examples
 
@@ -721,4 +721,4 @@ during development.
 ### Further examples
 
 Further example usages of this function can be found in the
-[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md).
+[`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md).

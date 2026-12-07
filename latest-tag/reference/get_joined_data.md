@@ -67,7 +67,7 @@ get_joined_data(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -96,7 +96,7 @@ get_joined_data(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -149,7 +149,7 @@ get_joined_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -177,7 +177,7 @@ get_joined_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -207,12 +207,12 @@ get_joined_data(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/generic.md).
 
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -259,7 +259,7 @@ get_joined_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -288,7 +288,7 @@ get_joined_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 

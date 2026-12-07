@@ -2,7 +2,7 @@
 
 The helper function joins the data for the "joined" functions. All
 `.join` variables are included in the output dataset. It is called by
-[`get_joined_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_joined_data.md)
+[`get_joined_data()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_joined_data.md)
 to process each by group separately. This reduces the memory
 consumption.
 
@@ -67,7 +67,7 @@ get_joined_sub_data(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -150,7 +150,7 @@ get_joined_sub_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -179,7 +179,7 @@ get_joined_sub_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -208,7 +208,7 @@ get_joined_sub_data(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 

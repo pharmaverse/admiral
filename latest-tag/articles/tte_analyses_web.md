@@ -16,7 +16,7 @@ the creation of a time-to-event ADaM dataset can be more or less
 complex. In this vignette, we will discuss different scenarios and how
 to derive the essential variables `CNSR` and `ADT`. For a complete
 programming workflow see the [Creating a BDS Time-to-Event
-ADaM](https:/pharmaverse.github.io/admiral/v1.6.0/articles/bds_tte.md)
+ADaM](https:/pharmaverse.github.io/admiral/v1.6.1/articles/bds_tte.md)
 vignette.
 
 ## Observation Period
@@ -33,7 +33,7 @@ observation period. This can be done by deriving `ANLzzFL` variables in
 the input datasets and then filtering the records based on these flags.
 
 Another option is to use the `end_dates` argument of the
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 function to specify the dates which restrict the observation period. The
 input records are then automatically restricted to records before the
 specified end dates.
@@ -82,7 +82,7 @@ whether the subject worsened or not.
 ![](tte_analyses_web_files/figure-html/unnamed-chunk-6-1.png)
 
 A “time to worsening” parameter is derived by using
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md).
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md).
 By default a negative event is assumed, thus the `event_type` argument
 doesn’t need to be specified.
 
@@ -132,7 +132,7 @@ or not at this time point.
 ![](tte_analyses_web_files/figure-html/unnamed-chunk-10-1.png)
 
 For positive events, the `event_type` argument of the
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 function can be set to `"positive"`.
 
 ``` r
@@ -166,13 +166,13 @@ For some events it is necessary to consider more than one assessment.
 For example, improvement or worsening could require a confirmation at a
 subsequent assessment.
 
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 doesn’t allow to consider subsequent records to decide whether an event
 occurred or not. Thus the confirmation information needs to be derived
 in the input dataset, e.g., by deriving a variable or a parameter which
 indicates whether the event is confirmed or not. Then this variable or
 parameter can be used in the
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 function to select the event records.
 
 Whether to derive a variable or a parameter depends mainly on the users
@@ -190,7 +190,7 @@ it is different.
 
 To derive a variable (`CONFFL`) which indicates whether the worsening or
 improvement is confirmed or not, the
-[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md)
+[`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_joined_exist_flag.md)
 function can be used. Here an assessment is considered as confirmed if
 it doesn’t change at the next visit. Only assessments within the
 observation period (`ANL01FL == "Y"`) are considered for the
@@ -244,9 +244,9 @@ adtte <- derive_param_tte(
 ### Adding a Confirmation Parameter to the Source Dataset
 
 For adding a new parameter instead of a new variable the
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md)
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_event.md)
 function can be used. The `filter_source` argument of the
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md)
 object is used to restrict the records to observation period
 (`ANL01FL == "Y"`).
 
@@ -320,15 +320,15 @@ adtte <- derive_param_tte(
 ### Using `derive_extreme_event()` to Derive Confirmation and Time-to-Event in One Step
 
 Another option is to use
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md)
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_event.md)
 with
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md)
 objects to derive the time-to-event parameter. This has the advantage
 that the input dataset doesn’t need to be modified but it has the
 disadvantage that the results are harder to review and trace back. E.g.,
 in the example below, the assessments which are considered confirmed are
 derived within the
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md)
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_event.md)
 function, i.e., they are not accessible for reviewers or for debugging.
 
 ``` r
@@ -376,10 +376,10 @@ adtte <- derive_extreme_event(
 Some events are defined as a combination of multiple events. For
 example, progression-free survival is defined as progression *or* death.
 For events combined by “or”, you can create separate
-[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_source.md)
+[`event_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_source.md)
 objects for each event and pass them to the `event_conditions` argument
 of
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md).
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md).
 For events combined by “and” or more complex combinations, you must
 first derive a variable or parameter in the input dataset that indicates
 whether the combined event occurred.
@@ -395,7 +395,7 @@ improvement in score A or score B.
 
 We define the events for improvement in score A and score B separately
 and then specify both events for the `event_conditions` argument of
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md).
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md).
 
 ``` r
 improvement_a <- event_source(
@@ -434,7 +434,7 @@ If events are combined by “and”, e.g., score A improved *and* score B
 didn’t worsen, a variable or parameter needs to be derived in the input
 dataset which indicates whether the combined event occurred or not. To
 derive a new parameter the
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md)
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_computed.md)
 function can be used (use `derive_var_computed()` for deriving a new
 variable):
 
@@ -458,7 +458,7 @@ adqs_all_ext <- adqs_all %>%
 **`adqs_all_ext` dataset** (click to expand/collapse)
 
 Now the new parameter can be used in the
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 function to select the event records.
 
 ``` r
@@ -491,13 +491,13 @@ adtte <- derive_param_tte(
 The preparation of time-to-event datasets can be more or less complex
 depending on the definition of the event and the collection of the data.
 The
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 function provides a flexible framework to derive time-to-event
 parameters for a wide range of scenarios. For more guidance and examples
 see the documentation of
-[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_tte.md)
+[`derive_param_tte()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_tte.md)
 and the [Creating a BDS Time-to-Event
-ADaM](https:/pharmaverse.github.io/admiral/v1.6.0/articles/bds_tte.md)
+ADaM](https:/pharmaverse.github.io/admiral/v1.6.1/articles/bds_tte.md)
 vignette.
 
 If your use case is not covered or you are unsure how to implement it

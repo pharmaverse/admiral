@@ -73,7 +73,7 @@ derive_var_atoxgr_dir(
 
       - `atoxgr_criteria_daids` implements [Division of AIDS (DAIDS)
         Table for Grading the Severity of Adult and Pediatric Adverse
-        Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf)
+        Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
 
       The metadata should have the following variables:
 
@@ -210,16 +210,16 @@ is the most severe grade
 ## See also
 
 BDS-Findings Functions that returns variable appended to dataset:
-[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_analysis_ratio.md),
-[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_anrind.md),
-[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_atoxgr.md),
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_base.md),
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_chg.md),
-[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_nfrlt.md),
-[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_ontrtfl.md),
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_pchg.md),
-[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_shift.md),
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_crit_flag.md)
+[`derive_var_analysis_ratio()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_analysis_ratio.md),
+[`derive_var_anrind()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_anrind.md),
+[`derive_var_atoxgr()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_atoxgr.md),
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_base.md),
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_chg.md),
+[`derive_var_nfrlt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_nfrlt.md),
+[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_ontrtfl.md),
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_pchg.md),
+[`derive_var_shift()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_shift.md),
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_crit_flag.md)
 
 ## Examples
 

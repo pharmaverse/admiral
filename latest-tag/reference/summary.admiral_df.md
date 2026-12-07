@@ -3,13 +3,13 @@
 Reports what a dataset contains and whether it has one record per key
 variable combination. This is useful after a derivation, e.g. to check
 that
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_computed.md)
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_computed.md)
 added the records that were expected.
 
 The summary always shows the dataset name and ADaM class, the number of
 subjects, observations and variables, and the record structure. It then
 adds the information for the dataset class (see
-[`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_class.md)):
+[`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_class.md)):
 
 - `ADSL`: subjects per treatment arm, the population flag counts, the
   subject flow (randomized, treated, completed), the treatment duration,
@@ -103,7 +103,7 @@ summary(object, adsl = NULL, max_params = 10, ...)
 
 An object of class `summary_admiral_df`, a named list which is printed
 by
-[`print.summary_admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/print.summary_admiral_df.md).
+[`print.summary_admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/print.summary_admiral_df.md).
 
 ## Details
 
@@ -115,7 +115,7 @@ variables it needs are in the dataset, so a dataset which is still being
 derived gives a shorter summary rather than an error.
 
 The record structure is checked against the keys stored by
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md).
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md).
 Keys are never inferred, so if none were stored the structure is not
 checked.
 
@@ -133,17 +133,17 @@ per device. `USUBJID` is optional in these datasets; if it is present
 the subjects are counted as well, and it is what `adsl` is matched by.
 
 The dataset name is the one stored by
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
 or, failing that, the name of the variable
 [`summary()`](https://rdrr.io/r/base/summary.html) was called on.
 
 ## See also
 
 The admiral_df Class:
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md),
-[`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_class.md),
-[`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_keys.md),
-[`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_name.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md),
+[`get_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_class.md),
+[`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_keys.md),
+[`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_name.md)
 
 ## Examples
 
@@ -188,7 +188,7 @@ The admiral_df Class:
 ### Checking against declared keys
 
 The record structure is only checked once the keys have been stored with
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md).
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md).
 
     advs <- admiral_df(
       advs,

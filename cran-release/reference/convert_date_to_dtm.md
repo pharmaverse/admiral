@@ -4,7 +4,7 @@ Convert a date (datetime, date, or date character) into a Date vector
 (usually `*DTM`).
 
 **Note:** This is a wrapper function for the function
-[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dtm.md).
+[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_dtc_to_dtm.md).
 
 ## Usage
 
@@ -181,7 +181,7 @@ convert_date_to_dtm(
   considered is restricted by the dates specified for `min_dates_strict`
   (see example below and the example in the "Avoid Imputed Dates Before
   a Particular Date" section in
-  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md)).
 
   This argument is useful if the `max_dates` argument is used and there
   are strict restrictions on the imputed date, like the event start date
@@ -333,15 +333,15 @@ data frame with `%>%`.
 ## See also
 
 Date/Time Computation Functions that returns a vector:
-[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_age_years.md),
-[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_dtf.md),
-[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_duration.md),
-[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_tmf.md),
-[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md),
-[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dtm.md),
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
-[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dt.md),
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md)
+[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_age_years.md),
+[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_dtf.md),
+[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_duration.md),
+[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_tmf.md),
+[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_dtc_to_dt.md),
+[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_dtc_to_dtm.md),
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_xxtpt_to_hours.md),
+[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/impute_dtc_dt.md),
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/impute_dtc_dtm.md)
 
 ## Examples
 
@@ -349,7 +349,7 @@ Date/Time Computation Functions that returns a vector:
 convert_date_to_dtm("2019-07-18T15:25:00")
 #> [1] "2019-07-18 15:25:00 UTC"
 convert_date_to_dtm(Sys.time())
-#> [1] "2026-12-07 21:26:28 UTC"
+#> [1] "2026-12-07 22:08:10 UTC"
 convert_date_to_dtm(as.Date("2019-07-18"), time_imputation = "23:59:59")
 #> [1] "2019-07-18 23:59:59 UTC"
 convert_date_to_dtm("2019-07-18", time_imputation = "23:59:59")

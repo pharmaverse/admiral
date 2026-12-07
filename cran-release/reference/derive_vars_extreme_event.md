@@ -45,7 +45,7 @@ derive_vars_extreme_event(
   Permitted values
 
   :   list of variables created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(USUBJID, VISIT)`
 
   Default value
@@ -57,9 +57,9 @@ derive_vars_extreme_event(
   Conditions and new values defining events
 
   A list of
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md)
   or
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md)
   objects is expected. Only observations listed in the `events` are
   considered for deriving extreme event. If multiple records meet the
   filter `condition`, take the first record sorted by `order`. The data
@@ -68,9 +68,9 @@ derive_vars_extreme_event(
   [`any()`](https://rdrr.io/r/base/any.html) can be used in `condition`.
 
   For
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md)
   events the observations are selected by calling
-  [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md).
+  [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/filter_joined.md).
   The `condition` field is passed to the `filter_join` argument.
 
   Default value
@@ -103,12 +103,12 @@ derive_vars_extreme_event(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/generic.md).
 
   Permitted values
 
   :   list of expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(ADT, desc(AVAL))`
 
   Default value
@@ -136,9 +136,9 @@ derive_vars_extreme_event(
   Source datasets
 
   A named list of datasets is expected. The `dataset_name` field of
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md)
   and
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md)
   refers to the dataset provided in the list.
 
   Default value
@@ -187,7 +187,7 @@ added as new variables.
         (`mode`) observation per by group (`by_vars`) is selected.
 
         If the event is of class `event_joined`,
-        [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md)
+        [`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/filter_joined.md)
         is called to select the observations.
 
     2.  The variables specified by the `set_values_to` field of the
@@ -210,14 +210,14 @@ added as new variables.
 
 ## See also
 
-[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md),
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md)
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md),
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_event.md)
 
 ADSL Functions that returns variable appended to dataset:
-[`derive_var_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_age_years.md),
-[`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_aage.md),
-[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_period.md)
+[`derive_var_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_age_years.md),
+[`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_aage.md),
+[`derive_vars_period()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_period.md)
 
 ## Examples
 
@@ -227,7 +227,7 @@ For each subject, we wish to select the latest date out of the death
 date, a dated laboratory assessment, and treatment end.
 
 - `source_datasets` supplies the datasets named by each
-  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md).
+  [`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md).
 
 - The laboratory event first selects the last nonmissing `ADT` per
   subject using its own `order` and `mode`. The outer `order` and `mode`
@@ -412,7 +412,7 @@ from `AE` or `DS` and add its date and reported cause to `ADSL`.
     #> 3 STUDY01 PAT03   <NA>                                NA
     #> 4 STUDY01 PAT04   RESPIRATORY FAILURE                 2022-02-01
 
-### Derive a confirmation date using [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md)
+### Derive a confirmation date using [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md)
 
 In this example, a laboratory elevation is confirmed when ALT exceeds
 three times the upper limit of normal (ULN) on two consecutive calendar
@@ -422,7 +422,7 @@ in U/L.
 
 - The condition compares each assessment with earlier assessments from
   the same subject using
-  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
+  [`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md),
   `join_type = "before"`, and `order = exprs(ADT)`. Variables from
   earlier records have the `.join` suffix. `ADT == ADT.join + 1`
   requires consecutive dates. The example has one ALT assessment per
@@ -493,20 +493,20 @@ in U/L.
 ### Further examples
 
 See the "Handling duplicates" section of
-[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_records.md)
+[`derive_extreme_records()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_records.md)
 for examples of the default `check_type = "warning"`, inspecting
 duplicate records with
-[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_duplicates_dataset.md),
+[`get_duplicates_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_duplicates_dataset.md),
 and using `check_type = "none"`. Disabling the check does not resolve
 ties; an explicit selection rule is needed if tied records would give
 different derived values.
 
 See
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md)
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_event.md)
 for further examples of
-[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md)
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md)
 and
-[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event_joined.md),
+[`event_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event_joined.md),
 including event-specific grouping, ordering, and source restrictions.
 Here those events supply variables to `dataset` rather than adding
 records.

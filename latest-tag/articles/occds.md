@@ -102,12 +102,12 @@ adae <- derive_vars_merged(
 
 This part derives `ASTDTM`, `ASTDT`, `ASTDY`, `AENDTM`, `AENDT`, and
 `AENDY`. The function
-[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm.md)
+[`derive_vars_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dtm.md)
 can be used to derive `ASTDTM` and `AENDTM` where `ASTDTM` could be
 company-specific. `ASTDT` and `AENDT` can be derived from `ASTDTM` and
 `AENDTM`, respectively, using function
-[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dtm_to_dt.md).
-[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dy.md)
+[`derive_vars_dtm_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dtm_to_dt.md).
+[`derive_vars_dy()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dy.md)
 can be used to create `ASTDY` and `AENDY`.
 
 ``` r
@@ -137,19 +137,19 @@ adae <- adae %>%
 Please note that using the `max_dates_strict` argument in the `ASTDTM`
 derivation ensures the imputed event start date is not after the event
 end date. See the examples of
-[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_dt.md)
+[`derive_vars_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_dt.md)
 and the example in the “Avoid Imputed Dates Before a Particular Date”
 section of the [Date and Time
-Imputation](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.html#avoid-imputed-dates-before-a-particular-date)
+Imputation](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.html#avoid-imputed-dates-before-a-particular-date)
 vignette for more details.
 
 See also [Date and Time
-Imputation](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md).
+Imputation](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md).
 
 ### Derive Durations
 
 The function
-[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_duration.md)
+[`derive_vars_duration()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_duration.md)
 can be used to create the variables `ADURN` and `ADURU`.
 
 ``` r
@@ -165,7 +165,7 @@ adae <- adae %>%
 ### Derive ATC variables
 
 The function
-[`derive_vars_atc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_atc.md)
+[`derive_vars_atc()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_atc.md)
 can be used to derive ATC Class Variables.
 
 It helps to add Anatomical Therapeutic Chemical class variables from
@@ -238,7 +238,7 @@ count(adae, TRTP, TRTA, TRT01P, TRT01A)
 ```
 
 For studies with periods see the [“Visit and Period Variables”
-vignette](https:/pharmaverse.github.io/admiral/v1.6.0/articles/visits_periods.html#treatment_bds).
+vignette](https:/pharmaverse.github.io/admiral/v1.6.1/articles/visits_periods.html#treatment_bds).
 
 ### Derive Date/Date-time of Last Dose
 
@@ -246,14 +246,14 @@ Before deriving the last dose date, it may be necessary to create an
 `ex_single` dataset from the `EX` domain. If the exposure dataset
 contains multi-day dosing records (e.g., one record per treatment period
 rather than one record per dose), use
-[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_single_dose_dataset.md)
+[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_single_dose_dataset.md)
 to expand them into one record per dose. Whether this step is necessary
 depends on how dosing data were collected in your study. For ongoing
 studies, you may also need to impute missing end dates (e.g., with the
 data cut-off date) before calling
-[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_single_dose_dataset.md).
+[`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_single_dose_dataset.md).
 For examples including handling of missing end dates, see
-[`?create_single_dose_dataset`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_single_dose_dataset.md).
+[`?create_single_dose_dataset`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_single_dose_dataset.md).
 
 The test data contains one record per treatment period and the dose
 frequency is daily (`QD`). The following call creates one record per
@@ -275,7 +275,7 @@ ex_single <- ex %>%
 ```
 
 The function
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md)
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_joined.md)
 can be used to derive the last dose date before the start of the event.
 
 ``` r
@@ -312,7 +312,7 @@ dosing intervals for some subjects. Therefore the last dosing record
 before the adverse event is selected in the example below. If
 overlapping is not expected based on the study design and data
 collection, the `order` and the `mode` argument in the
-[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_joined.md)
+[`derive_vars_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_joined.md)
 call below can be removed. Then the function will throw an error if
 overlapping dosing intervals are found.
 
@@ -355,7 +355,7 @@ adae <- adae %>%
 ### Derive Treatment Emergent Flag
 
 To derive the treatment emergent flag `TRTEMFL`, one can call
-[`derive_var_trtemfl()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_trtemfl.md).
+[`derive_var_trtemfl()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_trtemfl.md).
 In the example below, we use 30 days in the flag derivation.
 
 ``` r
@@ -369,7 +369,7 @@ adae <- adae %>%
 
 To derive on-treatment flag (`ONTRTFL`) in an ADaM dataset with a single
 occurrence date, we use
-[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_ontrtfl.md).
+[`derive_var_ontrtfl()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_ontrtfl.md).
 
 The expected result is the input dataset with an additional column named
 `ONTRTFL` with a value of `"Y"` or `NA`.
@@ -451,7 +451,7 @@ derive_var_ontrtfl(
 ### Derive Occurrence Flags
 
 The function
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_flag.md)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_flag.md)
 can help derive variables such as `AOCCIFL`, `AOCCPIFL`, `AOCCSIFL`, and
 `AOCCzzFL`.
 
@@ -504,7 +504,7 @@ An occurrence flag should be `"Y"` for at most one record per subject
 (or per subject and body system or term, for `AOCCSIFL` and `AOCCPIFL`).
 Otherwise a subject would be counted twice in every summary table built
 from it. This is hard to see by looking at the data, but calling
-[`summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+[`summary()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/summary.admiral_df.md)
 on the dataset checks it, together with an overview of the terms,
 treatment-emergent records, and severity:
 
@@ -530,7 +530,7 @@ Most Standardized MedDRA Queries (SMQs) and their associated variables
 `SMQzzNAM`, `SMQzzCD`, `SMQzzSC`, `SMQzzSCN` and `CQzzNAM` are “simple”:
 a term belongs to the query as soon as it is part of the narrow or the
 broad search. These can be derived in a single
-[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_query.md)
+[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_query.md)
 call, as shown in the [Simple MedDRA Queries and Standardized Drug
 Groupings](#simple_query).
 
@@ -540,7 +540,7 @@ broad search terms are split into categories and a term only counts
 towards the query if it occurs *together with* a term from another
 category. Whether a record contributes therefore depends on the other
 records of the same subject, which is something
-[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_query.md)
+[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_query.md)
 cannot express on its own. An example of how to implement such a
 derivation is shown in the [Algorithmic MedDRA
 Queries](#algorithmic_query) section. You can see the full set of
@@ -550,13 +550,13 @@ algorithmic queries
 #### Simple MedDRA Queries and Standardized Drug Groupings
 
 The
-[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_query.md)
+[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_query.md)
 function can be used to easily set up query variables for Simple MedDRA
 queries. As input it expects a queries dataset, which provides the
 definition of the queries. See [Queries dataset
-documentation](https:/pharmaverse.github.io/admiral/v1.6.0/articles/queries_dataset.md)
+documentation](https:/pharmaverse.github.io/admiral/v1.6.1/articles/queries_dataset.md)
 for a detailed description of the queries dataset. The
-[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md)
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_query_data.md)
 function can be used to create queries datasets.
 
 The following example shows how to derive query variables for a number
@@ -583,7 +583,7 @@ adae_query <- derive_vars_query(dataset = adae1, dataset_queries = queries)
 ```
 
 Similarly to SMQ, the
-[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_query.md)
+[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_query.md)
 function can be used to derive Standardized Drug Groupings (SDG).
 
 ``` r
@@ -611,14 +611,14 @@ The example below shows how to derive a flag associated to an
 algorithmic MedDRA query in two steps:
 
 1.  Use
-    [`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md)
+    [`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_query_data.md)
     and
-    [`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_query.md)
+    [`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_query.md)
     to add one query variable per algorithm category. Keeping one
     variable per category in the dataset makes the derivation traceable:
     a reviewer can see exactly which term contributed which category.
 2.  Use
-    [`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_joined_exist_flag.md)
+    [`derive_var_joined_exist_flag()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_joined_exist_flag.md)
     to look across the records of a subject and flag the terms which
     contribute to the algorithm.
 
@@ -646,15 +646,15 @@ i.e. `A or (B and C) or (D and (B or C))`.
 
 The terms of an SMQ are read from the MedDRA dictionary by a
 company-specific function passed to the `get_terms_fun` argument of
-[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md).
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_query_data.md).
 [admiral](https://pharmaverse.github.io/admiral/) does not provide one,
 as the database layout is company-specific. See
-[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/create_query_data.md)
+[`create_query_data()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/create_query_data.md)
 for the interface this function has to implement.
 
 An algorithmic SMQ needs one addition to that function: it must be able
 to return the terms of a **single algorithm category**. As
-[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/basket_select.md)
+[`basket_select()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/basket_select.md)
 accepts any number of *named* arguments through its `...` argument and
 passes them on unchanged, a request such as
 `basket_select(..., algorithm_category = "B")` makes
@@ -665,7 +665,7 @@ function, where it can be used to subset the terms of the SMQ.
 against a small made-up term list rather than the real SMQ.*
 
 Each part of the algorithm is defined by its own
-[`query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/query.md)
+[`query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/query.md)
 object:
 
 - `SMQ01` is the narrow search of the SMQ. It create `SMQ01NAM`,
@@ -750,7 +750,7 @@ adae2 <- tribble(
 ```
 
 Once again, we can use
-[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_query.md)
+[`derive_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_query.md)
 to create the query variables for the algorithm categories.
 
 ``` r
@@ -834,7 +834,7 @@ adae <- adae %>%
 
 As the dataset is now nearly complete, this is a good point to check it
 against ADSL. Tagging it with its name and key variables using
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
 lets [`summary()`](https://rdrr.io/r/base/summary.html) also check that
 there is one record per key, and passing `adsl` shows how many subjects
 of the safety population have adverse events, the treatment-emergent
@@ -869,7 +869,7 @@ summary(adae, adsl = adsl)
 ### Derive Analysis Sequence Number
 
 The function
-[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_obs_number.md)
+[`derive_var_obs_number()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_obs_number.md)
 can be used for deriving `ASEQ` variable to ensure the uniqueness of
 subject records within the dataset. Note that creating `ASEQ` is not
 required for all ADaM datasets according to the ADaM IG, and this is

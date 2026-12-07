@@ -2,7 +2,7 @@
 
 **\[deprecated\]** The `derive_param_extreme_record()` function has been
 deprecated in favor of
-[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_extreme_event.md).
+[`derive_extreme_event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_extreme_event.md).
 
 Generates parameter based on the first or last observation from multiple
 source datasets, based on user-defined filter, order and by group
@@ -83,7 +83,7 @@ derive_param_extreme_record(
   Permitted values
 
   :   list of expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(ADT, desc(AVAL))`
 
   Default value
@@ -147,10 +147,10 @@ The following steps are performed to create the output dataset:
 ## See also
 
 Other deprecated:
-[`date_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/date_source.md),
-[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_dthcaus.md),
-[`derive_var_extreme_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dt.md),
-[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dtm.md),
-[`derive_var_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_summary.md),
-[`dthcaus_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/dthcaus_source.md),
-[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_summary_records.md)
+[`date_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/date_source.md),
+[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_dthcaus.md),
+[`derive_var_extreme_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_dt.md),
+[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_dtm.md),
+[`derive_var_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_merged_summary.md),
+[`dthcaus_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/dthcaus_source.md),
+[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_summary_records.md)

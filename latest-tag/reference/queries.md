@@ -21,7 +21,7 @@ MedDRA Query variables in ADAE
 ## See also
 
 Other datasets:
-[`admiral_adlb`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_adlb.md),
-[`admiral_adsl`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_adsl.md),
-[`example_qs`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/example_qs.md),
-[`queries_mh`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/queries_mh.md)
+[`admiral_adlb`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_adlb.md),
+[`admiral_adsl`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_adsl.md),
+[`example_qs`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/example_qs.md),
+[`queries_mh`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/queries_mh.md)

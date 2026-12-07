@@ -2,7 +2,7 @@
 
 **\[deprecated\]** The `dthcaus_source()` function and
 `dthcaus_source()` have been deprecated in favor of
-[`event()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/event.md).
+[`event()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/event.md).
 
 ## Usage
 
@@ -37,7 +37,7 @@ dthcaus_source(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Default value
 
@@ -63,7 +63,7 @@ dthcaus_source(
   Permitted values
 
   :   list of expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(ADT, desc(AVAL))` or `NULL`
 
   Default value
@@ -109,13 +109,13 @@ An object of class "dthcaus_source".
 
 ## See also
 
-[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_dthcaus.md)
+[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_dthcaus.md)
 
 Other deprecated:
-[`date_source()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/date_source.md),
-[`derive_param_extreme_record()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_extreme_record.md),
-[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_dthcaus.md),
-[`derive_var_extreme_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dt.md),
-[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_extreme_dtm.md),
-[`derive_var_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_var_merged_summary.md),
-[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_summary_records.md)
+[`date_source()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/date_source.md),
+[`derive_param_extreme_record()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_extreme_record.md),
+[`derive_var_dthcaus()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_dthcaus.md),
+[`derive_var_extreme_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_dt.md),
+[`derive_var_extreme_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_extreme_dtm.md),
+[`derive_var_merged_summary()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_var_merged_summary.md),
+[`get_summary_records()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_summary_records.md)

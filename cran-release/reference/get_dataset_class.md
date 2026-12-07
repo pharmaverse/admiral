@@ -3,10 +3,10 @@
 **\[experimental\]**
 
 Returns the ADaM class declared for a dataset with
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
 if there is one, and otherwise the class inferred from its variables and
 records, see
-[`infer_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/infer_dataset_class.md).
+[`infer_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/infer_dataset_class.md).
 
 ## Usage
 
@@ -32,15 +32,15 @@ get_dataset_class(dataset)
 
 A character scalar: the declared class, or the inferred one (which may
 be `"other"` or `NA`, see
-[`infer_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/infer_dataset_class.md)).
+[`infer_dataset_class()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/infer_dataset_class.md)).
 
 ## See also
 
 The admiral_df Class:
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md),
-[`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_keys.md),
-[`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_dataset_name.md),
-[`summary.admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md),
+[`get_dataset_keys()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_keys.md),
+[`get_dataset_name()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_dataset_name.md),
+[`summary.admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/summary.admiral_df.md)
 
 ## Examples
 

@@ -51,12 +51,12 @@ filter_relative(
 
   For handling of `NA`s in sorting variables see the "Sort Order"
   section in
-  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/generic.md).
+  [`vignette("generic")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/generic.md).
 
   Permitted values
 
   :   list of expressions created by
-      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/reexport-exprs.md),
+      [`exprs()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/reexport-exprs.md),
       e.g., `exprs(ADT, desc(AVAL))`
 
   Default value
@@ -75,7 +75,7 @@ filter_relative(
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Default value
 
@@ -168,13 +168,13 @@ parameter and `mode` parameter) is included in the output dataset.
 ## See also
 
 Utilities for Filtering Observations:
-[`count_vals()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/count_vals.md),
-[`filter_exist()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_exist.md),
-[`filter_extreme()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_extreme.md),
-[`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_joined.md),
-[`filter_not_exist()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/filter_not_exist.md),
-[`max_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/max_cond.md),
-[`min_cond()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/min_cond.md)
+[`count_vals()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/count_vals.md),
+[`filter_exist()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/filter_exist.md),
+[`filter_extreme()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/filter_extreme.md),
+[`filter_joined()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/filter_joined.md),
+[`filter_not_exist()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/filter_not_exist.md),
+[`max_cond()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/max_cond.md),
+[`min_cond()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/min_cond.md)
 
 ## Examples
 

@@ -70,7 +70,7 @@
 
 - Functions are usually parameter driven:
   - e.g. the
-    [`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_aage.md)
+    [`derive_vars_aage()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_aage.md)
     has a parameterized start and end-date and a unit.
   - Depending on the parameters results may vary as does the
     specification.
@@ -122,7 +122,7 @@
 ##### How can a user **quickly check the contents of a dataset** while constructing it?
 
 - Call
-  [`summary()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/summary.admiral_df.md)
+  [`summary()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/summary.admiral_df.md)
   on the dataset. [admiral](https://pharmaverse.github.io/admiral/)
   functions return an `admiral_df` dataset, for which
   [`summary()`](https://rdrr.io/r/base/summary.html) reports the
@@ -130,7 +130,7 @@
   (e.g. the parameters of a BDS dataset), and runs some quick checks,
   e.g. for more than one baseline record per subject and parameter.
 - Set the key variables with
-  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/admiral_df.md)
+  [`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/admiral_df.md)
   to also check that there is one record per key, and pass ADSL to the
   `adsl` argument to see which subjects have records.
 - For a quick look at the variables and their values,
@@ -224,9 +224,9 @@
   preserve attributes.
 - For [admiral](https://pharmaverse.github.io/admiral/) functions which
   preserve attributes like
-  [`convert_blanks_to_na()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_blanks_to_na.md)
+  [`convert_blanks_to_na()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_blanks_to_na.md)
   and
-  [`convert_na_to_blanks()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_na_to_blanks.md)
+  [`convert_na_to_blanks()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_na_to_blanks.md)
   this is explicitly mentioned in the documentation.
 - The recommended approach is to apply variable labels and other
   metadata as a final step in your data derivation process using

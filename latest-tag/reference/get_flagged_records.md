@@ -6,7 +6,7 @@ certain condition.
 
 **Note:** This is a helper function for
 `derive_vars_merged_exist_flag()` which inputs this result into
-[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_vars_merged.md).
+[`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_vars_merged.md).
 
 ## Usage
 
@@ -46,7 +46,7 @@ get_flagged_records(dataset, new_var, condition, filter = NULL)
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Default value
 
@@ -64,7 +64,7 @@ get_flagged_records(dataset, new_var, condition, filter = NULL)
   `PCHG <= -90`, may give unexpected results due to floating point
   representation. For details and solutions see the "Floating Point
   Comparisons" section in
-  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/concepts_conventions.md).
+  [`vignette("concepts_conventions")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/concepts_conventions.md).
 
   Permitted values
 
@@ -83,9 +83,9 @@ flag for the condition.
 ## See also
 
 Utilities used within Derivation functions:
-[`extract_unit()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/extract_unit.md),
-[`get_not_mapped()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_not_mapped.md),
-[`get_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_vars_query.md)
+[`extract_unit()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/extract_unit.md),
+[`get_not_mapped()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_not_mapped.md),
+[`get_vars_query()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_vars_query.md)
 
 ## Examples
 

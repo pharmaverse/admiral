@@ -154,7 +154,7 @@ impute_dtc_dt(
   considered is restricted by the dates specified for `min_dates_strict`
   (see example below and the example in the "Avoid Imputed Dates Before
   a Particular Date" section in
-  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md)).
 
   This argument is useful if the `max_dates` argument is used and there
   are strict restrictions on the imputed date, like the event start date
@@ -320,15 +320,15 @@ invalid dates will be always returned as `NA`.
 ## See also
 
 Date/Time Computation Functions that returns a vector:
-[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_age_years.md),
-[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_dtf.md),
-[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_duration.md),
-[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_tmf.md),
-[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_date_to_dtm.md),
-[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dt.md),
-[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_dtc_to_dtm.md),
-[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/convert_xxtpt_to_hours.md),
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md)
+[`compute_age_years()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_age_years.md),
+[`compute_dtf()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_dtf.md),
+[`compute_duration()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_duration.md),
+[`compute_tmf()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_tmf.md),
+[`convert_date_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_date_to_dtm.md),
+[`convert_dtc_to_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_dtc_to_dt.md),
+[`convert_dtc_to_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_dtc_to_dtm.md),
+[`convert_xxtpt_to_hours()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/convert_xxtpt_to_hours.md),
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/impute_dtc_dtm.md)
 
 ## Examples
 

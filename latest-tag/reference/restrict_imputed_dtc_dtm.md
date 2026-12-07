@@ -95,7 +95,7 @@ restrict_imputed_dtc_dtm(
   considered is restricted by the dates specified for `min_dates_strict`
   (see example below and the example in the "Avoid Imputed Dates Before
   a Particular Date" section in
-  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.0/articles/imputation.md)).
+  [`vignette("imputation")`](https:/pharmaverse.github.io/admiral/v1.6.1/articles/imputation.md)).
 
   This argument is useful if the `max_dates` argument is used and there
   are strict restrictions on the imputed date, like the event start date
@@ -237,13 +237,13 @@ user should adjust the imputation rules.
 
 ## See also
 
-[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dtm.md),
-[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/impute_dtc_dt.md)
+[`impute_dtc_dtm()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/impute_dtc_dtm.md),
+[`impute_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/impute_dtc_dt.md)
 
 Utilities used for date imputation:
-[`dt_level()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/dt_level.md),
-[`dtm_level()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/dtm_level.md),
-[`get_imputation_target_date()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_imputation_target_date.md),
-[`get_imputation_target_time()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_imputation_target_time.md),
-[`get_partialdatetime()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/get_partialdatetime.md),
-[`restrict_imputed_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/restrict_imputed_dtc_dt.md)
+[`dt_level()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/dt_level.md),
+[`dtm_level()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/dtm_level.md),
+[`get_imputation_target_date()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_imputation_target_date.md),
+[`get_imputation_target_time()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_imputation_target_time.md),
+[`get_partialdatetime()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/get_partialdatetime.md),
+[`restrict_imputed_dtc_dt()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/restrict_imputed_dtc_dt.md)

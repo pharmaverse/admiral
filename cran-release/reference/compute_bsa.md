@@ -77,19 +77,19 @@ data frame with `%>%`.
 
 ## See also
 
-[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/derive_param_bsa.md)
+[`derive_param_bsa()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/derive_param_bsa.md)
 
 BDS-Findings Functions that returns a vector:
-[`compute_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_bmi.md),
-[`compute_egfr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_egfr.md),
-[`compute_framingham()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_framingham.md),
-[`compute_map()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_map.md),
-[`compute_qtc()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_qtc.md),
-[`compute_qual_imputation()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_qual_imputation.md),
-[`compute_qual_imputation_dec()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_qual_imputation_dec.md),
-[`compute_rr()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_rr.md),
-[`compute_scale()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/compute_scale.md),
-[`transform_range()`](https:/pharmaverse.github.io/admiral/v1.6.0/reference/transform_range.md)
+[`compute_bmi()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_bmi.md),
+[`compute_egfr()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_egfr.md),
+[`compute_framingham()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_framingham.md),
+[`compute_map()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_map.md),
+[`compute_qtc()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_qtc.md),
+[`compute_qual_imputation()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_qual_imputation.md),
+[`compute_qual_imputation_dec()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_qual_imputation_dec.md),
+[`compute_rr()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_rr.md),
+[`compute_scale()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/compute_scale.md),
+[`transform_range()`](https:/pharmaverse.github.io/admiral/v1.6.1/reference/transform_range.md)
 
 ## Examples
 
