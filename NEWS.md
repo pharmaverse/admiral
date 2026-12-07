@@ -1244,7 +1244,7 @@ variables to the `set_values_to`argument. Similarly, the `dthcaus_source` create
     
 - `derive_var_atoxgr_dir()` was enhanced (#1859):
   
-  - Can now select `atoxgr_criteria_daids` in argument `meta_criteria` to create `ATOXGRL` and `ATOXGRH` based on [Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events](hhttps://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
+  - Can now select `atoxgr_criteria_daids` in argument `meta_criteria` to create `ATOXGRL` and `ATOXGRH` based on [Division of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric Adverse Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
   
   - New argument `signif_dig` added to control the number of significant digits to use when comparing 2 numeric values.
   (https://github.com/pharmaverse/admiral/pull/2060)
