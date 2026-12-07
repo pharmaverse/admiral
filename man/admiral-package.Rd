@@ -59,7 +59,6 @@ Authors:
   \item Arianna Cascone (\href{https://orcid.org/0000-0001-5948-2831}{ORCID})
   \item Kristin Dahnert
   \item Jeffrey Dickinson
-  \item Ross Farrugia
   \item Fanny Gautier (\href{https://orcid.org/0009-0004-3581-0131}{ORCID})
   \item Liam Hobby \email{liam.f.hobby@gsk.com}
   \item Gordon Miller

@@ -190,7 +190,7 @@ and visit are derived and merged back onto the input dataset:
 In the example above, subject \code{"1"} at \code{"WEEK 2"} has only missing
 \code{AVAL} values, so \code{MEANVIS} is \code{NaN} (the result of
 \code{mean(NA, na.rm = TRUE)}) and \code{SUMVIS} is \code{0}. Note that \code{missing_values}
-cannot be used here because the by group \emph{exists} in \code{dataset_add} — it
+cannot be used here because the by group \emph{exists} in \code{dataset_add} - it
 merely produces \code{NaN}. To coerce \code{NaN} to \code{NA}, apply a follow-up
 \code{mutate()} step:
 

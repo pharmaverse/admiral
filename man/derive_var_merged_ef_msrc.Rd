@@ -158,7 +158,7 @@ General Derivation Functions for all ADaMs that returns variable appended to dat
 
 The following examples use the datasets below. \code{adsl} is the subject-
 level dataset onto which the flag is merged. \code{cm} contains concomitant
-medication records and \code{pr} contains procedure records — both are used as
+medication records and \code{pr} contains procedure records - both are used as
 sources in the examples.
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{library(dplyr)
@@ -202,7 +202,7 @@ from two sources:
 a procedure record is flagged
 }
 
-With the default \code{false_value = NA_character_} and \code{missing_value = NA_character_}, both subjects \code{"4"} and \code{"5"} receive \code{NA} — but for
+With the default \code{false_value = NA_character_} and \code{missing_value = NA_character_}, both subjects \code{"4"} and \code{"5"} receive \code{NA} - but for
 different reasons: subject \code{"5"} is present in \code{cm} but has no anti-cancer
 record (\code{false_value}), while subject \code{"4"} is absent from all sources
 (\code{missing_value}). See the next section to learn how to distinguish these

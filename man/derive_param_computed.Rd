@@ -411,16 +411,17 @@ pressure of \code{01-701-1028} is missing (see Example 1a).
   )
 
 summary(advs_map)
-#> ── advs_map: BDS summary ───────────────────────────────────────────────────────
+#> -- advs_map: BDS summary -------------------------------------------------------
 #> Subjects (USUBJID): 2
 #> Observations: 11 | Variables: 8
-#> ✔ Structure: one record per USUBJID, PARAMCD, VISIT
+#> v Structure: one record per USUBJID, PARAMCD, VISIT
 #> 3 numeric parameters (AVAL):
 #>   PARAMCD  records  subjects  missing    min  median  max
 #>   DIABP          4         2        0     50      65   80
 #>   MAP            3         2        0  73.67   74.33   96
 #>   SYSBP          4         2        1    121     121  130
-#> ✔ Checks passed: every parameter has AVAL or AVALC populated}\if{html}{\out{</div>}}}
+#> v Checks passed: every parameter has AVAL or AVALC populated
+#> }\if{html}{\out{</div>}}}
 \subsection{Example 2 - Derivations using parameters measured only once
 (\code{constant_parameters} and \code{constant_by_vars})}{
 
