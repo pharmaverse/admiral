@@ -1,5 +1,7 @@
 # Changelog
 
+## admiral 1.6.1
+
 ## admiral 1.6.0
 
 ### New Features
