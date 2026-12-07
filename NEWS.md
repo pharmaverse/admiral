@@ -1,6 +1,6 @@
 # admiral 1.6.1
 
-# Documentation
+## Documentation
 
 - Updated a dead hyperlink to DAIDS referencing the source used for the
 DAIDS metadata. (#3238)
