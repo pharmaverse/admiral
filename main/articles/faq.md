@@ -136,9 +136,7 @@
 - For a quick look at the variables and their values,
   [`dplyr::glimpse()`](https://pillar.r-lib.org/reference/glimpse.html)
   is also useful.
-- See [Summarizing ADaM
-  Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
-  for details.
+- See the “Summarizing ADaM Datasets” User Guide for details.
 
 ##### Is the `{admiral}` package **validated**?
 

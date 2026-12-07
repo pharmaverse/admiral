@@ -252,7 +252,7 @@ value of the variable.
 
 The behavior of `derive_var_trtemfl()` is aligned with the proposed
 treatment-emergent AE assignment in the following [PHUSE White
-Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf).
+Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf).
 See the final example in the examples section below.
 
 ## See also
@@ -489,7 +489,7 @@ grouping variable
 Here we present more cases (some new, some similar to the examples
 above) which are aligned one-to-one with the scenarios in the [PHUSE
 White
-Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf)
+Paper](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf)
 
     adae3 <- tribble(
       ~USUBJID, ~TRTSDTM, ~TRTEDTM, ~ASTDTM, ~AENDTM, ~AEITOXGR, ~AETOXGR,

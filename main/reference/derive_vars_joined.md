@@ -641,11 +641,12 @@ on the result gives a quick check of the join.
     ) %>%
       admiral_df(dataset_class = "BDS", dataset_keys = exprs(USUBJID, AVISIT)) %>%
       summary()
-    #> ── BDS summary ─────────────────────────────────────────────────────────────────
+    #> -- BDS summary -----------------------------------------------------------------
     #> Subjects (USUBJID): 2
     #> Observations: 9 | Variables: 7
-    #> ✖ Structure: expected one record per USUBJID, AVISIT, found 2 extra records
+    #> x Structure: expected one record per USUBJID, AVISIT, found 2 extra records
     #> Analysis visits (AVISIT): BASELINE, WEEK 2, WEEK 3, WEEK 4
+    #> 
 
 ### Join only the lowest/highest value occurring within a condition (`filter_join`, `order` and `mode`)
 

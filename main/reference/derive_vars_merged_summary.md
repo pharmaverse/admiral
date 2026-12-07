@@ -242,7 +242,7 @@ In the example above, subject `"1"` at `"WEEK 2"` has only missing
 `AVAL` values, so `MEANVIS` is `NaN` (the result of
 `mean(NA, na.rm = TRUE)`) and `SUMVIS` is `0`. Note that
 `missing_values` cannot be used here because the by group *exists* in
-`dataset_add` — it merely produces `NaN`. To coerce `NaN` to `NA`, apply
+`dataset_add` - it merely produces `NaN`. To coerce `NaN` to `NA`, apply
 a follow-up
 [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) step:
 

@@ -172,7 +172,7 @@ The admiral_df Class:
     )
 
     summary(advs)
-    #> ── advs: BDS summary ───────────────────────────────────────────────────────────
+    #> -- advs: BDS summary -----------------------------------------------------------
     #> Subjects (USUBJID): 2
     #> Observations: 6 | Variables: 5
     #> i Structure: not checked, no keys set (see `admiral_df()`)
@@ -182,7 +182,8 @@ The admiral_df Class:
     #>   MAP            2         2       1        0  74.33   85.17   96
     #>   SYSBP          2         2       1        0    121   125.5  130
     #> Analysis visits (AVISIT): BASELINE
-    #> ✔ Checks passed: every parameter has AVAL or AVALC populated
+    #> v Checks passed: every parameter has AVAL or AVALC populated
+    #> 
 
 ### Checking against declared keys
 
@@ -196,17 +197,18 @@ The record structure is only checked once the keys have been stored with
     )
 
     summary(advs)
-    #> ── ADVS: BDS summary ───────────────────────────────────────────────────────────
+    #> -- ADVS: BDS summary -----------------------------------------------------------
     #> Subjects (USUBJID): 2
     #> Observations: 6 | Variables: 5
-    #> ✔ Structure: one record per USUBJID, PARAMCD, AVISIT
+    #> v Structure: one record per USUBJID, PARAMCD, AVISIT
     #> 3 numeric parameters (AVAL):
     #>   PARAMCD  records  subjects  visits  missing    min  median  max
     #>   DIABP          2         2       1        0     51      65   79
     #>   MAP            2         2       1        0  74.33   85.17   96
     #>   SYSBP          2         2       1        0    121   125.5  130
     #> Analysis visits (AVISIT): BASELINE
-    #> ✔ Checks passed: every parameter has AVAL or AVALC populated
+    #> v Checks passed: every parameter has AVAL or AVALC populated
+    #> 
 
 ### Comparing with ADSL
 
@@ -221,19 +223,20 @@ every subject of the dataset is in the ADSL.
     )
 
     summary(advs, adsl = adsl)
-    #> ── ADVS: BDS summary ───────────────────────────────────────────────────────────
+    #> -- ADVS: BDS summary -----------------------------------------------------------
     #> Subjects (USUBJID): 2
     #> Observations: 6 | Variables: 5
-    #> ✔ Structure: one record per USUBJID, PARAMCD, AVISIT
+    #> v Structure: one record per USUBJID, PARAMCD, AVISIT
     #> 3 numeric parameters (AVAL):
     #>   PARAMCD  records  subjects  visits  missing    min  median  max
     #>   DIABP          2         2       1        0     51      65   79
     #>   MAP            2         2       1        0  74.33   85.17   96
     #>   SYSBP          2         2       1        0    121   125.5  130
     #> Analysis visits (AVISIT): BASELINE
-    #> ✔ Checks passed: every parameter has AVAL or AVALC populated
+    #> v Checks passed: every parameter has AVAL or AVALC populated
     #> Subjects with records out of ADSL: 2 of 3 (66.7%) | safety population 2 of 2
     #> (100.0%)
     #> Subjects with records per arm (TRT01A): Placebo: 1 of 1 | Xanomeline High Dose:
     #> 1 of 1 | NA: 0 of 1
-    #> ✔ Checks passed: all subjects with records are in ADSL
+    #> v Checks passed: all subjects with records are in ADSL
+    #> 

@@ -30,17 +30,25 @@
 - [Higher Order
   Functions](https:/pharmaverse.github.io/admiral/main/articles/higher_order.md):
 - [Hy's Law
+  Implementation](https:/pharmaverse.github.io/admiral/main/articles/hys_law_web.md):
+- [Hy's Law
   Implementation](https:/pharmaverse.github.io/admiral/main/articles/hys_law.md):
 - [Date and Time
   Imputation](https:/pharmaverse.github.io/admiral/main/articles/imputation.md):
+- [Lab
+  Grading](https:/pharmaverse.github.io/admiral/main/articles/lab_grading_web.md):
 - [Lab
   Grading](https:/pharmaverse.github.io/admiral/main/articles/lab_grading.md):
 - [Creating an OCCDS
   ADaM](https:/pharmaverse.github.io/admiral/main/articles/occds.md):
 - [Creating a PK NCA or Population PK
+  ADaM](https:/pharmaverse.github.io/admiral/main/articles/pk_adnca_web.md):
+- [Creating a PK NCA or Population PK
   ADaM](https:/pharmaverse.github.io/admiral/main/articles/pk_adnca.md):
 - [Queries Dataset
   Documentation](https:/pharmaverse.github.io/admiral/main/articles/queries_dataset.md):
+- [Creating Questionnaire
+  ADaMs](https:/pharmaverse.github.io/admiral/main/articles/questionnaires_web.md):
 - [Creating Questionnaire
   ADaMs](https:/pharmaverse.github.io/admiral/main/articles/questionnaires.md):
 - [Explore the admiral ADaM

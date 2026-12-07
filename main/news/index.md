@@ -1,6 +1,14 @@
 # Changelog
 
-## admiral (development version)
+## admiral 1.6.1
+
+### Documentation
+
+- Updated a dead hyperlink to DAIDS referencing the source used for the
+  DAIDS metadata.
+  ([\#3238](https://github.com/pharmaverse/admiral/issues/3238))
+
+## admiral 1.6.0
 
 ### New Features
 
@@ -13,7 +21,7 @@
     functions now tag their output datasets with this class, preserving
     their existing classes. Functions which modify a dataset keep its
     metadata.
-    ([\#3160](https://github.com/pharmaverse/admiral/issues/3160))
+    ([\#3186](https://github.com/pharmaverse/admiral/issues/3186))
 
   - Added function
     [`admiral_df()`](https:/pharmaverse.github.io/admiral/main/reference/admiral_df.md),
@@ -25,9 +33,10 @@
     [`get_dataset_name()`](https:/pharmaverse.github.io/admiral/main/reference/get_dataset_name.md),
     and
     [`get_dataset_class()`](https:/pharmaverse.github.io/admiral/main/reference/get_dataset_class.md).
-    If no class has been stored,
+    Metadata can also be inherited from the input dataset using the
+    `metadata_from` argument. If no class has been stored,
     [`get_dataset_class()`](https:/pharmaverse.github.io/admiral/main/reference/get_dataset_class.md)
-    infers it from the dataset.
+    attempts to infer it from the dataset.
     ([\#3198](https://github.com/pharmaverse/admiral/issues/3198))
 
   - Calling [`summary()`](https://rdrr.io/r/base/summary.html) on an
@@ -86,18 +95,46 @@
     across the functions.
     ([\#3204](https://github.com/pharmaverse/admiral/issues/3204))
 
+- Various updates were made to
+  [`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/main/reference/create_single_dose_dataset.md):
+
+  - The function’s default behavior was fixed with an update to the
+    `dose_freq_lookup` object to ensure the correct number of records is
+    created in the `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"` cases.
+    ([\#3233](https://github.com/pharmaverse/admiral/issues/3233))
+
+  - The function now issues an informative error if the `DOSE_WINDOW`
+    column of `lookup_table` contains unsupported or missing values for
+    the dose frequencies in the input dataset.
+    ([\#3215](https://github.com/pharmaverse/admiral/issues/3215))
+
+- Various updates were made to
+  [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md):
+
+  - The function no longer drops records not covered by any `FILTER` in
+    the grading metadata; they are kept with a missing grade. The DAIDS
+    `"Phosphate, Low"` criteria were also fixed so that subjects aged
+    exactly 14 are graded.
+    ([\#3219](https://github.com/pharmaverse/admiral/issues/3219))
+
+  - The function now applies the correct grading criteria for each
+    `FILTER` when the grading metadata contains more than one row per
+    `FILTER` (e.g., SI and CV criteria combined). Previously records
+    could be graded using another `FILTER`’s criteria.
+    ([\#3221](https://github.com/pharmaverse/admiral/issues/3221))
+
 - [`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/main/reference/derive_vars_merged_lookup.md)
   was enhanced with a new `check_not_mapped_type` argument which allows
   users to control whether a message, warning, error, or no message at
   all is issued when some records are not mapped using the lookup
-  dataset. The `print_not_mapped` argument will thus be deprecated.
+  dataset. The `print_not_mapped` argument is deprecated.
   ([\#3188](https://github.com/pharmaverse/admiral/issues/3188))
 
-- The NCICTCAEv5 + NCICTCAEv6 grading criteria (`atoxgr_criteria_ctcv5`,
-  `atoxgr_criteria_ctcv5_uscv`, `atoxgr_criteria_ctcv6`,
-  `atoxgr_criteria_ctcv6_uscv`) were updated to add the term
-  `"Eosinophilia"`
-  ([\#3191](https://github.com/pharmaverse/admiral/issues/3191)).
+- The NCICTCAEv5 and NCICTCAEv6 grading criteria
+  (`atoxgr_criteria_ctcv5`, `atoxgr_criteria_ctcv5_uscv`,
+  `atoxgr_criteria_ctcv6`, `atoxgr_criteria_ctcv6_uscv`) were updated to
+  add the term `"Eosinophilia"`.
+  ([\#3191](https://github.com/pharmaverse/admiral/issues/3191))
 
 - [`compute_duration()`](https:/pharmaverse.github.io/admiral/main/reference/compute_duration.md)
   now issues an error if either of `start_date` or `end_date` is a
@@ -119,32 +156,6 @@
   `99998` for unscheduled visits, instead of the derived nominal
   relative time.
   ([\#3168](https://github.com/pharmaverse/admiral/issues/3168))
-
-- [`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/main/reference/create_single_dose_dataset.md)
-  now issues an informative error if the `DOSE_WINDOW` column of
-  `lookup_table` contains unsupported or missing values for the dose
-  frequencies in the input dataset.
-  ([\#3215](https://github.com/pharmaverse/admiral/issues/3215))
-
-- [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md)
-  no longer drops records not covered by any `FILTER` in the grading
-  metadata; they are kept with a missing grade. The DAIDS
-  `"Phosphate, Low"` criteria were also fixed so that subjects aged
-  exactly 14 are graded.
-  ([\#3219](https://github.com/pharmaverse/admiral/issues/3219))
-
-- [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md)
-  now applies the correct grading criteria for each `FILTER` when the
-  grading metadata contains more than one row per `FILTER` (e.g., SI and
-  CV criteria combined). Previously records could be graded using
-  another `FILTER`’s criteria.
-  ([\#3221](https://github.com/pharmaverse/admiral/issues/3221))
-
-- Fixed issue in
-  [`create_single_dose_dataset()`](https:/pharmaverse.github.io/admiral/main/reference/create_single_dose_dataset.md)
-  to ensure correct number of records is created in the
-  `"5 TIMES PER DAY"` to `"9 TIMES PER DAY"` cases.
-  ([\#3233](https://github.com/pharmaverse/admiral/issues/3233))
 
 ### Breaking Changes
 
@@ -243,8 +254,8 @@
   ([\#3184](https://github.com/pharmaverse/admiral/issues/3184))
 
 - Corrected the `ADLB` template label for `PARAMCD = "CK"` from
-  `"Creatinine Kinase"` to `"Creatine Kinase"`
-  ([\#3170](https://github.com/pharmaverse/admiral/issues/3170)).
+  `"Creatinine Kinase"` to `"Creatine Kinase"`.
+  ([\#3170](https://github.com/pharmaverse/admiral/issues/3170))
 
 - Updated the “Lab Grading” vignette to replace the deprecated
   `abnormal_indicator` argument reference with the new `high_indicator`
@@ -276,6 +287,11 @@
   [`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/main/reference/derive_vars_merged.md).
   ([\#3178](https://github.com/pharmaverse/admiral/issues/3178))
 
+- The “Lab Grading”, “Creating Questionnaire ADaMs”, “Creating a PK NCA
+  or Population PK ADaM” and “Hy’s Law Implementation” articles are now
+  web-only.
+  ([\#3230](https://github.com/pharmaverse/admiral/issues/3230))
+
 ### Various
 
 - The minimum `dplyr` version was bumped to `1.2.0` to make use of the
@@ -297,8 +313,8 @@
 
 Developer Notes
 
-- Updated to roxygen2 8.1.0.
-  ([\#3171](https://github.com/pharmaverse/admiral/issues/3171))
+- Updated to roxygen2 8.1.2.
+  ([\#3234](https://github.com/pharmaverse/admiral/issues/3234))
 
 - Replaced internal uses of
   [`expr_c()`](https://pharmaverse.github.io/admiraldev/reference/expr_c.html)
@@ -965,7 +981,7 @@ CRAN release: 2025-06-25
   [`derive_var_trtemfl()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_trtemfl.md)
   was enhanced to include a showcasing of all scenarios discussed in the
   following [PHUSE White Paper on Treatment-Emergent
-  AEs](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087+Recommended+Definition+of++Treatment-Emergent+Adverse+Events+in+Clinical+Trials+.pdf).
+  AEs](https://phuse.s3.eu-central-1.amazonaws.com/Deliverables/Safety+Analytics/WP-087.pdf).
   ([\#2455](https://github.com/pharmaverse/admiral/issues/2455))
 
 - [`derive_var_atoxgr_dir()`](https:/pharmaverse.github.io/admiral/main/reference/derive_var_atoxgr_dir.md)
@@ -2180,7 +2196,7 @@ CRAN release: 2023-09-12
 - `atoxgr_criteria_daids.rda` added, which holds metadata for [Division
   of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric
   Adverse
-  Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf).
+  Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables).
   You can find additional documentation here
   [`atoxgr_criteria_daids()`](https:/pharmaverse.github.io/admiral/main/reference/atoxgr_criteria_daids.md)
 
@@ -2303,7 +2319,7 @@ CRAN release: 2023-09-12
   - Can now select `atoxgr_criteria_daids` in argument `meta_criteria`
     to create `ATOXGRL` and `ATOXGRH` based on [Division of AIDS (DAIDS)
     Table for Grading the Severity of Adult and Pediatric Adverse
-    Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf)
+    Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables)
 
   - New argument `signif_dig` added to control the number of significant
     digits to use when comparing 2 numeric values.

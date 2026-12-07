@@ -521,9 +521,8 @@ summary(adae)
 #> ✔ Checks passed: at most one "Y" per group in AOCCIFL
 ```
 
-See [Summarizing ADaM
-Datasets](https:/pharmaverse.github.io/admiral/main/articles/admiral_df_web.md)
-for more on what the summary reports.
+See the “Summarizing ADaM Datasets” User Guide for more on what the
+summary reports.
 
 ### Derive Query Variables
 
