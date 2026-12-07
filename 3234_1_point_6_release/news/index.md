@@ -2188,7 +2188,7 @@ CRAN release: 2023-09-12
 - `atoxgr_criteria_daids.rda` added, which holds metadata for [Division
   of AIDS (DAIDS) Table for Grading the Severity of Adult and Pediatric
   Adverse
-  Events](https://rsc.niaid.nih.gov/sites/default/files/daidsgradingcorrectedv21.pdf).
+  Events](https://www.academia.edu/96174694/DAIDS_Adverse_Event_Grading_Tables).
   You can find additional documentation here
   [`atoxgr_criteria_daids()`](https:/pharmaverse.github.io/admiral/3234_1_point_6_release/reference/atoxgr_criteria_daids.md)
 
