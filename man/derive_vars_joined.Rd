@@ -453,15 +453,15 @@ derive_vars_joined(
   select(USUBJID, ADY, AWLO, AWHI, AVISIT)
 #> # An admiral dataset
 #> # A tibble: 9 × 5
-#>   USUBJID   ADY  AWLO  AWHI AVISIT  
-#>   <chr>   <dbl> <dbl> <dbl> <chr>   
-#> 1 1         -33    NA    NA <NA>    
+#>   USUBJID   ADY  AWLO  AWHI AVISIT
+#>   <chr>   <dbl> <dbl> <dbl> <chr>
+#> 1 1         -33    NA    NA <NA>
 #> 2 1          -7   -30     1 BASELINE
 #> 3 1           1   -30     1 BASELINE
-#> 4 1           8     8    15 WEEK 2  
-#> 5 1          15     8    15 WEEK 2  
-#> 6 1          20    16    22 WEEK 3  
-#> 7 1          24    23    30 WEEK 4  
+#> 4 1           8     8    15 WEEK 2
+#> 5 1          15     8    15 WEEK 2
+#> 6 1          20    16    22 WEEK 3
+#> 7 1          24    23    30 WEEK 4
 #> 8 2          -1   -30     1 BASELINE
 #> 9 2          13     8    15 WEEK 2  }\if{html}{\out{</div>}}}
 \subsection{Checking the derived visits with \code{summary()}}{
@@ -489,7 +489,7 @@ study days in the \code{"BASELINE"} window (-7 and 1) and two in the
 #> -- BDS summary -----------------------------------------------------------------
 #> Subjects (USUBJID): 2
 #> Observations: 9 | Variables: 7
-#> ✖ Structure: expected one record per USUBJID, AVISIT, found 2 extra records
+#> x Structure: expected one record per USUBJID, AVISIT, found 2 extra records
 #> Analysis visits (AVISIT): BASELINE, WEEK 2, WEEK 3, WEEK 4
 #> }\if{html}{\out{</div>}}}
 \subsection{Join only the lowest/highest value occurring within a condition (\code{filter_join},
@@ -865,19 +865,19 @@ the next occurring record, and \code{mode = "first"} selects the first of these.
 #> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  NEXTVAL
-#>    <chr>   <dbl> <chr> <chr>  
-#>  1 1           1 ++    -      
-#>  2 1           2 -     0      
-#>  3 1           3 0     +      
-#>  4 1           4 +     ++     
-#>  5 1           5 ++    -      
-#>  6 1           6 -     <NA>   
-#>  7 2           1 -     ++     
-#>  8 2           2 ++    +      
-#>  9 2           3 +     0      
-#> 10 2           4 0     -      
-#> 11 2           5 -     ++     
-#> 12 2           6 ++    0      
+#>    <chr>   <dbl> <chr> <chr>
+#>  1 1           1 ++    -
+#>  2 1           2 -     0
+#>  3 1           3 0     +
+#>  4 1           4 +     ++
+#>  5 1           5 ++    -
+#>  6 1           6 -     <NA>
+#>  7 2           1 -     ++
+#>  8 2           2 ++    +
+#>  9 2           3 +     0
+#> 10 2           4 0     -
+#> 11 2           5 -     ++
+#> 12 2           6 ++    0
 #> 13 2           7 0     <NA>   }\if{html}{\out{</div>}}}
 \subsection{Join records after a condition occurring in consecutive visits
 (\code{tmp_obs_nr_var}, \code{join_type} and \code{filter_join})}{
@@ -905,19 +905,19 @@ in the \code{filter_join}.
 #> # An admiral dataset
 #> # A tibble: 13 × 4
 #>    USUBJID   ADY AVAL  NEXTVAL
-#>    <chr>   <dbl> <chr> <chr>  
-#>  1 1           1 ++    +      
-#>  2 1           2 -     ++     
-#>  3 1           3 0     -      
-#>  4 1           4 +     -      
-#>  5 1           5 ++    -      
-#>  6 1           6 -     <NA>   
-#>  7 2           1 -     0      
-#>  8 2           2 ++    -      
-#>  9 2           3 +     ++     
-#> 10 2           4 0     0      
-#> 11 2           5 -     0      
-#> 12 2           6 ++    0      
+#>    <chr>   <dbl> <chr> <chr>
+#>  1 1           1 ++    +
+#>  2 1           2 -     ++
+#>  3 1           3 0     -
+#>  4 1           4 +     -
+#>  5 1           5 ++    -
+#>  6 1           6 -     <NA>
+#>  7 2           1 -     0
+#>  8 2           2 ++    -
+#>  9 2           3 +     ++
+#> 10 2           4 0     0
+#> 11 2           5 -     0
+#> 12 2           6 ++    0
 #> 13 2           7 0     <NA>   }\if{html}{\out{</div>}}}
 \subsection{Derive period variables (\code{APERIOD}, \code{APERSDT}, \code{APEREDT})}{
 
@@ -940,8 +940,8 @@ period_ref <- create_period_dataset(
 period_ref
 #> # An admiral dataset
 #> # A tibble: 4 × 5
-#>   STUDYID USUBJID APERIOD APERSDT    APEREDT   
-#>   <chr>   <chr>     <int> <date>     <date>    
+#>   STUDYID USUBJID APERIOD APERSDT    APEREDT
+#>   <chr>   <chr>     <int> <date>     <date>
 #> 1 AB42    1             1 2021-01-04 2021-02-06
 #> 2 AB42    1             2 2021-02-07 2021-03-07
 #> 3 AB42    2             1 2021-02-02 2021-03-02
