@@ -2,6 +2,12 @@
 
 ## admiral 1.6.1
 
+### Documentation
+
+- Updated a dead hyperlink to DAIDS referencing the source used for the
+  DAIDS metadata.
+  ([\#3238](https://github.com/pharmaverse/admiral/issues/3238))
+
 ## admiral 1.6.0
 
 ### New Features
