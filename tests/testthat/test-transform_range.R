@@ -47,3 +47,36 @@ test_that("transform_range Test 4: error if outside range", {
     error = TRUE
   )
 })
+
+## Test 5: works if the target range does not start at 0 ----
+test_that("transform_range Test 5: works if the target range does not start at 0", {
+  expect_equal(
+    transform_range(
+      c(0, 5, 10),
+      source_range = c(0, 10),
+      target_range = c(1, 5)
+    ),
+    c(1, 3, 5)
+  )
+  expect_equal(
+    transform_range(
+      1:5,
+      source_range = c(1, 5),
+      target_range = c(10, 20)
+    ),
+    c(10, 12.5, 15, 17.5, 20)
+  )
+})
+
+## Test 6: flip works if the target range does not start at 0 ----
+test_that("transform_range Test 6: flip works if the target range does not start at 0", {
+  expect_equal(
+    transform_range(
+      1:5,
+      source_range = c(1, 5),
+      target_range = c(1, 5),
+      flip_direction = TRUE
+    ),
+    c(5, 4, 3, 2, 1)
+  )
+})

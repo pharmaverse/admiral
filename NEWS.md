@@ -1,5 +1,11 @@
 # admiral (development version)
 
+## Updates of Existing Functions
+
+- `transform_range()`, and so `compute_scale()`, now gives the correct values
+when the target range does not start at 0. The flipped values were also wrong
+in this case. (#3246)
+
 # admiral 1.6.1
 
 ## Documentation
