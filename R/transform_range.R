@@ -100,14 +100,13 @@ transform_range <- function(source,
   }
 
   # Computation
-  range_constant <- min(target_range) - min(source_range)
   range_coefficient <- (max(target_range) - min(target_range)) /
     (max(source_range) - min(source_range))
 
-  target <- (source + range_constant) * range_coefficient
+  target <- min(target_range) + (source - min(source_range)) * range_coefficient
 
   if (flip_direction == TRUE) {
-    target <- max(target_range) - target
+    target <- max(target_range) + min(target_range) - target
   }
 
   target
