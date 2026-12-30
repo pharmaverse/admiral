@@ -1,0 +1,87 @@
+"task","impl","n","median_s","min_s","note"
+"dup-detect (5 cols, incl Date)","base",20000,0.201,0.188,"admiral today: extract_duplicate_records()"
+"dup-detect (5 cols, incl Date)","vctrs",20000,0.00099999999999989,0,NA
+"dup-detect (5 cols, incl Date)","dt",20000,0.00599999999999978,0.00499999999999989,NA
+"dup-detect (4 cols, no Date)","base",20000,0.0490000000000004,0.048,NA
+"dup-detect (4 cols, no Date)","vctrs",20000,0.00100000000000033,0.000999999999999446,NA
+"dup-detect, already sorted","base",20000,0.197,0.191999999999999,NA
+"dup-detect, already sorted","adjacency",20000,0.00199999999999978,0.000999999999999446,"O(n) scan, valid only on sorted input"
+"first-per-group","dplyr",20000,0.0380000000000003,0.0380000000000003,NA
+"first-per-group","vctrs",20000,0.00200000000000067,0.00200000000000067,"radix sort once, then keep first occurrence of each key"
+"first-per-group","dt",20000,0.00300000000000011,0.00299999999999834,NA
+"first-per-group","dt-idx",20000,0.00300000000000011,0.00299999999999834,".I index trick, the fast data.table idiom"
+"grouped filter, 1 row per group","dplyr",20000,0.109999999999999,0.109,"admiral today: derive_*_joined() confirmation filter"
+"grouped filter, 1 row per group","ungrouped",20000,0.00199999999999889,0.000999999999999446,"valid when the condition has no summary fn"
+"grouped filter, 1 row per group","dt-naive",20000,2.125,2.125,"naive port of the grouped filter - much WORSE, not better"
+"grouped filter, 1 row per group","dt-idx",20000,0.0180000000000007,0.0180000000000007,"idiomatic .I form"
+"arrange (4 keys)","dplyr",20000,0.00799999999999912,0.0069999999999979,NA
+"arrange (4 keys)","base-radix",20000,0.00199999999999889,0.000999999999997669,NA
+"arrange (4 keys)","vctrs-vec_order",20000,0.0484999999999971,0.046999999999997,"exported vec_order() - a performance trap, do NOT use"
+"arrange (4 keys)","dt",20000,0.00200000000000244,0.00199999999999889,NA
+"left_join (subject-level)","dplyr",20000,0.00300000000000011,0.00300000000000011,NA
+"left_join (subject-level)","dt",20000,0.00199999999999889,0.00100000000000122,NA
+"grouped summarise (mean)","dplyr",20000,0.0109999999999992,0.0109999999999992,NA
+"grouped summarise (mean)","dt",20000,0.00199999999999889,0.00199999999999889,NA
+"mutate (2 new cols)","dplyr",20000,0.00199999999999889,0.000999999999997669,NA
+"mutate (2 new cols)","dt",20000,0.000999999999997669,0,NA
+"distinct (3 keys)","dplyr",20000,0.00100000000000122,0.00100000000000122,NA
+"distinct (3 keys)","vctrs",20000,0.000999999999997669,0,NA
+"distinct (3 keys)","dt",20000,0.00100000000000122,0.000999999999997669,NA
+"dup-detect (5 cols, incl Date)","base",1e+05,1.144,1.116,"admiral today: extract_duplicate_records()"
+"dup-detect (5 cols, incl Date)","vctrs",1e+05,0.00500000000000256,0.00399999999999778,NA
+"dup-detect (5 cols, incl Date)","dt",1e+05,0.0330000000000013,0.0330000000000013,NA
+"dup-detect (4 cols, no Date)","base",1e+05,0.273000000000003,0.270000000000003,NA
+"dup-detect (4 cols, no Date)","vctrs",1e+05,0.00500000000000256,0.00499999999999545,NA
+"dup-detect, already sorted","base",1e+05,1.123,1.11,NA
+"dup-detect, already sorted","adjacency",1e+05,0.00799999999999557,0.007000000000005,"O(n) scan, valid only on sorted input"
+"first-per-group","dplyr",1e+05,0.162000000000006,0.161000000000001,NA
+"first-per-group","vctrs",1e+05,0.0130000000000052,0.0129999999999981,"radix sort once, then keep first occurrence of each key"
+"first-per-group","dt",1e+05,0.0120000000000005,0.0110000000000028,NA
+"first-per-group","dt-idx",1e+05,0.0120000000000005,0.0120000000000005,".I index trick, the fast data.table idiom"
+"grouped filter, 1 row per group","dplyr",1e+05,0.536999999999999,0.523000000000003,"admiral today: derive_*_joined() confirmation filter"
+"grouped filter, 1 row per group","ungrouped",1e+05,0.00300000000000011,0.00300000000000011,"valid when the condition has no summary fn"
+"grouped filter, 1 row per group","dt-naive",1e+05,10.442,10.442,"naive port of the grouped filter - much WORSE, not better"
+"grouped filter, 1 row per group","dt-idx",1e+05,0.0840000000000032,0.0840000000000032,"idiomatic .I form"
+"arrange (4 keys)","dplyr",1e+05,0.0200000000000102,0.0190000000000055,NA
+"arrange (4 keys)","base-radix",1e+05,0.00900000000000034,0.00799999999999557,NA
+"arrange (4 keys)","vctrs-vec_order",1e+05,0.319000000000003,0.318000000000012,"exported vec_order() - a performance trap, do NOT use"
+"arrange (4 keys)","dt",1e+05,0.00699999999999079,0.00600000000000023,NA
+"left_join (subject-level)","dplyr",1e+05,0.00999999999999091,0.00900000000000034,NA
+"left_join (subject-level)","dt",1e+05,0.00600000000000023,0.00600000000000023,NA
+"grouped summarise (mean)","dplyr",1e+05,0.0439999999999969,0.0439999999999969,NA
+"grouped summarise (mean)","dt",1e+05,0.00999999999999091,0.00900000000000034,NA
+"mutate (2 new cols)","dplyr",1e+05,0.00199999999999534,0.00100000000000477,NA
+"mutate (2 new cols)","dt",1e+05,0.00199999999999534,0.00100000000000477,NA
+"distinct (3 keys)","dplyr",1e+05,0.00499999999999545,0.00399999999999068,NA
+"distinct (3 keys)","vctrs",1e+05,0.00300000000000011,0.00300000000000011,NA
+"distinct (3 keys)","dt",1e+05,0.007000000000005,0.00699999999999079,NA
+"dup-detect (5 cols, incl Date)","base",5e+05,6.7805,6.60300000000001,"admiral today: extract_duplicate_records()"
+"dup-detect (5 cols, incl Date)","vctrs",5e+05,0.0249999999999915,0.0210000000000008,NA
+"dup-detect (5 cols, incl Date)","dt",5e+05,0.158999999999992,0.158000000000001,NA
+"dup-detect (4 cols, no Date)","base",5e+05,2.0225,1.982,NA
+"dup-detect (4 cols, no Date)","vctrs",5e+05,0.0319999999999965,0.0310000000000059,NA
+"dup-detect, already sorted","base",5e+05,6.657,6.64099999999999,NA
+"dup-detect, already sorted","adjacency",5e+05,0.035000000000025,0.0349999999999966,"O(n) scan, valid only on sorted input"
+"first-per-group","dplyr",5e+05,0.786000000000001,0.771000000000015,NA
+"first-per-group","vctrs",5e+05,0.063999999999993,0.063999999999993,"radix sort once, then keep first occurrence of each key"
+"first-per-group","dt",5e+05,0.0519999999999925,0.0519999999999925,NA
+"first-per-group","dt-idx",5e+05,0.054000000000002,0.0529999999999973,".I index trick, the fast data.table idiom"
+"grouped filter, 1 row per group","dplyr",5e+05,2.94900000000001,2.94900000000001,"admiral today: derive_*_joined() confirmation filter"
+"grouped filter, 1 row per group","ungrouped",5e+05,0.0109999999999957,0.0109999999999957,"valid when the condition has no summary fn"
+"grouped filter, 1 row per group","dt-naive",5e+05,53.165,53.165,"naive port of the grouped filter - much WORSE, not better"
+"grouped filter, 1 row per group","dt-idx",5e+05,0.423000000000002,0.423000000000002,"idiomatic .I form"
+"arrange (4 keys)","dplyr",5e+05,0.0840000000000032,0.0840000000000032,NA
+"arrange (4 keys)","base-radix",5e+05,0.0470000000000255,0.0469999999999686,NA
+"arrange (4 keys)","vctrs-vec_order",5e+05,2.29749999999999,2.26799999999997,"exported vec_order() - a performance trap, do NOT use"
+"arrange (4 keys)","dt",5e+05,0.0330000000000155,0.0319999999999823,NA
+"left_join (subject-level)","dplyr",5e+05,0.0440000000000396,0.0439999999999827,NA
+"left_join (subject-level)","dt",5e+05,0.02800000000002,0.0279999999999632,NA
+"grouped summarise (mean)","dplyr",5e+05,0.216000000000008,0.213000000000022,NA
+"grouped summarise (mean)","dt",5e+05,0.0399999999999636,0.0399999999999636,NA
+"mutate (2 new cols)","dplyr",5e+05,0.00200000000000955,0.00199999999995271,NA
+"mutate (2 new cols)","dt",5e+05,0.00499999999999545,0.00399999999996226,NA
+"distinct (3 keys)","dplyr",5e+05,0.0229999999999677,0.0219999999999914,NA
+"distinct (3 keys)","vctrs",5e+05,0.0219999999999914,0.0219999999999914,NA
+"distinct (3 keys)","dt",5e+05,0.0330000000000155,0.0330000000000155,NA
+"extract h/m/s from 1e5 datetimes","map_dbl",1e+05,3.39949999999999,3.38299999999998,"admiral today: compute_tmf()"
+"extract h/m/s from 1e5 datetimes","vectorised",1e+05,0.007000000000005,0.00599999999997181,NA

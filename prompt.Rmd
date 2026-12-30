@@ -1,0 +1,7 @@
+Hi Claude. You are sitting in the admiral repo, and your task is to do an initial assessment and evaluation for issue #3157 (improve performance of the package). Here is the text of the issue: "Some admiral functions take more time than expected. For example, derive_vars_extreme_event(). It could be due to the checks, especially the duplicate records checks because they depend on the size of the input data."
+
+Here's what I'd like you to do:
+
+- Assess with care ALL the functions in the admiral repo, identifying in particular the functions which take the longest to run. If appropriate, create benchmarking scripts as you see fit which are reproducible and re-executable to do your assessment. You can add everything to new top-level "speed-testing" folder. By all means run the templates on pharmaverse data to do your initial testing, but bear in mind the templates do not necessarily showcase every function, so you may need to use the tests or custom code.
+- Give an assessment of whether using data.table in some places would be useful to speed up operations.
+- Produce a final md report in the speed-testing folder that I can render to HTML. Grade your findings on scales 1-5 based on the ease needed to implement them, and also the potential performance gains.

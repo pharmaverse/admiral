@@ -1,0 +1,61 @@
+"patch","name","identical_output","baseline_error","patched_error"
+"P1-vctrs-dup-detect","filter_extreme",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_var_extreme_flag",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_var_obs_number",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_vars_merged (order+mode)",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_var_relative_flag",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_extreme_records",TRUE,NA,NA
+"P1-vctrs-dup-detect","restrict_derivation",TRUE,NA,NA
+"P1-vctrs-dup-detect","slice_derivation",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_vars_joined (bds x adsl)",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_vars_joined (self, within subject)",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_var_merged_exist_flag",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_var_base",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_summary_records",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_param_computed",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_vars_computed",TRUE,NA,NA
+"P1-vctrs-dup-detect","derive_var_merged_summary",TRUE,NA,NA
+"P2-vectorise-compute_tmf","compute_tmf",TRUE,NA,NA
+"P2-vectorise-compute_tmf","derive_vars_dtm",TRUE,NA,NA
+"P2-vectorise-compute_tmf","derive_vars_dtm (imputed)",TRUE,NA,NA
+"P2-vectorise-compute_tmf","derive_vars_dtm_to_tm",TRUE,NA,NA
+"P2-vectorise-compute_tmf","impute_dtc_dtm",TRUE,NA,NA
+"P2-vectorise-compute_tmf","convert_dtc_to_dtm",TRUE,NA,NA
+"P3-skip-needless-grouping","derive_vars_joined (bds x adsl)",TRUE,NA,NA
+"P3-skip-needless-grouping","derive_vars_joined (self, within subject)",TRUE,NA,NA
+"P3-skip-needless-grouping","derive_var_joined_exist_flag",TRUE,NA,NA
+"P3-skip-needless-grouping","derive_vars_joined_summary",TRUE,NA,NA
+"P3-skip-needless-grouping","filter_joined",TRUE,NA,NA
+"P3-skip-needless-grouping","derive_vars_merged_lookup",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_param_tte",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_var_merged_summary",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_vars_period",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_var_atoxgr",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_extreme_event",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_vars_extreme_event",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","slice_derivation",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","restrict_derivation",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_var_extreme_flag",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","filter_extreme",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_vars_dy",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_param_computed",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_summary_records",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","compute_bmi",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","compute_egfr",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_var_chg",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_vars_cat",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_var_anrind",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","create_query_data",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_vars_query",TRUE,NA,NA
+"P4-lazy-cli-in-assertions","derive_vars_atc",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","filter_extreme",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_var_extreme_flag",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_var_relative_flag",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","filter_relative",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_vars_merged (order+mode)",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_extreme_records",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_extreme_event",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_vars_extreme_event",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","derive_param_tte",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","restrict_derivation",TRUE,NA,NA
+"P5-index-slice-in-filter_extreme","slice_derivation",TRUE,NA,NA

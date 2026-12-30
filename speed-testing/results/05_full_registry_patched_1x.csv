@@ -1,0 +1,107 @@
+"name","patched_s"
+"derive_vars_dt",0.117000000000019
+"derive_vars_dt (imputed)",0.149000000000001
+"derive_vars_dtm",0.201999999999998
+"derive_vars_dtm (imputed)",0.225999999999999
+"derive_vars_dtm_to_dt",0.0240000000000009
+"derive_vars_dtm_to_tm",0.007000000000005
+"derive_vars_dy",0.0389999999999873
+"derive_vars_duration",0.0159999999999627
+"compute_duration",0.0100000000000477
+"impute_dtc_dt",0.0889999999999986
+"impute_dtc_dtm",0.11099999999999
+"convert_dtc_to_dt",0.111999999999966
+"convert_dtc_to_dtm",0.144999999999982
+"convert_date_to_dtm",0.263999999999953
+"compute_dtf",0.122000000000014
+"compute_tmf",0.170999999999992
+"convert_xxtpt_to_hours",0.19599999999997
+"derive_var_base",0.021000000000015
+"derive_var_chg",0.00200000000000955
+"derive_var_pchg",0.00200000000000955
+"derive_var_anrind",0.0249999999999773
+"derive_var_analysis_ratio",0.00200000000000955
+"derive_var_shift",0.0169999999999959
+"derive_vars_cat",0.00600000000002865
+"derive_vars_crit_flag",0.00399999999996226
+"derive_var_obs_number",0.021000000000015
+"derive_var_extreme_flag",0.137
+"derive_var_extreme_flag (flag_all)",0.197000000000003
+"derive_var_ontrtfl",0.0569999999999595
+"derive_var_relative_flag",0.789000000000044
+"derive_basetype_records",0.0200000000000387
+"derive_summary_records",0.201999999999998
+"derive_expected_records",0.0439999999999827
+"derive_locf_records",0.0750000000000455
+"transform_range",0.00300000000004275
+"derive_var_merged_summary",0.0500000000000114
+"derive_vars_merged (adsl)",0.0180000000000291
+"derive_vars_merged (order+mode)",0.0730000000000359
+"derive_vars_merged_lookup",0.0319999999999823
+"derive_vars_merged_summary",0.049000000000035
+"derive_var_merged_exist_flag",0.0300000000000296
+"derive_vars_joined (bds x adsl)",0.0950000000000273
+"derive_vars_joined (self, within subject)",0.216000000000008
+"derive_vars_joined_summary",0.170000000000016
+"derive_var_joined_exist_flag",0.199000000000012
+"filter_joined",0.170999999999992
+"derive_vars_transposed",0.0169999999999959
+"derive_var_merged_ef_msrc",0.0539999999999736
+"filter_extreme",0.0919999999999845
+"filter_relative",0.190999999999974
+"filter_exist",0.00399999999996226
+"filter_not_exist",0.0040000000000191
+"derive_extreme_records",0.105999999999995
+"derive_extreme_event",0.115999999999985
+"derive_vars_extreme_event",0.129999999999995
+"derive_param_computed",0.0360000000000014
+"derive_vars_computed",0.0409999999999968
+"derive_param_bmi",0.0640000000000214
+"derive_param_bsa",0.0670000000000073
+"derive_param_map",0.0470000000000255
+"derive_param_qtc",0.0439999999999827
+"derive_param_rr",0.035000000000025
+"derive_param_wbc_abs",0.0579999999999927
+"derive_param_framingham",0.102000000000032
+"derive_param_doseint",0.0349999999999682
+"derive_param_exist_flag",0.0389999999999873
+"derive_param_exposure",0.129999999999995
+"derive_param_tte",0.143000000000029
+"derive_var_trtemfl",0.007000000000005
+"derive_vars_query",0.135999999999967
+"create_query_data",0.0229999999999677
+"derive_vars_atc",0.0339999999999918
+"derive_var_atoxgr_dir (low)",0.40300000000002
+"derive_var_atoxgr",0.926000000000045
+"convert_blanks_to_na",0.007000000000005
+"convert_na_to_blanks",0.00899999999995771
+"extract_duplicate_records",0.0250000000000341
+"signal_duplicate_records (clean)",0.0419999999999732
+"call_derivation",0.0790000000000077
+"restrict_derivation",0.142999999999972
+"slice_derivation",0.180000000000007
+"create_single_dose_dataset",0.40500000000003
+"create_period_dataset",0.02800000000002
+"derive_vars_period",0.0460000000000491
+"consolidate_metadata",0.0310000000000059
+"get_flagged_records",0.00200000000000955
+"derive_vars_aage",0.0199999999999818
+"derive_var_age_years",0.00600000000002865
+"derive_var_trtdurd",0.0160000000000196
+"derive_vars_merged (ADSL from DM)",0.0519999999999641
+"compute_age_years",0.00200000000000955
+"compute_bmi",0
+"compute_bsa",0.00200000000000955
+"compute_egfr",0.0029999999999859
+"compute_map",0.000999999999976353
+"compute_qtc",0.0029999999999859
+"compute_rr",0
+"compute_framingham",0.0029999999999859
+"compute_scale",0.0029999999999859
+"compute_qual_imputation",0.0200000000000387
+"yn_to_numeric",0.0010000000000332
+"count_vals",0.0010000000000332
+"max_cond",0.000999999999976353
+"min_cond",0.0010000000000332
+"compute_qual_imputation_dec",0.007000000000005
+"extract_unit",0.0100000000000477
